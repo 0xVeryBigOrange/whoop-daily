@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T08:38:07+01:00",
+  "updated_at": "2026-12-27T09:21:51+01:00",
   "timezone_offset": "+01:00",
   "range": {
     "start": "2025-02-26",
@@ -1507,45 +1507,6 @@
         }
       },
       {
-        "sport": "pickleball",
-        "name": "匹克球",
-        "count": 16,
-        "hours": 33.16,
-        "days": 16,
-        "first": "2026-10-09",
-        "last": "2026-12-11",
-        "avg_strain": 9.195,
-        "avg_duration_min": 124.072,
-        "avg_hr": 105.429,
-        "avg_high_zone_min": 0.0,
-        "next_recovery": 46.125,
-        "next_hrv": 68.127,
-        "next_rhr": 54.375,
-        "next_hrv_delta": -11.413,
-        "next_recovery_delta": -21.5,
-        "next_rhr_delta": 4.5,
-        "next_recovery_adj": -18.205,
-        "next_hrv_adj": -12.451,
-        "next_sleep": 6.114,
-        "paired_n": 8,
-        "years": {
-          "2025": {
-            "count": 0,
-            "hours": 0.0,
-            "share_pct": 0.0,
-            "monthly_count": 0.0,
-            "monthly_hours": 0.0
-          },
-          "2026": {
-            "count": 16,
-            "hours": 33.16,
-            "share_pct": 3.46,
-            "monthly_count": 1.33,
-            "monthly_hours": 2.76
-          }
-        }
-      },
-      {
         "sport": "hiit",
         "name": "HIIT",
         "count": 16,
@@ -1581,6 +1542,45 @@
             "share_pct": 3.46,
             "monthly_count": 1.33,
             "monthly_hours": 1.26
+          }
+        }
+      },
+      {
+        "sport": "pickleball",
+        "name": "匹克球",
+        "count": 16,
+        "hours": 33.16,
+        "days": 16,
+        "first": "2026-10-09",
+        "last": "2026-12-11",
+        "avg_strain": 9.195,
+        "avg_duration_min": 124.072,
+        "avg_hr": 105.429,
+        "avg_high_zone_min": 0.0,
+        "next_recovery": 46.125,
+        "next_hrv": 68.127,
+        "next_rhr": 54.375,
+        "next_hrv_delta": -11.413,
+        "next_recovery_delta": -21.5,
+        "next_rhr_delta": 4.5,
+        "next_recovery_adj": -18.205,
+        "next_hrv_adj": -12.451,
+        "next_sleep": 6.114,
+        "paired_n": 8,
+        "years": {
+          "2025": {
+            "count": 0,
+            "hours": 0.0,
+            "share_pct": 0.0,
+            "monthly_count": 0.0,
+            "monthly_hours": 0.0
+          },
+          "2026": {
+            "count": 16,
+            "hours": 33.16,
+            "share_pct": 3.46,
+            "monthly_count": 1.33,
+            "monthly_hours": 2.76
           }
         }
       },
@@ -1780,45 +1780,6 @@
         }
       },
       {
-        "sport": "functional-fitness",
-        "name": "功能性训练",
-        "count": 5,
-        "hours": 4.41,
-        "days": 5,
-        "first": "2026-04-15",
-        "last": "2026-05-30",
-        "avg_strain": 10.332,
-        "avg_duration_min": 52.25,
-        "avg_hr": 97.875,
-        "avg_high_zone_min": 0.0,
-        "next_recovery": 47.25,
-        "next_hrv": 64.862,
-        "next_rhr": 60.75,
-        "next_hrv_delta": -0.138,
-        "next_recovery_delta": -8.75,
-        "next_rhr_delta": 0.0,
-        "next_recovery_adj": -6.941,
-        "next_hrv_adj": -2.422,
-        "next_sleep": 5.235,
-        "paired_n": 3,
-        "years": {
-          "2025": {
-            "count": 0,
-            "hours": 0.0,
-            "share_pct": 0.0,
-            "monthly_count": 0.0,
-            "monthly_hours": 0.0
-          },
-          "2026": {
-            "count": 5,
-            "hours": 4.41,
-            "share_pct": 1.08,
-            "monthly_count": 0.42,
-            "monthly_hours": 0.37
-          }
-        }
-      },
-      {
         "sport": "rowing",
         "name": "划船",
         "count": 5,
@@ -1858,41 +1819,41 @@
         }
       },
       {
-        "sport": "boxing",
-        "name": "拳击",
-        "count": 2,
-        "hours": 1.63,
-        "days": 2,
-        "first": "2025-03-10",
-        "last": "2025-04-25",
-        "avg_strain": 9.89,
-        "avg_duration_min": 48.95,
-        "avg_hr": 126.0,
+        "sport": "functional-fitness",
+        "name": "功能性训练",
+        "count": 5,
+        "hours": 4.41,
+        "days": 5,
+        "first": "2026-04-15",
+        "last": "2026-05-30",
+        "avg_strain": 10.332,
+        "avg_duration_min": 52.25,
+        "avg_hr": 97.875,
         "avg_high_zone_min": 0.0,
-        "next_recovery": 39.5,
-        "next_hrv": 50.3,
-        "next_rhr": 66.0,
-        "next_hrv_delta": -10.175,
-        "next_recovery_delta": -24.0,
-        "next_rhr_delta": 3.5,
-        "next_recovery_adj": -8.121,
-        "next_hrv_adj": 0.627,
-        "next_sleep": 5.502,
-        "paired_n": 2,
+        "next_recovery": 47.25,
+        "next_hrv": 64.862,
+        "next_rhr": 60.75,
+        "next_hrv_delta": -0.138,
+        "next_recovery_delta": -8.75,
+        "next_rhr_delta": 0.0,
+        "next_recovery_adj": -6.941,
+        "next_hrv_adj": -2.422,
+        "next_sleep": 5.235,
+        "paired_n": 3,
         "years": {
           "2025": {
-            "count": 2,
-            "hours": 1.63,
-            "share_pct": 0.75,
-            "monthly_count": 0.2,
-            "monthly_hours": 0.16
-          },
-          "2026": {
             "count": 0,
             "hours": 0.0,
             "share_pct": 0.0,
             "monthly_count": 0.0,
             "monthly_hours": 0.0
+          },
+          "2026": {
+            "count": 5,
+            "hours": 4.41,
+            "share_pct": 1.08,
+            "monthly_count": 0.42,
+            "monthly_hours": 0.37
           }
         }
       },
@@ -1925,6 +1886,45 @@
             "share_pct": 0.75,
             "monthly_count": 0.2,
             "monthly_hours": 0.01
+          },
+          "2026": {
+            "count": 0,
+            "hours": 0.0,
+            "share_pct": 0.0,
+            "monthly_count": 0.0,
+            "monthly_hours": 0.0
+          }
+        }
+      },
+      {
+        "sport": "boxing",
+        "name": "拳击",
+        "count": 2,
+        "hours": 1.63,
+        "days": 2,
+        "first": "2025-03-10",
+        "last": "2025-04-25",
+        "avg_strain": 9.89,
+        "avg_duration_min": 48.95,
+        "avg_hr": 126.0,
+        "avg_high_zone_min": 0.0,
+        "next_recovery": 39.5,
+        "next_hrv": 50.3,
+        "next_rhr": 66.0,
+        "next_hrv_delta": -10.175,
+        "next_recovery_delta": -24.0,
+        "next_rhr_delta": 3.5,
+        "next_recovery_adj": -8.121,
+        "next_hrv_adj": 0.627,
+        "next_sleep": 5.502,
+        "paired_n": 2,
+        "years": {
+          "2025": {
+            "count": 2,
+            "hours": 1.63,
+            "share_pct": 0.75,
+            "monthly_count": 0.2,
+            "monthly_hours": 0.16
           },
           "2026": {
             "count": 0,
@@ -1975,45 +1975,6 @@
         }
       },
       {
-        "sport": "commuting",
-        "name": "通勤",
-        "count": 1,
-        "hours": 1.18,
-        "days": 1,
-        "first": "2026-02-18",
-        "last": "2026-02-18",
-        "avg_strain": 17.36,
-        "avg_duration_min": 70.5,
-        "avg_hr": 160.0,
-        "avg_high_zone_min": 0.0,
-        "next_recovery": 57.0,
-        "next_hrv": 69.54,
-        "next_rhr": 64.0,
-        "next_hrv_delta": 46.18,
-        "next_recovery_delta": 48.0,
-        "next_rhr_delta": -19.0,
-        "next_recovery_adj": -0.13,
-        "next_hrv_adj": -0.476,
-        "next_sleep": 5.918,
-        "paired_n": 1,
-        "years": {
-          "2025": {
-            "count": 0,
-            "hours": 0.0,
-            "share_pct": 0.0,
-            "monthly_count": 0.0,
-            "monthly_hours": 0.0
-          },
-          "2026": {
-            "count": 1,
-            "hours": 1.18,
-            "share_pct": 0.22,
-            "monthly_count": 0.08,
-            "monthly_hours": 0.1
-          }
-        }
-      },
-      {
         "sport": "hiking-rucking",
         "name": "徒步",
         "count": 1,
@@ -2034,6 +1995,45 @@
         "next_recovery_adj": -1.407,
         "next_hrv_adj": 3.651,
         "next_sleep": 6.194,
+        "paired_n": 1,
+        "years": {
+          "2025": {
+            "count": 0,
+            "hours": 0.0,
+            "share_pct": 0.0,
+            "monthly_count": 0.0,
+            "monthly_hours": 0.0
+          },
+          "2026": {
+            "count": 1,
+            "hours": 1.18,
+            "share_pct": 0.22,
+            "monthly_count": 0.08,
+            "monthly_hours": 0.1
+          }
+        }
+      },
+      {
+        "sport": "commuting",
+        "name": "通勤",
+        "count": 1,
+        "hours": 1.18,
+        "days": 1,
+        "first": "2026-02-18",
+        "last": "2026-02-18",
+        "avg_strain": 17.36,
+        "avg_duration_min": 70.5,
+        "avg_hr": 160.0,
+        "avg_high_zone_min": 0.0,
+        "next_recovery": 57.0,
+        "next_hrv": 69.54,
+        "next_rhr": 64.0,
+        "next_hrv_delta": 46.18,
+        "next_recovery_delta": 48.0,
+        "next_rhr_delta": -19.0,
+        "next_recovery_adj": -0.13,
+        "next_hrv_adj": -0.476,
+        "next_sleep": 5.918,
         "paired_n": 1,
         "years": {
           "2025": {
