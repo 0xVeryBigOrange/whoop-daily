@@ -789,6 +789,7 @@
   },
   {
     "date": "2026-12-27",
+    "cycle_unfinished": true,
     "status_zone": "yellow",
     "status_label": "黄区 · 适度训练",
     "headline": "恢复 60%，建议以中等强度训练为主，根据体感调整负荷。",
@@ -801,7 +802,8 @@
         "baseline": 70.353,
         "delta": -10.353,
         "delta_pct": -14.72,
-        "baseline_n": 17
+        "baseline_n": 17,
+        "unfinished": false
       },
       "hrv": {
         "label": "HRV",
@@ -810,7 +812,8 @@
         "baseline": 94.061,
         "delta": -10.411,
         "delta_pct": -11.07,
-        "baseline_n": 17
+        "baseline_n": 17,
+        "unfinished": false
       },
       "rhr": {
         "label": "静息心率",
@@ -819,7 +822,8 @@
         "baseline": 50.176,
         "delta": 4.824,
         "delta_pct": 9.61,
-        "baseline_n": 17
+        "baseline_n": 17,
+        "unfinished": false
       },
       "sleep": {
         "label": "实际睡眠",
@@ -828,7 +832,8 @@
         "baseline": 5.883,
         "delta": 0.176,
         "delta_pct": 2.99,
-        "baseline_n": 17
+        "baseline_n": 17,
+        "unfinished": false
       },
       "spo2": {
         "label": "血氧",
@@ -837,7 +842,8 @@
         "baseline": 93.911,
         "delta": -1.554,
         "delta_pct": -1.65,
-        "baseline_n": 17
+        "baseline_n": 17,
+        "unfinished": false
       },
       "skin_temp": {
         "label": "皮温",
@@ -846,7 +852,8 @@
         "baseline": 32.225,
         "delta": 0.787,
         "delta_pct": 2.44,
-        "baseline_n": 17
+        "baseline_n": 17,
+        "unfinished": false
       },
       "resp": {
         "label": "呼吸率",
@@ -855,16 +862,18 @@
         "baseline": 15.989,
         "delta": 0.844,
         "delta_pct": 5.28,
-        "baseline_n": 17
+        "baseline_n": 17,
+        "unfinished": false
       },
       "strain": {
         "label": "Strain",
         "unit": "",
         "value": 0.42,
         "baseline": 11.341,
-        "delta": -10.921,
-        "delta_pct": -96.3,
-        "baseline_n": 28
+        "delta": null,
+        "delta_pct": null,
+        "baseline_n": 28,
+        "unfinished": true
       }
     },
     "warnings": [
@@ -878,13 +887,17 @@
       "awake": 1.059,
       "sleep": 6.059,
       "need": 10.105,
+      "need_baseline": 7.534,
       "debt": 2.13,
+      "need_strain": 0.441,
+      "need_nap": 0.0,
       "efficiency": 85.116,
-      "consistency": 0.0,
+      "consistency": null,
       "performance": 69.0,
       "restorative": 2.652,
       "restorative_pct": 43.77,
       "disturbances": 13.0,
+      "consistency_placeholder": true,
       "bedtime": "22:33",
       "wake": "05:41"
     },
@@ -904,6 +917,13 @@
           "avg_hr": 84.0,
           "max_hr": 137.0,
           "calories": 71.0,
+          "distance_m": null,
+          "z0_min": 42.5,
+          "z1_min": 3.9,
+          "z2_min": 0.3,
+          "z3_min": 0.0,
+          "z4_min": 0.0,
+          "z5_min": 0.0,
           "high_zone_min": 0.0,
           "zone2_min": 0.3
         },
@@ -920,6 +940,13 @@
           "avg_hr": 82.0,
           "max_hr": 125.0,
           "calories": 55.4,
+          "distance_m": 5209.2,
+          "z0_min": 46.9,
+          "z1_min": 0.1,
+          "z2_min": 0.0,
+          "z3_min": 0.0,
+          "z4_min": 0.0,
+          "z5_min": 0.0,
           "high_zone_min": 0.0,
           "zone2_min": 0.0
         },
@@ -936,6 +963,13 @@
           "avg_hr": 81.0,
           "max_hr": 95.0,
           "calories": 28.9,
+          "distance_m": null,
+          "z0_min": 24.5,
+          "z1_min": 0.0,
+          "z2_min": 0.0,
+          "z3_min": 0.0,
+          "z4_min": 0.0,
+          "z5_min": 0.0,
           "high_zone_min": 0.0,
           "zone2_min": 0.0
         }
@@ -1120,7 +1154,7 @@
           "restorative": 2.652,
           "restorative_pct": 43.77,
           "efficiency": 85.116,
-          "consistency": 0.0,
+          "consistency": null,
           "performance": 69.0,
           "need": 10.105,
           "sleep_gap": 4.046,
@@ -1159,6 +1193,6 @@
       "action": "保持卧室凉爽、黑暗，减少夜间干扰；同时保证足够的卧床时间。"
     },
     "baseline_definition": "报告日前 30 个自然日的有效记录均值，不包含报告日；缺失值不计入。",
-    "generated_at": "2026-12-27T08:21:51+00:00"
+    "generated_at": "2026-12-27T15:57:25+00:00"
   }
 ]
