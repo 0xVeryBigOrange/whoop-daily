@@ -108,6 +108,53 @@ details summary{cursor:pointer;color:var(--text);font-weight:600}details{border-
 .pk-view-dashboard{margin-top:10px;display:block;background:var(--green);color:#07150d;border-color:var(--green);font-weight:650}
 @media(max-width:650px){header{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}.brand{gap:10px}.brand-logo{width:36px;height:36px;flex-basis:36px}.header-side{width:auto;justify-content:flex-end;flex-wrap:wrap}.header-side #updated{order:2;width:100%;text-align:right}.x-link{padding:7px 10px;font-size:12px}.perspective-bar{margin:-6px 0 18px;padding:12px}.perspective-options{width:100%}}
 @media(max-width:480px){header{flex-direction:column;align-items:stretch}.header-side{justify-content:space-between}.header-side #updated{order:0;width:auto;text-align:left}}
+
+.badge-live{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#ff9f4322;color:var(--orange);border:1px solid #ff9f4355;vertical-align:middle}
+.need-breakdown{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--panel2);font-size:12px;color:var(--muted);line-height:1.5}
+.need-breakdown b{color:var(--text)}
+.toggle-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font-size:12px;cursor:pointer;transition:.15s}
+.toggle-chip.active{border-color:var(--green);color:var(--green);background:#16ec8314}
+.compare-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:12px}
+.compare-item{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.compare-item .clbl{font-size:11px;color:var(--muted)}
+.compare-item .cvals{font-size:14px;font-weight:700;margin:4px 0 2px}
+.compare-item .cdelta{font-size:12px;font-weight:600}
+.x-share-btn{background:linear-gradient(135deg,#1d9bf022,#16ec8318);border:1px solid #1d9bf066;color:#7cc8ff}
+.x-share-btn:hover{border-color:#1d9bf0;color:#fff}
+.x-share-btn.copied{border-color:var(--green);color:var(--green);background:#16ec8320}
+.acwr-hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);margin-bottom:14px}
+.acwr-val{font-size:32px;font-weight:800;line-height:1}
+.acwr-pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.acwr-pill.good{background:#16ec8322;color:var(--green)}
+.acwr-pill.warn{background:#ffd16622;color:var(--yellow)}
+.acwr-pill.bad{background:#ff647c22;color:var(--red)}
+.acwr-pill.neutral{background:#94a59c22;color:var(--muted)}
+.hm-wrap{overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.hm-grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,12px);gap:3px;width:max-content;padding:4px 0}
+.hm-cell{width:12px;height:12px;border-radius:3px;background:#1c2622;cursor:pointer;transition:transform .1s}
+.hm-cell:hover{transform:scale(1.35);outline:1px solid #fff}
+.hm-legend{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+.hm-swatch{width:11px;height:11px;border-radius:2px;display:inline-block}
+.matrix-tbl{width:100%;border-collapse:separate;border-spacing:6px;margin-top:8px}
+.matrix-tbl th{font-size:12px;color:var(--muted);font-weight:600;text-align:center;padding:6px;border:none}
+.matrix-tbl td{border-radius:10px;padding:12px 10px;text-align:center;border:1px solid var(--line);vertical-align:middle}
+.matrix-tbl td.row-lbl{text-align:left;background:transparent;border:none;font-weight:600;color:var(--text);white-space:nowrap;padding-left:0}
+.m-big{font-size:20px;font-weight:800;line-height:1.15}
+.m-sub{font-size:11px;color:var(--muted);margin-top:3px}
+.low-n-tag{display:inline-block;padding:1px 6px;border-radius:999px;font-size:10px;background:#ff9f4324;color:var(--orange);margin-top:4px}
+@media(max-width:900px){.compare-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){
+ .compare-grid{grid-template-columns:repeat(2,1fr)}
+ .controls{flex-wrap:wrap;gap:6px}
+ .section-head{flex-wrap:wrap;gap:8px}
+ .tablewrap{position:relative;-webkit-overflow-scrolling:touch}
+ .tabs{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .tabs::-webkit-scrollbar{display:none}
+ .matrix-tbl{border-spacing:4px}
+ .matrix-tbl td{padding:8px 6px}
+ .m-big{font-size:16px}
+}
+
 </style>
 </head>
 <body>
@@ -155,16 +202,24 @@ function table(headers, rows) {
 function options(id, items, current) {
  return '<select id="'+id+'">'+items.map(([v,l])=>'<option value="'+esc(v)+'" '+(String(v)===String(current)?'selected':'')+'>'+esc(l)+'</option>').join("")+'</select>';
 }
+function alignZeroAxes(d1, d2) {
+ const a1=(d1||[]).filter(has).map(Number), a2=(d2||[]).filter(has).map(Number);
+ const mn1=Math.min(0,...a1), mx1=Math.max(0,...a1), mn2=Math.min(0,...a2), mx2=Math.max(0,...a2);
+ const p1=Math.max(Math.abs(mn1),Math.abs(mx1))*1.15||1, p2=Math.max(Math.abs(mn2),Math.abs(mx2))*1.15||1;
+ const nice=v=>{const m=Math.pow(10,Math.floor(Math.log10(v)));return Math.ceil(v/m*2)/2*m;};
+ const r1=nice(p1), r2=nice(p2);
+ return {min:-r1,max:r1,y2min:-r2,y2max:r2};
+}
 function chart(id, labels, datasets, opt={}) {
  if(charts[id]){charts[id].destroy();delete charts[id];}
  const el=$(id); if(!el)return;
  if(!window.Chart){el.parentElement.innerHTML='<div class="empty">图表库加载失败，请刷新页面；下方数据表仍可查看。</div>';return;}
  const yCol=opt.yColor||"#94a59c", y2Col=opt.y2Color||"#94a59c";
  const scales={
-  x:{stacked:!!opt.stacked,grid:{display:!!opt.horizontal,color:"#24302a"},ticks:{color:"#94a59c",maxRotation:0,autoSkip:true,maxTicksLimit:opt.xMaxTicks||12},title:{display:!!opt.x,text:opt.x||"",color:"#94a59c"}},
+  x:{stacked:!!opt.stacked,grid:{display:!!opt.horizontal,color:"#24302a"},ticks:{color:"#94a59c",maxRotation:opt.xMaxRotation||0,autoSkip:opt.xAutoSkip!==undefined?opt.xAutoSkip:true,maxTicksLimit:opt.xMaxTicks||12,font:{size:opt.xFontSize||11}},title:{display:!!opt.x,text:opt.x||"",color:"#94a59c"}},
   y:{stacked:!!opt.stacked,beginAtZero:!!opt.zero,min:opt.min,max:opt.max,grid:{color:"#24302a"},ticks:{color:yCol,autoSkip:opt.yAutoSkip!==undefined?opt.yAutoSkip:!opt.horizontal},title:{display:!!opt.y,text:opt.y,color:yCol}}
  };
- if(opt.y2) scales.y2={position:"right",beginAtZero:!!opt.y2zero,grid:{display:false},ticks:{color:y2Col},title:{display:true,text:opt.y2,color:y2Col}};
+ if(opt.y2) scales.y2={position:"right",beginAtZero:!!opt.y2zero,min:opt.y2min,max:opt.y2max,grid:{display:false},ticks:{color:y2Col},title:{display:true,text:opt.y2,color:y2Col}};
  charts[id]=new Chart(el,{type:opt.type||"line",data:{labels,datasets},options:{
   responsive:true,maintainAspectRatio:false,animation:{duration:250},
   indexAxis:opt.horizontal?"y":"x",interaction:{mode:"index",intersect:false},
@@ -186,7 +241,10 @@ function metric(r,k) {
  let val=k==="sleep"?hm(m.value):fmt(m.value,k==="recovery"?0:digits);
  let unit=k==="sleep"?"":m.unit;
  let delta="暂无数据", cls="neutral";
- if(has(m.value)&&has(m.delta)){
+ const live=!!(m.unfinished||(k==="strain"&&r.cycle_unfinished));
+ if(live){
+   delta='<span class="badge-live">进行中</span> <span class="muted" style="font-size:11px;font-weight:400">周期未结束</span>';
+ }else if(has(m.value)&&has(m.delta)){
    if(k==="hrv") delta=sign(m.delta_pct)+"%";
    else if(k==="sleep") delta=sign(m.delta*60,0)+" 分钟";
    else if(k==="recovery") delta=sign(m.delta)+" 个百分点";
@@ -195,7 +253,8 @@ function metric(r,k) {
    if(k==="rhr") cls=m.delta<0?"good":m.delta>0?"bad":"neutral";
  }
  const baseline=k==="sleep"?hm(m.baseline):fmt(m.baseline,digits)+(has(m.baseline)?" "+m.unit:"");
- return '<div class="card"><div class="metric-label">'+esc(m.label)+'</div><div class="value">'+val+'<span class="unit">'+esc(unit)+'</span></div><div class="delta '+cls+'">'+delta+'</div><div class="muted">30 天基线 '+baseline+'</div></div>';
+ const bn=has(m.baseline_n)?' (n='+m.baseline_n+')':'';
+ return '<div class="card"><div class="metric-label">'+esc(m.label)+'</div><div class="value">'+val+'<span class="unit">'+esc(unit)+'</span></div><div class="delta '+cls+'">'+delta+'</div><div class="muted">30 天基线 '+baseline+bn+'</div></div>';
 }
 function workoutList(ws) {
  if(!ws||!ws.length)return '<div class="empty">没有运动记录</div>';
@@ -208,10 +267,17 @@ function renderDaily() {
  if(s){
   const stages=[["深睡",s.deep,C.purple],["REM",s.rem,C.blue],["浅睡",s.light,"#4c7565"],["清醒",s.awake,C.orange]];
   const total=stages.reduce((a,x)=>a+(x[1]||0),0)||1;
+  const consText=has(s.consistency)?(fmt(s.consistency,0)+'%'):(s.consistency_placeholder?'— <small style="font-size:10px;color:var(--muted);font-weight:400">需连续5晚</small>':'—');
+  const needParts=[];
+  if(has(s.need_baseline))needParts.push('基础 <b>'+hm(s.need_baseline)+'</b>');
+  if(has(s.debt)&&s.debt>0)needParts.push('+ 睡眠债 <b>'+hm(s.debt)+'</b>');
+  if(has(s.need_strain)&&s.need_strain>0)needParts.push('+ 负荷 <b>'+hm(s.need_strain)+'</b>');
+  if(has(s.need_nap)&&s.need_nap<0)needParts.push('− 小睡抵扣 <b>'+hm(Math.abs(s.need_nap))+'</b>');
+  const needNote=needParts.length?'<div class="need-breakdown">Whoop 睡眠需求拆解（'+hm(s.need)+'）：'+needParts.join(' ')+' · 仅统计主睡眠，不含小睡；日常目标以 7–8h 实际睡眠为准。</div>':'<div class="need-breakdown">主睡眠统计，不含小睡。</div>';
   sleep='<div class="muted">'+esc(s.bedtime)+' 入睡 → '+esc(s.wake)+' 醒来 · 实际睡眠 '+hm(s.sleep)+' / 需求 '+hm(s.need)+'</div>'+
    '<div class="sleepbar">'+stages.map(x=>'<span title="'+x[0]+' '+hm(x[1])+'" style="width:'+((x[1]||0)/total*100)+'%;background:'+x[2]+'"></span>').join("")+'</div>'+
    '<div class="stages">'+stages.map(x=>'<div class="stage"><span class="muted"><i class="dot" style="background:'+x[2]+'"></i>'+x[0]+'</span><strong>'+hm(x[1])+'</strong></div>').join("")+'</div>'+
-   '<div class="stats"><div>深睡 + REM<b>'+fmt(s.restorative_pct)+'%</b></div><div>睡眠效率<b>'+fmt(s.efficiency)+'%</b></div><div>睡眠表现<b>'+fmt(s.performance,0)+'%</b></div><div>规律性<b>'+fmt(s.consistency,0)+'%</b></div><div>睡眠债<b>'+hm(s.debt)+'</b></div></div>';
+   '<div class="stats"><div>深睡 + REM<b>'+fmt(s.restorative_pct)+'%</b></div><div>睡眠效率<b>'+fmt(s.efficiency)+'%</b></div><div>睡眠表现<b>'+fmt(s.performance,0)+'%</b></div><div>规律性<b>'+consText+'</b></div><div>睡眠债<b>'+hm(s.debt)+'</b></div></div>'+needNote;
  }
  let context="";
  if(r.latest_scored_context){
@@ -248,19 +314,58 @@ function renderDaily() {
  ],{y:"Recovery %",min:0,max:100,y2:"Strain",y2zero:true});
 }
 
-let historyRange="all", historyMode="avg", tableReverse=true;
+let historyRange="all", historyMode="avg", tableReverse=true, fullMonthsOnly=false, cmpA="", cmpB="";
+function buildXShareText(all, fullOnly){
+ const list=fullOnly?all.filter(m=>!m.partial&&!m.low_coverage):all;
+ const ms=list.length>=2?list:all;
+ const personal=typeof OWNER_D!=="undefined"&&OWNER_D&&D!==OWNER_D;
+ if(!ms.length)return "我正在用 Whoop 身体数据实验室分析自己的长期身体变化：https://0xverybigorange.github.io/whoop-daily/";
+ const a=ms[0], b=ms[ms.length-1];
+ const hrvD=has(a.hrv)&&has(b.hrv)?b.hrv-a.hrv:null, hrvP=has(a.hrv)&&has(b.hrv)&&a.hrv?((b.hrv-a.hrv)/a.hrv*100):null;
+ const rhrD=has(a.rhr)&&has(b.rhr)?b.rhr-a.rhr:null;
+ const recD=has(a.recovery)&&has(b.recovery)?b.recovery-a.recovery:null;
+ const slpD=has(a.sleep)&&has(b.sleep)?(b.sleep-a.sleep)*60:null;
+ const opener=(hrvD>0&&rhrD<0)
+  ? ("一句话总结："+ms.length+" 个月（"+a.month+" → "+b.month+"）按月均值看，我的心血管体能全面升级——HRV 飙升 "+sign(hrvP,0)+"%，静息心率降了 "+fmt(Math.abs(rhrD),1)+" bpm！")
+  : ("一句话总结："+ms.length+" 个月（"+a.month+" → "+b.month+"）按月均值追踪，我的 Whoop 身体底层指标完整复盘出来了。");
+ const lines=[
+  opener,
+  "",
+  "📊 核心月均值变化（"+a.month+" → "+b.month+"）：",
+  "• HRV："+fmt(a.hrv)+" → "+fmt(b.hrv)+" ms（"+sign(hrvD)+" ms / "+sign(hrvP,1)+"%）",
+  "• 静息心率："+fmt(a.rhr)+" → "+fmt(b.rhr)+" bpm（"+sign(rhrD)+" bpm）",
+  "• Recovery："+fmt(a.recovery)+"% → "+fmt(b.recovery)+"%（"+sign(recD)+" 个百分点）",
+  "• 实际睡眠："+hm(a.sleep)+" → "+hm(b.sleep)+"（"+sign(slpD,0)+" 分钟）",
+  "",
+  personal?"用 Whoop 身体数据实验室自动生成，支持一键授权或本地导入自己的 Whoop 数据并参与 PK：":"所有趋势严格按自然月均值计算，也支持一键授权或导入你的 Whoop 数据看同款分析 & PK 竞技场：",
+  "https://0xverybigorange.github.io/whoop-daily/"
+ ];
+ return lines.join("\n");
+}
 function renderHistory(){
- const all=D.monthly||[];
+ const rawAll=D.monthly||[];
+ const all=fullMonthsOnly?rawAll.filter(m=>!m.partial&&!m.low_coverage):rawAll;
  if(historyRange!=="all"&&!all.some(m=>m.month.startsWith(historyRange)))historyRange="all";
  const prevByMonth={};
  all.forEach((m,i)=>{prevByMonth[m.month]=i>0?all[i-1]:null;});
  const months=historyRange==="all"?all:all.filter(m=>m.month.startsWith(historyRange));
- const labels=months.map(m=>m.month+(m.partial?" *":""));
+ const labels=months.map(m=>m.month+(m.partial||m.low_coverage?" *":""));
  const mom=(k,mult=1)=>months.map(m=>{const p=prevByMonth[m.month];return p&&has(m[k])&&has(p[k])?Number(((m[k]-p[k])*mult).toFixed(2)):null;});
  const isMom=historyMode==="mom";
+
+ const elig=all.filter(m=>m.n>=5);
  const defs=[["hrv","HRV","ms",1],["rhr","静息心率","bpm",1],["recovery","Recovery","%",1],["sleep","实际睡眠","",1]];
  const trans=defs.map(([k,name,unit,n])=>{
-  const t=(D.transformation||{})[k]; if(!t)return "";
+  let t=(D.transformation||{})[k];
+  if(fullMonthsOnly&&elig.length>=2){
+   const valid=elig.filter(m=>has(m[k]));
+   if(valid.length>=2){
+    const first=valid[0],last=valid[valid.length-1];
+    const hi=valid.reduce((x,y)=>y[k]>x[k]?y:x), lo=valid.reduce((x,y)=>y[k]<x[k]?y:x);
+    t={start_month:first.month,end_month:last.month,start:first[k],end:last[k],delta:last[k]-first[k],delta_pct:first[k]?(last[k]-first[k])/first[k]*100:null,max:{month:hi.month,value:hi[k]},min:{month:lo.month,value:lo[k]}};
+   }
+  }
+  if(!t)return "";
   const v=x=>k==="sleep"?hm(x):fmt(x,n);
   const positive=k==="rhr"?t.delta<0:t.delta>0;
   return '<div class="card"><div class="metric-label"><span>'+name+'</span><span>'+esc(t.start_month)+' → '+esc(t.end_month)+'</span></div>'+
@@ -268,31 +373,98 @@ function renderHistory(){
    '<div class="delta '+(positive?"good":"bad")+'">'+(k==="sleep"?sign(t.delta*60,0)+" 分钟":k==="recovery"?sign(t.delta)+" 个百分点":sign(t.delta)+" "+unit)+' ('+sign(t.delta_pct)+'%)</div>'+
    '<div class="stats" style="display:block"><div>最高 '+t.max.month+' · <span style="color:var(--text)">'+v(t.max.value)+'</span></div><div>最低 '+t.min.month+' · <span style="color:var(--text)">'+v(t.min.value)+'</span></div></div></div>';
  }).join("");
+
+ if(rawAll.length>=2){
+  if(!cmpA||!rawAll.some(m=>m.month===cmpA))cmpA=rawAll[0].month;
+  if(!cmpB||!rawAll.some(m=>m.month===cmpB))cmpB=rawAll[rawAll.length-1].month;
+ }
+ const mA=rawAll.find(m=>m.month===cmpA), mB=rawAll.find(m=>m.month===cmpB);
+ let compareCard="";
+ if(mA&&mB){
+  const cDefs=[
+   ["HRV",mA.hrv,mB.hrv," ms",1,false],
+   ["静息心率",mA.rhr,mB.rhr," bpm",1,true],
+   ["Recovery",mA.recovery,mB.recovery,"%",1,false],
+   ["实际睡眠",mA.sleep,mB.sleep,"h",2,false],
+   ["日均 Strain",mA.strain,mB.strain,"",1,null],
+   ["月运动时长",mA.workout_hours,mB.workout_hours," h",1,false]
+  ];
+  compareCard='<div class="mt">'+card("任意两个月对比",
+   '<div class="controls"><span class="note" style="margin:0">基准月</span>'+options("cmpMonthA",rawAll.map(m=>[m.month,m.month+(m.partial||m.low_coverage?" *":"")]),cmpA)+
+   '<span class="note" style="margin:0">对比月</span>'+options("cmpMonthB",rawAll.map(m=>[m.month,m.month+(m.partial||m.low_coverage?" *":"")]),cmpB)+
+   '<span class="muted" style="font-size:12px">有效天数：'+mA.n+' 天 vs '+mB.n+' 天 · 运动次数：'+mA.workout_count+' 次 vs '+mB.workout_count+' 次</span></div>'+
+   '<div class="compare-grid">'+cDefs.map(([lbl,a,b,u,d,lowGood])=>{
+    const dl=has(a)&&has(b)?b-a:null;
+    const cls=dl===null||lowGood===null?"neutral":(lowGood?(dl<0?"good":"bad"):(dl>0?"good":"bad"));
+    const fmtV=x=>u==="h"?hm(x):fmt(x,d)+u;
+    const fmtD=dl===null?"—":(u==="h"?sign(dl*60,0)+" 分钟":sign(dl,d)+u);
+    return '<div class="compare-item"><div class="clbl">'+lbl+'</div><div class="cvals">'+fmtV(a)+' → '+fmtV(b)+'</div><div class="cdelta '+cls+'">'+fmtD+'</div></div>';
+   }).join("")+'</div>')+'</div>';
+ }
+
  const partial=(D.partial_months||[]).map(m=>m.month+" 仅有 "+m.recorded_days+" 个周期、"+m.n+" 天恢复数据，未纳入主要图表。").join(" ");
+ const momCell=(v,digits=1,u="",lowGood=null)=>{
+  if(!has(v))return '<span class="muted">—</span>';
+  const cls=lowGood===null?"neutral":(lowGood?(v<0?"good":"bad"):(v>0?"good":"bad"));
+  return '<span class="'+cls+'">'+sign(v,digits)+u+'</span>';
+ };
+ const tableRows=tableReverse?[...months].reverse():months;
+ const monthTable=isMom
+  ? table(["月份","有效天数 n","Δ HRV ms","Δ 静息心率","Δ Recovery","Δ 绿区占比","Δ 睡眠(分)","Δ 深睡+REM(分)","Δ 睡眠效率","Δ Strain","Δ 运动次数","Δ 运动时长"],
+     tableRows.map(m=>{
+      const p=prevByMonth[m.month];
+      const dv=(k,mult=1)=>p&&has(m[k])&&has(p[k])?(m[k]-p[k])*mult:null;
+      return [
+       esc(m.month)+(m.partial||m.low_coverage?" *":""), m.n,
+       momCell(dv("hrv"),1,"",false), momCell(dv("rhr"),1,"",true),
+       momCell(dv("recovery"),1,"%",false), momCell(dv("green_pct"),1,"%",false),
+       momCell(dv("sleep",60),0," 分",false), momCell(dv("restorative",60),0," 分",false),
+       momCell(dv("efficiency"),1,"%",false), momCell(dv("strain"),1,"",null),
+       momCell(dv("workout_count"),0,"",null), momCell(dv("workout_hours"),1," h",false)
+      ];
+     }))
+  : table(["月份","有效天数 n","HRV ms","静息心率","Recovery","绿 / 黄 / 红","睡眠","深睡+REM","睡眠效率","规律性","Strain","运动次数","运动时长"],
+     tableRows.map(m=>[
+      esc(m.month)+(m.partial||m.low_coverage?" *":""), m.n, fmt(m.hrv), fmt(m.rhr), fmt(m.recovery)+"%",
+      fmt(m.green_pct,0)+" / "+fmt(m.yellow_pct,0)+" / "+fmt(m.red_pct,0)+"%",
+      hm(m.sleep), hm(m.restorative)+" · "+fmt(m.restorative_pct,0)+"%", fmt(m.efficiency)+"%",
+      has(m.consistency)?fmt(m.consistency,0)+"%":"—",
+      fmt(m.strain), m.workout_count, fmt(m.workout_hours)+" h"
+     ]));
+
  $("history").innerHTML=
- head("身体变化总览",'<span class="muted">'+esc(D.range.start)+' — '+esc(D.range.end)+' · '+D.range.months+' 个月</span>')+
+ head("身体变化总览",'<div class="controls"><span class="muted">'+esc(D.range.start)+' — '+esc(D.range.end)+' · '+all.length+' 个月</span><button class="btn x-share-btn" id="copyXShare">𝕏 一键复制 X 分享文案</button></div>')+
  (trans?'<div class="grid g4">'+trans+'</div>':'<div class="empty">暂无足够的恢复或睡眠数据，持续记录后将显示变化。</div>')+
+ compareCard+
  (all.length===1?'<p class="note">当前只有一个月的数据，已展示该月均值；积累下个月的数据后可查看月环比变化。</p>':'')+
- head("月度趋势",'<div class="controls"><button class="btn'+(isMom?"":" pk-primary")+'" id="modeAvg">月均值</button><button class="btn'+(isMom?" pk-primary":"")+'" id="modeMom">月环比变化</button>'+options("historyRange",[["all","全部月份"]].concat([...new Set(all.map(m=>m.month.slice(0,4)))].map(y=>[y,y+" 年"])),historyRange)+'</div>')+
- '<p class="note">'+esc(D.methodology)+(isMom?" 当前显示每月相对上个月的环比变化量（本月均值 − 上月均值）。":"")+' * 表示未完整结束的月份。'+esc(partial)+'</p>'+
+ head("月度趋势",'<div class="controls"><button class="btn'+(isMom?"":" pk-primary")+'" id="modeAvg">月均值</button><button class="btn'+(isMom?" pk-primary":"")+'" id="modeMom">月环比变化</button><button class="toggle-chip'+(fullMonthsOnly?" active":"")+'" id="toggleFullMonths">'+(fullMonthsOnly?"✓ 仅看完整月份":"仅看完整月份")+'</button>'+options("historyRange",[["all","全部月份"]].concat([...new Set(all.map(m=>m.month.slice(0,4)))].map(y=>[y,y+" 年"])),historyRange)+'</div>')+
+ '<p class="note">'+esc(D.methodology)+(isMom?" 当前显示每月相对上个月的环比变化量（本月均值 − 上月均值），双轴 0 线已对齐。":"")+' * 表示未完整结束或恢复天数少于 15 天的月份。'+esc(partial)+'</p>'+
  '<div class="grid g2">'+
- card(isMom?"HRV 与静息心率 · 月环比变化":"HRV 与静息心率",'<p class="note">'+(isMom?"柱形为 HRV 月环比（左轴绿，+为上升），折线为静息心率月环比（右轴橙，−为下降改善）":"HRV（左轴 · 绿）与静息心率（右轴 · 橙）的月平均值")+'</p>'+canvas("hrvChart"))+
- card(isMom?"Recovery 与绿区占比 · 月环比变化":"Recovery 与恢复区间",'<p class="note">'+(isMom?"柱形为 Recovery 月均值环比（百分点），折线为绿区占比环比":"柱形为绿 / 黄 / 红区占比，折线为 Recovery 月均值")+'</p>'+canvas("recChart"))+
- card(isMom?"睡眠与深睡 / REM · 月环比变化":"睡眠时长与深睡 / REM",'<p class="note">'+(isMom?"柱形为实际睡眠月环比（分钟），折线为深睡+REM 月环比（分钟）":"主睡眠，不包含小睡；单位：小时")+'</p>'+canvas("sleepChart"))+
- card(isMom?"日均 Strain 与训练次数 · 月环比变化":"日均 Strain 与训练次数",'<p class="note">'+(isMom?"柱形为日均 Strain 环比（左轴），折线为月运动次数环比（右轴）":"日 Strain 月均值（左轴 · 橙）与每月运动次数（右轴 · 蓝）")+'</p>'+canvas("strainChart"))+
+ card(isMom?"HRV 与静息心率 · 月环比变化":"HRV 与静息心率",'<p class="note">'+(isMom?"柱形为 HRV 月环比（左轴绿，+为上升），折线为静息心率月环比（右轴橙，−为下降改善），0 线已对齐":"HRV（左轴 · 绿）与静息心率（右轴 · 橙）的月平均值")+'</p>'+canvas("hrvChart"))+
+ card(isMom?"Recovery 与绿区占比 · 月环比变化":"Recovery 与恢复区间",'<p class="note">'+(isMom?"柱形为 Recovery 月均值环比（百分点），折线为绿区占比环比，0 线已对齐":"柱形为绿 / 黄 / 红区占比，折线为 Recovery 月均值")+'</p>'+canvas("recChart"))+
+ card(isMom?"睡眠与深睡 / REM · 月环比变化":"睡眠时长与深睡 / REM",'<p class="note">'+(isMom?"柱形为实际睡眠月环比（分钟），折线为深睡+REM 月环比（分钟），0 线已对齐":"主睡眠，不包含小睡；单位：小时")+'</p>'+canvas("sleepChart"))+
+ card(isMom?"日均 Strain 与训练次数 · 月环比变化":"日均 Strain 与训练次数",'<p class="note">'+(isMom?"柱形为日均 Strain 环比（左轴），折线为月运动次数环比（右轴），0 线已对齐":"日 Strain 月均值（左轴 · 橙，不含未结束周期）与每月运动次数（右轴 · 蓝）")+'</p>'+canvas("strainChart"))+
  '</div>'+
- head("完整月度数据",'<button class="btn" id="sortMonths">'+(tableReverse?"最新月份在前 ↓":"最早月份在前 ↑")+'</button>')+
- card("",table(["月份","有效天数 n","HRV ms","静息心率","Recovery","绿 / 黄 / 红","睡眠","深睡+REM","睡眠效率","Strain","运动次数","运动时长"],
- (tableReverse?[...months].reverse():months).map(m=>[
- esc(m.month)+(m.partial?" *":""),m.n,fmt(m.hrv),fmt(m.rhr),fmt(m.recovery)+"%",
- fmt(m.green_pct,0)+" / "+fmt(m.yellow_pct,0)+" / "+fmt(m.red_pct,0)+"%",
- hm(m.sleep),hm(m.restorative)+" · "+fmt(m.restorative_pct,0)+"%",fmt(m.efficiency)+"%",
- fmt(m.strain),m.workout_count,fmt(m.workout_hours)+" h"])))+
- '<p class="note mt">n 为有 Recovery 评分的天数。绿区 ≥67%，黄区 34–66%，红区 ≤33%。各指标仅使用自身有效记录计算月均值。</p>';
+ head(isMom?"月度环比变化数据（本月均值 − 上月均值）":"完整月度数据",'<button class="btn" id="sortMonths">'+(tableReverse?"最新月份在前 ↓":"最早月份在前 ↑")+'</button>')+
+ card("",monthTable)+
+ '<p class="note mt">n 为有 Recovery 评分的天数。绿区 ≥67%，黄区 34–66%，红区 ≤33%。睡眠规律性已剔除 0% 占位值；Strain 与热量已剔除当天未结束周期。</p>';
+
  $("historyRange").onchange=e=>{historyRange=e.target.value;renderHistory();};
  $("modeAvg").onclick=()=>{historyMode="avg";renderHistory();};
  $("modeMom").onclick=()=>{historyMode="mom";renderHistory();};
+ $("toggleFullMonths").onclick=()=>{fullMonthsOnly=!fullMonthsOnly;renderHistory();};
  $("sortMonths").onclick=()=>{tableReverse=!tableReverse;renderHistory();};
+ if($("cmpMonthA"))$("cmpMonthA").onchange=e=>{cmpA=e.target.value;renderHistory();};
+ if($("cmpMonthB"))$("cmpMonthB").onchange=e=>{cmpB=e.target.value;renderHistory();};
+ $("copyXShare").onclick=async ()=>{
+  const txt=buildXShareText(rawAll,fullMonthsOnly);
+  const btn=$("copyXShare");
+  try{await navigator.clipboard.writeText(txt);}catch(_){
+   const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand("copy");document.body.removeChild(ta);
+  }
+  btn.textContent="✓ 已复制 X 文案";btn.classList.add("copied");
+  setTimeout(()=>{if($("copyXShare")){$("copyXShare").textContent="𝕏 一键复制 X 分享文案";$("copyXShare").classList.remove("copied");}},2400);
+ };
  if(!isMom){
   chart("hrvChart",labels,[ds("HRV",months.map(m=>m.hrv),C.green,{fill:true,backgroundColor:alpha(C.green,"12")}),ds("静息心率",months.map(m=>m.rhr),C.orange,{yAxisID:"y2"})],{y:"HRV ms",yColor:C.green,y2:"RHR bpm",y2Color:C.orange});
   chart("recChart",labels,[
@@ -312,26 +484,42 @@ function renderHistory(){
   ],{y:"Strain",yColor:C.orange,zero:true,y2:"运动次数",y2Color:C.blue,y2zero:true});
  } else {
   const dHrv=mom("hrv"), dRhr=mom("rhr"), dRec=mom("recovery"), dGreen=mom("green_pct"), dSleep=mom("sleep",60), dRest=mom("restorative",60), dStrain=mom("strain"), dWorkouts=mom("workout_count");
+  const ax1=alignZeroAxes(dHrv,dRhr), ax2=alignZeroAxes(dRec,dGreen), ax3=alignZeroAxes(dSleep,dRest), ax4=alignZeroAxes(dStrain,dWorkouts);
   chart("hrvChart",labels,[
-   bar("Δ HRV ms",dHrv,dHrv.map(v=>v==null?alpha(C.muted,"44"):v>=0?alpha(C.green,"bb"):alpha(C.red,"bb"))),
+   bar("Δ HRV ms",dHrv,dHrv.map(v=>v==null?alpha(C.gray,"44"):v>=0?alpha(C.green,"bb"):alpha(C.red,"bb"))),
    ds("Δ 静息心率 bpm",dRhr,C.orange,{yAxisID:"y2"})
-  ],{y:"Δ HRV ms",yColor:C.green,y2:"Δ RHR bpm",y2Color:C.orange});
+  ],{y:"Δ HRV ms",yColor:C.green,y2:"Δ RHR bpm",y2Color:C.orange,...ax1});
   chart("recChart",labels,[
-   bar("Δ Recovery 百分点",dRec,dRec.map(v=>v==null?alpha(C.muted,"44"):v>=0?alpha(C.green,"bb"):alpha(C.red,"bb"))),
-   ds("Δ 绿区占比 百分点",dGreen,"#ffffff",{borderWidth:2})
-  ],{y:"Δ 百分点"});
+   bar("Δ Recovery 百分点",dRec,dRec.map(v=>v==null?alpha(C.gray,"44"):v>=0?alpha(C.green,"bb"):alpha(C.red,"bb"))),
+   ds("Δ 绿区占比 百分点",dGreen,C.blue,{yAxisID:"y2"})
+  ],{y:"Δ Recovery",yColor:C.green,y2:"Δ 绿区%",y2Color:C.blue,...ax2});
   chart("sleepChart",labels,[
-   bar("Δ 实际睡眠 分钟",dSleep,dSleep.map(v=>v==null?alpha(C.muted,"44"):v>=0?alpha(C.green,"bb"):alpha(C.red,"bb"))),
-   ds("Δ 深睡+REM 分钟",dRest,C.purple)
-  ],{y:"Δ 分钟"});
+   bar("Δ 实际睡眠 分钟",dSleep,dSleep.map(v=>v==null?alpha(C.gray,"44"):v>=0?alpha(C.green,"bb"):alpha(C.red,"bb"))),
+   ds("Δ 深睡+REM 分钟",dRest,C.purple,{yAxisID:"y2"})
+  ],{y:"Δ 睡眠(分)",yColor:C.green,y2:"Δ 深睡+REM(分)",y2Color:C.purple,...ax3});
   chart("strainChart",labels,[
-   bar("Δ 日均 Strain",dStrain,dStrain.map(v=>v==null?alpha(C.muted,"44"):v>=0?alpha(C.orange,"bb"):alpha(C.blue,"aa"))),
+   bar("Δ 日均 Strain",dStrain,dStrain.map(v=>v==null?alpha(C.gray,"44"):v>=0?alpha(C.orange,"bb"):alpha(C.blue,"bb"))),
    ds("Δ 运动次数",dWorkouts,C.blue,{yAxisID:"y2"})
-  ],{y:"Δ Strain",yColor:C.orange,y2:"Δ 运动次数",y2Color:C.blue});
+  ],{y:"Δ Strain",yColor:C.orange,y2:"Δ 次数",y2Color:C.blue,...ax4});
  }
 }
-
-let sportMetric="next_recovery_adj", yearMetric="monthly_count", showAllSports=false;
+let sportMetric="next_recovery_adj", yearMetric="monthly_count", showAllSports=false, calMode="recovery", hrZoneMode="pct", aeroSport="running";
+function calColor(d,mode){
+ if(mode==="recovery"){
+  if(!has(d.recovery))return "#1c2622";
+  if(d.recovery>=80)return "#16ec83";
+  if(d.recovery>=67)return "#13b568";
+  if(d.recovery>=50)return "#e5be53";
+  if(d.recovery>=34)return "#c99738";
+  return "#e0536a";
+ }else{
+  if(!has(d.strain)||d.unfinished)return "#1c2622";
+  if(d.strain>=16)return "#ff647c";
+  if(d.strain>=14)return "#ff9f43";
+  if(d.strain>=10)return "#4daafc";
+  return "#2a556e";
+ }
+}
 function renderMining(){
  const source=D.mining||{};
  const m={...source,sports:source.sports||[],yearly:source.yearly||{},no_workout:source.no_workout||{n:0}};
@@ -341,14 +529,14 @@ function renderMining(){
  const ya=years[0], yb=years[years.length-1];
  const preferred=["weightlifting","swimming","running","stairmaster","badminton","skiing","ice-bath","walking","elliptical","pickleball","hiit","soccer"];
  const personal=typeof OWNER_D!=="undefined"&&OWNER_D&&D!==OWNER_D;
- const sports=showAllSports?m.sports:m.sports.filter((s,i)=>preferred.includes(s.sport)||(personal&&i<12));
+ const sports=showAllSports?m.sports:m.sports.filter((s,i)=>(s.paired_n>=5)&&(preferred.includes(s.sport)||personal||i<12));
  const by=Object.fromEntries(m.sports.map(s=>[s.sport,s]));
  const metricDefs={
- next_recovery_adj:["次日 Recovery 相对当月均值","个百分点"],
- next_hrv_adj:["次日 HRV 相对当月均值","ms"],
- next_recovery:["次日 Recovery","%"],
- next_hrv:["次日 HRV","ms"],
- next_hrv_delta:["次日 HRV 较运动当天变化","ms"]
+  next_recovery_adj:["次日 Recovery 相对当月均值","个百分点"],
+  next_hrv_adj:["次日 HRV 相对当月均值","ms"],
+  next_recovery:["次日 Recovery","%"],
+  next_hrv:["次日 HRV","ms"],
+  next_hrv_delta:["次日 HRV 较运动当天变化","ms"]
  };
  const yearDefs={monthly_count:["每月平均次数","次"],monthly_hours:["每月平均时长","小时"],count:["累计次数","次"],hours:["累计时长","小时"]};
  const sleepDiff=has(b[3].recovery)&&has(b[0].recovery)?b[3].recovery-b[0].recovery:null;
@@ -359,6 +547,113 @@ function renderMining(){
   const a=s.years[ya]||{},c=s.years[yb]||{};
   return s.name+" "+fmt(a.share_pct)+"% → "+fmt(c.share_pct)+"%";
  };
+
+ let bedtimeCard="";
+ const bm=m.bedtime_matrix;
+ if(bm&&bm.cells&&bm.cells.length===2){
+  const cellBg=v=>!has(v)?"var(--panel2)":(v>=67?"#16ec831e":v>=50?"#ffd16618":"#ff647c1c");
+  const c01=bm.cells[0][1], c11=bm.cells[1][1], c00=bm.cells[0][0], c10=bm.cells[1][0];
+  const take=(has(c01.recovery)&&has(c11.recovery))
+   ? '同样睡足 6 小时以上，午夜前入睡 Recovery 均值为 <b class="good">'+fmt(c01.recovery)+'%</b>（n='+c01.n+'），午夜后只有 <b>'+fmt(c11.recovery)+'%</b>（n='+c11.n+'）；不足 6 小时则是 '+fmt(c00.recovery)+'% vs '+fmt(c10.recovery)+'%。控制睡眠时长后，早睡本身仍与更高恢复显著相关。'
+   : '按入睡时间与睡眠时长交叉分组（先求各月均值，再各月等权平均），排除“早睡通常睡得更久”的混杂效应。';
+  bedtimeCard='<div class="mt">'+card("「入睡时间 × 睡眠时长」二维矩阵（控制时长变量）",
+   '<p class="note">'+take+'</p>'+
+   '<table class="matrix-tbl"><thead><tr><th></th>'+bm.cols.map(c=>'<th>'+esc(c)+'</th>').join("")+'</tr></thead><tbody>'+
+   bm.rows.map((rLbl,ri)=>'<tr><td class="row-lbl">'+esc(rLbl)+'</td>'+bm.cells[ri].map(c=>'<td style="background:'+cellBg(c.recovery)+'"><div class="m-big">'+fmt(c.recovery)+'%</div><div class="m-sub">HRV '+fmt(c.hrv)+' ms · RHR '+fmt(c.rhr)+'</div><div class="m-sub">n='+c.n+' 天 · '+c.months+' 个月</div></td>').join("")+'</tr>').join("")+
+   '</tbody></table>')+'</div>';
+ }
+
+ let rsCard="";
+ const rsm=m.recovery_strain_matrix;
+ if(rsm&&rsm.rows&&rsm.rows.length){
+  const cellBg=v=>!has(v)?"var(--panel2)":(v>=60?"#16ec831c":v>=50?"#ffd16616":"#ff647c1c");
+  rsCard='<div class="mt">'+card("恢复灯号 × 当天训练匹配度（及次日恢复影响）",
+   '<p class="note">观察不同晨起恢复灯号下实际执行的 Strain 分布，以及对应次日 Recovery（按月均值等权汇总；样本 n&lt;5 标为小样本提示）。</p>'+
+   '<div class="tablewrap"><table class="matrix-tbl"><thead><tr><th>晨起恢复</th><th>天数 / 均 Strain</th>'+rsm.cols.map(c=>'<th>'+esc(c)+'</th>').join("")+'</tr></thead><tbody>'+
+   rsm.rows.map(r=>'<tr><td class="row-lbl">'+esc(r.label)+'</td><td style="background:var(--panel2)"><div class="m-big" style="font-size:16px">'+r.n+' 天</div><div class="m-sub">均 Strain '+fmt(r.avg_strain)+'</div><div class="m-sub">高负荷占 '+fmt(r.high_pct,0)+'%</div></td>'+
+    r.cells.map(c=>'<td style="background:'+cellBg(c.next_recovery)+'"><div class="m-big">'+(has(c.next_recovery)?fmt(c.next_recovery)+'%':'—')+'</div><div class="m-sub">占比 '+fmt(c.pct,0)+'%（'+c.n+' 天）</div><div class="m-sub">次日 HRV '+fmt(c.next_hrv)+'</div>'+(c.low_n?'<span class="low-n-tag">小样本 n='+c.n+'</span>':'')+'</td>').join("")+'</tr>').join("")+
+   '</tbody></table></div>')+'</div>';
+ }
+
+ let loadCalHtml="";
+ const lw=m.load_warning, cal=m.calendar||[];
+ if((lw&&lw.latest)||cal.length){
+  let acwrBox='<div class="empty">需要至少 14 天已结束周期记录以计算 7 天 / 28 天负荷比。</div>';
+  if(lw&&lw.latest){
+   const la=lw.latest;
+   acwrBox='<div class="acwr-hero"><div><div class="muted" style="font-size:12px">截至 '+esc(la.date)+'（仅已结束周期） · 7天 / 28天 Strain 比值</div><div style="display:flex;align-items:baseline;gap:10px;margin-top:4px"><span class="acwr-val">'+fmt(la.ratio,2)+'</span><span class="acwr-pill '+esc(la.level)+'">'+esc(la.zone)+'</span></div></div>'+
+    '<div class="stats" style="margin:0;padding:0;border:0"><div>近 7 天均 Strain<b>'+fmt(la.strain_7d,2)+'</b></div><div>近 28 天均 Strain<b>'+fmt(la.strain_28d,2)+'</b></div><div>近 7 天高负荷(≥14)<b>'+la.high_days_7d+' 天</b></div></div></div>'+
+    '<p class="note">ACWR 风格滚动负荷辅助指标：0.80–1.15 为稳态适应区间，&gt;1.25 提示短期负荷累积偏快、需防透支（非医疗诊断）。</p>'+canvas("acwrChart");
+  }
+  let calBox='<div class="empty">暂无日历数据。</div>';
+  if(cal.length){
+   const recentCal=cal.slice(-365);
+   const cellsHtml=recentCal.map(d=>{
+    const tip=d.date+' | Rec '+(has(d.recovery)?d.recovery+'%':'缺失')+' | Strain '+(d.unfinished?'进行中':(has(d.strain)?d.strain:'缺失'))+(has(d.hrv)?' | HRV '+d.hrv:'')+(d.workouts?' | 运动 '+d.workouts+' 次':'');
+    return '<div class="hm-cell" style="background:'+calColor(d,calMode)+'" title="'+esc(tip)+'"></div>';
+   }).join("");
+   const legend=calMode==="recovery"
+    ? '<span class="hm-swatch" style="background:#1c2622"></span>缺失 <span class="hm-swatch" style="background:#e0536a"></span>红区 <span class="hm-swatch" style="background:#e5be53"></span>黄区 <span class="hm-swatch" style="background:#13b568"></span>绿区 <span class="hm-swatch" style="background:#16ec83"></span>≥80%'
+    : '<span class="hm-swatch" style="background:#1c2622"></span>缺失/进行中 <span class="hm-swatch" style="background:#2a556e"></span>&lt;10 <span class="hm-swatch" style="background:#4daafc"></span>10–14 <span class="hm-swatch" style="background:#ff9f43"></span>14–16 <span class="hm-swatch" style="background:#ff647c"></span>≥16';
+   calBox='<div class="controls" style="margin-bottom:8px"><button class="btn'+(calMode==="recovery"?" pk-primary":"")+'" id="calRec">按 Recovery 着色</button><button class="btn'+(calMode==="strain"?" pk-primary":"")+'" id="calStr">按 Strain 着色</button><span class="muted" style="font-size:12px">近 '+recentCal.length+' 天（悬停查看详情）</span></div>'+
+    '<div class="hm-wrap"><div class="hm-grid">'+cellsHtml+'</div></div><div class="hm-legend">'+legend+'</div>';
+  }
+  loadCalHtml=head("02B · 负荷累积预警与训练日历")+
+   '<div class="grid g2">'+card("7 天 / 28 天 Strain 滚动负荷比",acwrBox)+card("训练与恢复日历热力图",calBox)+'</div>';
+ }
+
+ let hrAeroHtml="";
+ const hz=m.hr_zones, aero=m.aerobic||{};
+ const aeroKeys=Object.keys(aero);
+ if((hz&&hz.totals&&hz.totals.total>0)||aeroKeys.length){
+  if(aeroKeys.length&&!aero[aeroSport])aeroSport=aeroKeys[0];
+  let hzBox='<div class="empty">暂无心率区间记录。</div>';
+  if(hz&&hz.totals&&hz.totals.total>0){
+   const t=hz.totals;
+   hzBox='<div class="controls" style="margin-bottom:8px"><button class="btn'+(hrZoneMode==="pct"?" pk-primary":"")+'" id="hzPct">占比 %</button><button class="btn'+(hrZoneMode==="min"?" pk-primary":"")+'" id="hzMin">分钟数</button>'+
+    '<span class="muted" style="font-size:12px">累计 Zone 4–5 高强度：<b>'+fmt(t.z45,0)+' 分钟</b>（'+fmt(t.z45_pct,1)+'%）</span></div>'+
+    '<div class="stats" style="margin:0 0 10px;padding:0;border:0"><div>Zone 0–1<b>'+fmt(t.z01_pct,1)+'%</b></div><div>Zone 2<b>'+fmt(t.z2_pct,1)+'%</b></div><div>Zone 3<b>'+fmt(t.z3_pct,1)+'%</b></div><div>Zone 4–5<b>'+fmt(t.z45,0)+' 分</b></div></div>'+
+    canvas("hrZoneChart");
+  }
+  let aeroBox='<div class="empty">暂无跑步或游泳记录。</div>';
+  if(aeroKeys.length){
+   const a=aero[aeroSport];
+   const gpsNote=a.gps_valid_count>0
+    ? '有效户外 GPS 配速记录 '+a.gps_valid_count+' 次（已自动剔除 '+a.filtered_anomalous+' 条室内/漂移异常距离）。'
+    : '共 '+a.total_count+' 次'+a.name+'，大多为室内/无户外 GPS 距离（已过滤 '+a.filtered_anomalous+' 条异常距离，避免失真配速），下方展示月均心率与负荷效率。';
+   const gpsTable=a.gps_valid&&a.gps_valid.length
+    ? table(["日期","距离 km","时长","平均心率","配速"],a.gps_valid.map(g=>[esc(g.date),fmt(g.km,2),fmt(g.duration_min,0)+" 分",fmt(g.avg_hr,0),fmt(g.pace,2)+(aeroSport==="running"?" 分/km":" 分/100m")]))
+    : "";
+   aeroBox='<div class="controls" style="margin-bottom:8px">'+aeroKeys.map(k=>'<button class="btn'+(aeroSport===k?" pk-primary":"")+'" data-aero="'+k+'">'+esc(aero[k].name)+'（'+aero[k].total_count+' 次）</button>').join("")+'</div>'+
+    '<p class="note">'+esc(gpsNote)+'</p>'+canvas("aerobicChart")+gpsTable;
+  }
+  hrAeroHtml=head("03B · 心率区间分布（Zone 0–5）与有氧效率")+
+   '<div class="grid g2">'+card("月度心率区间分布（Zone 0–5）",hzBox)+card("有氧效率趋势（跑步 / 游泳）",aeroBox)+'</div>';
+ }
+
+ let travelHtml="";
+ const tr=m.travel;
+ if(tr&&tr.unique_tzs&&tr.unique_tzs.length>1){
+  const h=tr.home, aw=tr.away;
+  travelHtml=head("03C · 旅行、时差与高海拔适应")+
+   card("跨时区状态对比与出行前后 7 天变化",
+    '<p class="note">检测到 <b>'+tr.unique_tzs.length+' 个时区</b>（'+esc(tr.unique_tzs.join(" / "))+'）、共 <b>'+tr.shift_count+' 次</b>时区切换；常驻时区 '+esc(tr.home_tz)+'。注意：出行期常叠加滑雪/徒步负荷或高海拔，变化为综合环境与负荷效应。</p>'+
+    '<div class="grid g2" style="margin-bottom:14px">'+
+    '<div class="compare-item"><div class="clbl">'+esc(h.label)+'（n='+h.n+' 天）</div><div class="cvals">Recovery '+fmt(h.recovery)+'% · HRV '+fmt(h.hrv)+' ms</div><div class="muted" style="font-size:12px">RHR '+fmt(h.rhr)+' bpm · SpO2 '+fmt(h.spo2)+'% · 睡眠 '+hm(h.sleep)+'</div></div>'+
+    '<div class="compare-item"><div class="clbl">'+esc(aw.label)+'（n='+aw.n+' 天）</div><div class="cvals">Recovery '+fmt(aw.recovery)+'% · HRV '+fmt(aw.hrv)+' ms</div><div class="muted" style="font-size:12px">RHR '+fmt(aw.rhr)+' bpm · SpO2 '+fmt(aw.spo2)+'% · 睡眠 '+hm(aw.sleep)+'</div></div>'+
+    '</div>'+
+    (tr.trips&&tr.trips.length
+     ? table(["出行时段","天数","目的时区","出发前7天 → 出行7天 Recovery","RHR (bpm)","HRV (ms)","SpO2 (%)"],
+        tr.trips.map(t=>[
+         esc(t.start)+' → '+esc(t.end), t.days, esc(t.tz),
+         fmt(t.pre.recovery)+'% → '+fmt(t.post.recovery)+'%',
+         fmt(t.pre.rhr)+' → '+fmt(t.post.rhr),
+         fmt(t.pre.hrv)+' → '+fmt(t.post.hrv),
+         fmt(t.pre.spo2)+'% → '+fmt(t.post.spo2)+'%'
+        ]))
+     : '<div class="empty">暂无连续 2 天以上的跨时区出行记录。</div>'));
+ }
+
  $("mining").innerHTML=
  head("01 · 睡眠时长与醒来后的恢复")+
  '<p class="note">睡眠按醒来日期归属，对应醒来当天的 Recovery，也就是这一夜睡醒后的状态。分组统计先求各月均值，再对各月等权平均。</p>'+
@@ -366,27 +661,32 @@ function renderMining(){
  card("不同睡眠时长的 Recovery 与 HRV",canvas("bucketChart"))+
  card("睡得更久，恢复更好",(has(sleepDiff)||has(sleepHrv)?'<p class="lead">睡足 7 小时与不足 5 小时相比，Recovery 相差 <b class="good">'+sign(sleepDiff)+' 个百分点</b>，HRV 相差 <b class="good">'+sign(sleepHrv)+' ms</b>。</p>':'<p class="lead">当前数据尚不足以比较睡足 7 小时与不足 5 小时的恢复情况，继续记录后可查看关联。</p>')+
  table(["睡眠","天数","Recovery","HRV","月内 Recovery 偏差"],b.map(x=>[esc(x.label),x.n,fmt(x.recovery)+"%",fmt(x.hrv),sign(x.recovery_adj)]))+
- (bedtime?'<div class="context"><b>'+esc(bedtime.title)+'：</b>'+esc(bedtime.summary)+'</div>':''))+ 
+ (bedtime?'<div class="context"><b>'+esc(bedtime.title)+'：</b>'+esc(bedtime.summary)+'</div>':''))+
  '</div>'+
+ bedtimeCard+
  head("02 · 训练负荷与运动项目")+
  '<div class="grid g2">'+
  card("高负荷日之后的恢复",canvas("loadChart"))+
  card("高负荷与次日变化",table(["情况","天数","次日 Recovery","次日 HRV","HRV 变化"],sg.map(x=>[esc(x.label),x.n,fmt(x.next_recovery)+"%",fmt(x.next_hrv),sign(x.next_hrv_delta)]))+
  '<div class="context">Strain ≥14 的次日，Recovery 平均变化 '+sign(sg[0].next_recovery_delta)+' 个百分点，HRV 平均变化 '+sign(sg[0].next_hrv_delta)+' ms。高负荷后睡足 6 小时与不足 6 小时的次日 Recovery 分别为 '+fmt(sg[2].next_recovery)+'% 和 '+fmt(sg[3].next_recovery)+'%。</div>')+
  '</div>'+
+ rsCard+
+ loadCalHtml+
  '<div class="mt">'+card("不同运动项目与次日恢复",
  '<div class="controls"><span class="note" style="margin:0">查看指标</span>'+options("sportMetric",Object.entries(metricDefs).map(([k,v])=>[k,v[0]]),sportMetric)+
- '<button class="btn" id="allSports">'+(showAllSports?"只看主要项目":"显示全部项目")+'</button></div>'+
- '<p class="note mt">月内偏差 = 次日指标减去其所在月份的均值，用于减少长期体能变化的影响。同一天的多个项目会分别计入；这些是相关性，不能证明运动导致了恢复变化。</p>'+
+ '<button class="btn" id="allSports">'+(showAllSports?"仅看样本 n≥5 项目":"显示全部项目（含 n<5）")+'</button></div>'+
+ '<p class="note mt">默认仅展示次日有效样本 n≥5 的项目，避免极小样本（如 n=1）拉歪横轴。月内偏差 = 次日指标减去其所在月份的均值。</p>'+
  canvas("sportChart","tall")+
  table(["项目","次数","总时长","平均 Strain","平均时长","次日有效天数","次日 Recovery","次日 HRV","HRV 变化","月内 Recovery 偏差"],
- sports.map(s=>[esc(s.name)+(s.paired_n<10?' <span class="muted">· 样本少</span>':''),s.count,fmt(s.hours)+" h",fmt(s.avg_strain),fmt(s.avg_duration_min,0)+" 分",s.paired_n,fmt(s.next_recovery)+"%",fmt(s.next_hrv),sign(s.next_hrv_delta),sign(s.next_recovery_adj)])
+ sports.map(s=>[esc(s.name)+(s.paired_n<5?' <span class="low-n-tag">n='+s.paired_n+' 小样本</span>':s.paired_n<10?' <span class="muted">· 样本较少</span>':''),s.count,fmt(s.hours)+" h",fmt(s.avg_strain),fmt(s.avg_duration_min,0)+" 分",s.paired_n,fmt(s.next_recovery)+"%",fmt(s.next_hrv),sign(s.next_hrv_delta),sign(s.next_recovery_adj)])
  .concat([["无运动记录日","—","—","—","—",m.no_workout.n,fmt(m.no_workout.next_recovery)+"%",fmt(m.no_workout.next_hrv),sign(m.no_workout.next_hrv_delta),sign(m.no_workout.next_recovery_adj)]]))+
  '<p class="note mt">运动时长按 Whoop 原始记录计算。部分冰浴记录持续数小时，且冰浴没有 Strain 评分，因此其时长可能包含其他活动，不宜视为实际冰浴时间。</p>')+'</div>'+
  head("03 · "+(years.length>1?esc(ya)+" vs "+esc(yb)+" 训练结构演变":years.length?esc(ya)+" 年训练结构":"训练结构"),options("yearMetric",Object.entries(yearDefs).map(([k,v])=>[k,v[0]]),yearMetric))+
  '<div class="grid g2">'+years.map(y=>{const a=m.yearly[y];return card(y+" 年",'<div class="stats" style="margin:0;padding:0;border:0"><div>累计运动<b>'+a.workout_count+' 次</b></div><div>累计时长<b>'+fmt(a.workout_hours)+' h</b></div><div>每月平均次数<b>'+fmt(a.monthly_workouts)+'</b></div><div>每月平均时长<b>'+fmt(a.monthly_workout_hours)+' h</b></div><div>统计月份<b>'+a.months+'</b></div></div>');}).join("")+'</div>'+
  '<div class="mt">'+card("训练项目对比",'<p class="note">'+(()=>{const keys=["weightlifting","running","swimming"].filter(k=>by[k]);const chosen=keys.length?keys:m.sports.slice(0,3).map(x=>x.sport);const texts=chosen.map(shiftText).filter(Boolean);return texts.length?texts.map(esc).join("；")+"（占当年运动次数）。":"暂无可比较的运动项目。";})()+'按月平均值比较不同时间段的训练结构。</p>'+canvas("yearChart","tall")+
  table(["项目"].concat(years.flatMap(y=>[y+" 次数",y+" 时长",y+" 占比"])),sports.map(s=>[esc(s.name)].concat(years.flatMap(y=>{const a=s.years[y]||{};return [a.count??0,fmt(a.hours)+" h",fmt(a.share_pct)+"%"];})))))+'</div>'+
+ hrAeroHtml+
+ travelHtml+
  head("04 · 身体变化里程碑与 "+(Number(yb||2026)+1)+" 年优化建议")+
  '<div class="grid g2">'+card("关键里程碑",'<div class="timeline">'+((D.milestones||[]).length?"":'<div class="empty">暂无里程碑，持续记录后将在这里显示。</div>')+(D.milestones||[]).map(x=>'<div class="event"><time>'+esc(x.month)+'</time><h3>'+esc(x.title)+'</h3><div class="muted">'+esc(x.detail)+'</div></div>').join("")+'</div>')+
  '<div class="stack">'+(D.recommendations||[]).map((x,i)=>card('<span style="color:var(--orange);margin-right:8px">0'+(i+1)+'</span>'+esc(x.title),'<p class="muted">'+esc(x.detail)+'</p>')).join("")+'</div></div>'+
@@ -396,28 +696,61 @@ function renderMining(){
  $("sportMetric").onchange=e=>{sportMetric=e.target.value;renderMining();};
  $("yearMetric").onchange=e=>{yearMetric=e.target.value;renderMining();};
  $("allSports").onclick=()=>{showAllSports=!showAllSports;renderMining();};
+ if($("calRec"))$("calRec").onclick=()=>{calMode="recovery";renderMining();};
+ if($("calStr"))$("calStr").onclick=()=>{calMode="strain";renderMining();};
+ if($("hzPct"))$("hzPct").onclick=()=>{hrZoneMode="pct";renderMining();};
+ if($("hzMin"))$("hzMin").onclick=()=>{hrZoneMode="min";renderMining();};
+ document.querySelectorAll("[data-aero]").forEach(btn=>btn.onclick=()=>{aeroSport=btn.dataset.aero;renderMining();});
 
  chart("bucketChart",b.map(x=>x.label),[
- bar("Recovery %",b.map(x=>x.recovery),[C.red,C.yellow,C.green,"#36c9a0"].map(c=>alpha(c,"bb"))),
- ds("HRV ms",b.map(x=>x.hrv),C.blue,{yAxisID:"y2",pointRadius:4})
+  bar("Recovery %",b.map(x=>x.recovery),[C.red,C.yellow,C.green,"#36c9a0"].map(c=>alpha(c,"bb"))),
+  ds("HRV ms",b.map(x=>x.hrv),C.blue,{yAxisID:"y2",pointRadius:4})
  ],{y:"Recovery %",min:0,max:100,y2:"HRV ms"});
- chart("loadChart",sg.map(x=>x.label.replace("Strain ","")),[
- bar("次日 Recovery %",sg.map(x=>x.next_recovery),alpha(C.green,"aa")),
- ds("次日 HRV ms",sg.map(x=>x.next_hrv),C.orange,{yAxisID:"y2",pointRadius:4})
- ],{y:"Recovery %",min:0,max:100,y2:"HRV ms"});
+
+ const loadLabels=[["高负荷","≥14"],["较低负荷","<14"],["高负荷","睡≥6h"],["高负荷","睡<6h"],["连续高负荷","≥2天"]];
+ chart("loadChart",loadLabels,[
+  bar("次日 Recovery %",sg.map(x=>x.next_recovery),alpha(C.green,"bb")),
+  bar("次日 HRV ms",sg.map(x=>x.next_hrv),alpha(C.orange,"bb"),{yAxisID:"y2"})
+ ],{type:"bar",y:"Recovery %",min:0,max:100,y2:"HRV ms",y2zero:true,xAutoSkip:false,xFontSize:10});
+
+ if(lw&&lw.series&&lw.series.length){
+  const s=lw.series.slice(-90);
+  chart("acwrChart",s.map(x=>x.date.slice(5)),[
+   ds("7d/28d 比值",s.map(x=>x.ratio),C.orange,{fill:true,backgroundColor:alpha(C.orange,"18"),pointRadius:1.5}),
+   ds("7天均 Strain",s.map(x=>x.strain_7d),C.blue,{yAxisID:"y2",pointRadius:1,borderDash:[4,3]})
+  ],{y:"负荷比值",yColor:C.orange,y2:"7d Strain",y2Color:C.blue,xMaxTicks:10});
+ }
+
+ if(hz&&hz.monthly&&hz.monthly.length&&hz.totals.total>0){
+  const hmRows=hz.monthly, pfx=hrZoneMode==="pct"?"_pct":"";
+  chart("hrZoneChart",hmRows.map(x=>x.month),[
+   bar("Zone 0–1",hmRows.map(x=>x["z01"+pfx]),"#4c7565",{stack:"z",borderRadius:0}),
+   bar("Zone 2",hmRows.map(x=>x["z2"+pfx]),C.blue,{stack:"z",borderRadius:0}),
+   bar("Zone 3",hmRows.map(x=>x["z3"+pfx]),C.yellow,{stack:"z",borderRadius:0}),
+   bar("Zone 4–5",hmRows.map(x=>x["z45"+pfx]),C.red,{stack:"z",borderRadius:0})
+  ],{type:"bar",stacked:true,y:hrZoneMode==="pct"?"占比 %":"分钟",max:hrZoneMode==="pct"?100:undefined,zero:true});
+ }
+
+ if(aeroKeys.length&&aero[aeroSport]&&aero[aeroSport].monthly.length){
+  const am=aero[aeroSport].monthly;
+  chart("aerobicChart",am.map(x=>x.month),[
+   ds("平均心率 bpm",am.map(x=>x.avg_hr),C.red,{pointRadius:3}),
+   bar("平均 Strain",am.map(x=>x.avg_strain),alpha(C.blue,"99"),{yAxisID:"y2"})
+  ],{y:"平均心率 bpm",yColor:C.red,y2:"Strain",y2Color:C.blue,y2zero:true});
+ }
+
  const sportRows=sports.filter(s=>s.paired_n>0);
  $("sportChart").parentElement.style.height=Math.max(380,sportRows.length*38+110)+"px";
  if(!sportRows.length){$("sportChart").parentElement.style.height="auto";$("sportChart").parentElement.innerHTML='<div class="empty">暂无足够的运动及次日恢复数据。</div>';}
- chart("sportChart",sportRows.map(s=>s.name),[
- bar(metricDefs[sportMetric][0],sportRows.map(s=>s[sportMetric]),sportRows.map(s=>s[sportMetric]>=0?alpha(C.green,"bb"):alpha(C.red,"bb")),{barPercentage:0.72,categoryPercentage:0.82})
+ chart("sportChart",sportRows.map(s=>s.name+" (n="+s.paired_n+(s.paired_n<5?"·小样本":"")+")"),[
+  bar(metricDefs[sportMetric][0],sportRows.map(s=>s[sportMetric]),sportRows.map(s=>s[sportMetric]>=0?alpha(C.green,"bb"):alpha(C.red,"bb")),{barPercentage:0.72,categoryPercentage:0.82})
  ],{type:"bar",horizontal:true,x:metricDefs[sportMetric][1],xMaxTicks:8,yAutoSkip:false});
+
  const ys=sports.slice(0,showAllSports?sports.length:12);
  $("yearChart").parentElement.style.height=Math.max(380,ys.length*40+110)+"px";
  if(!ys.length){$("yearChart").parentElement.style.height="auto";$("yearChart").parentElement.innerHTML='<div class="empty">暂无运动项目记录。</div>';}
  chart("yearChart",ys.map(s=>s.name),years.map((y,i)=>bar(y,ys.map(s=>(s.years[y]||{})[yearMetric]||0),i===0?C.blue:C.orange,{barPercentage:0.76,categoryPercentage:0.82})),{type:"bar",horizontal:true,yAutoSkip:false});
 }
-
-
 const CLIENT_SPORTS={"weightlifting": "力量训练", "swimming": "游泳", "running": "跑步", "stairmaster": "楼梯机", "badminton": "羽毛球", "walking": "步行", "elliptical": "椭圆机", "ice-bath": "冰浴", "activity": "其他活动", "pickleball": "匹克球", "hiit": "HIIT", "soccer": "足球", "spin": "动感单车", "cycling": "骑行", "weightlifting_msk": "力量训练（肌骨）", "skiing": "滑雪", "rowing": "划船", "functional-fitness": "功能性训练", "boxing": "拳击", "meditation": "冥想", "f45-training": "F45", "hiking-rucking": "徒步", "commuting": "通勤", "sauna": "桑拿", "scootering": "滑板车", "yoga": "瑜伽", "tennis": "网球", "stretching": "拉伸"};
 const PKParser=(()=>{
  const norm=h=>String(h??"").replace(/^\uFEFF/,"").normalize("NFKC").trim().toLowerCase().replace(/[^a-z0-9\u3400-\u9fff]+/g,"");
@@ -600,9 +933,12 @@ const PKParser=(()=>{
    const b=e.name.split("/").pop().toLowerCase();
    return /^(physiological_cycles|sleeps|workouts|daily_summary)(?:\s*\(\d+\))?\.csv$/.test(b);
   });
-  // Our own archive also contains raw API CSVs; its daily_summary.csv is the complete daily source.
+  // Our own archive contains daily_summary.csv plus workouts.csv & sleeps.csv; keep workouts/sleeps so duration, details & sleep debt are preserved!
   const own=supported.filter(e=>/^daily_summary(?:\s*\(\d+\))?\.csv$/.test(e.name.split("/").pop().toLowerCase()));
-  if(own.length)supported.splice(0,supported.length,...own);
+  if(own.length){
+   const keep=supported.filter(e=>!/^physiological_cycles(?:\s*\(\d+\))?\.csv$/.test(e.name.split("/").pop().toLowerCase()));
+   supported.splice(0,supported.length,...keep);
+  }
   if(!supported.length)throw new Error(file.name+"：ZIP 中未找到 physiological_cycles.csv、sleeps.csv、workouts.csv 或 daily_summary.csv");
   const files=[],warnings=[];let total=0;
   for(const e of supported){
@@ -618,7 +954,7 @@ const PKParser=(()=>{
  }
  const truthy=v=>["true","1","yes","y","是"].includes(String(v??"").trim().toLowerCase());
  function cycleDate(r){
-  const wake=localTime(raw(r,"wake"),r);
+  const wake=localTime(raw(r,"wake")??get(r,"end"),r);
   if(wake!==null)return dayOf(wake);
   const st=localTime(raw(r,"cycleStart"),r),en=localTime(raw(r,"cycleEnd"),r);
   if(st!==null){
@@ -637,15 +973,20 @@ const PKParser=(()=>{
   return kj===null?null:bounded(kj/4.184,0,30000);
  }
  function metrics(r,daily=false){
+  const cStart=raw(r,"cycleStart"), cEnd=raw(r,"cycleEnd");
+  const unfinished=Boolean(cStart && (cEnd===null||cEnd===undefined||String(cEnd).trim()===""));
+  const rawStrain=bounded(number(raw(r,"strain")),0,21);
   const m={
    recovery:bounded(number(raw(r,"recovery")),0,100),
    hrv:bounded(number(raw(r,"hrv")),0,1000),
    rhr:bounded(number(raw(r,"rhr")),1,250),
    sleep:sleepHours(r),
-   strain:bounded(number(raw(r,"strain")),0,21),
+   strain:unfinished?null:rawStrain,
+   strain_raw:rawStrain,
    performance:bounded(number(raw(r,"performance")),0,100),
-   calories:calories(r),
-   steps:bounded(number(raw(r,"steps")),0,200000)
+   calories:unfinished?null:calories(r),
+   steps:bounded(number(raw(r,"steps")),0,200000),
+   unfinished
   };
   if(daily){
    if(String(get(r,"sleep_score_state")??"").trim().toUpperCase()!=="SCORED")m.sleep=null;
@@ -698,14 +1039,14 @@ const PKParser=(()=>{
     }
    }else if(f.type==="workouts"){
     for(const r of f.rows){
-     const st=localTime(raw(r,"workoutStart"),r),en=localTime(raw(r,"workoutEnd"),r);
+     const st=localTime(raw(r,"workoutStart")??get(r,"start"),r),en=localTime(raw(r,"workoutEnd")??get(r,"end"),r);
      const k=indexKey(r);
      const d=cycleIndex.get(k)||(st!==null?dayOf(st):cycleDate(r));
      if(!d){skipped++;continue;}
      let mins=number(raw(r,"workoutDuration"));
      if(mins===null&&st!==null&&en!==null&&en>=st)mins=(en-st)/60000;
      const id=d+"|"+(st??"")+"|"+String(raw(r,"activity")??"")+"|"+(mins??"");
-     workMap.set(id,{date:d,minutes:mins!==null&&mins>=0?mins:0,strain:bounded(number(raw(r,"activityStrain")),0,21)});
+     workMap.set(id,{date:d,minutes:mins!==null&&mins>=0?mins:0,strain:bounded(number(raw(r,"activityStrain")??get(r,"score_strain")),0,21)});
     }
    }
   }
@@ -724,6 +1065,8 @@ const PKParser=(()=>{
      if(src&&src[k]!==null&&src[k]!==undefined){row[k]=src[k];break;}
     }
    }
+   row.unfinished=Boolean((daily.get(d)&&daily.get(d).unfinished)||(cycles.get(d)&&cycles.get(d).unfinished));
+   row.strain_raw=(daily.get(d)&&daily.get(d).strain_raw)??(cycles.get(d)&&cycles.get(d).strain_raw)??row.strain;
    const ws=byDay.get(d)||[];
    const dr=daily.get(d);
    row.workoutCount=ws.length?ws.length:(dr&&dr.workoutCount!==null&&dr.workoutCount!==undefined?dr.workoutCount:0);
@@ -761,9 +1104,14 @@ const PKParser=(()=>{
     light:stage(r,"Light sleep duration","sleep_light_hours"),
     awake:stage(r,"Awake duration","sleep_awake_hours"),
     efficiency:bounded(number(get(r,"Sleep efficiency %","Sleep efficiency","sleep_efficiency_percentage")),0,100),
-    consistency:bounded(number(get(r,"Sleep consistency %","Sleep consistency","sleep_consistency_percentage")),0,100),
+    consistency:(()=>{const c=bounded(number(get(r,"Sleep consistency %","Sleep consistency","sleep_consistency_percentage","score_sleep_consistency_percentage")),0,100);return c!==null&&c<=0?null:c;})(),
+    consistency_raw_zero:number(get(r,"Sleep consistency %","Sleep consistency","sleep_consistency_percentage","score_sleep_consistency_percentage"))===0,
     need:duration(r,[["sleep_needed_hours",1],["Sleep need (min)",1/60],["Sleep need (hours)",1]]),
-    debt:duration(r,[["Sleep debt (min)",1/60],["Sleep debt (hours)",1],["sleep_debt_hours",1]]),
+    need_baseline:(()=>{const m=number(get(r,"score_sleep_needed_baseline_milli"));return m!==null?m/3600000:null;})(),
+    debt:duration(r,[["Sleep debt (min)",1/60],["Sleep debt (hours)",1],["sleep_debt_hours",1]])??(()=>{const m=number(get(r,"score_sleep_needed_need_from_sleep_debt_milli"));return m!==null?m/3600000:null;})(),
+    need_strain:(()=>{const m=number(get(r,"score_sleep_needed_need_from_recent_strain_milli"));return m!==null?m/3600000:null;})(),
+    need_nap:(()=>{const m=number(get(r,"score_sleep_needed_need_from_recent_nap_milli"));return m!==null?m/3600000:null;})(),
+    timezone_offset:String(get(r,"timezone_offset")??"").trim()||null,
     disturbances:bounded(number(get(r,"sleep_disturbance_count","Disturbances","Sleep disturbances")),0,1000),
     bedtime:onset!==null?(clockHour(onset)-18+24)%24:null,
     wake:clockHour(wake)
@@ -798,7 +1146,7 @@ const PKParser=(()=>{
   }
   const detailed=new Map();
   for(const f of files.filter(f=>f.type==="workouts"))for(const r of f.rows){
-   const st=localTime(raw(r,"workoutStart"),r),en=localTime(raw(r,"workoutEnd"),r);
+   const st=localTime(raw(r,"workoutStart")??get(r,"start"),r),en=localTime(raw(r,"workoutEnd")??get(r,"end"),r);
    const k=String(raw(r,"cycleStart")??"").trim();
    const d=cycleIndex.get(k)||(st!==null?dayOf(st):cycleDate(r));
    if(!d)continue;
@@ -807,16 +1155,23 @@ const PKParser=(()=>{
    if(mins===null||mins<0)mins=0;
    const sport=canonical(raw(r,"activity"));
    const id=d+"|"+(st??"")+"|"+String(raw(r,"activity")??"")+"|"+mins;
-   const zonePct=n=>number(get(r,"HR Zone "+n+" %","HR Zone "+n,"Heart rate zone "+n+" %"));
-   const z4=zonePct(4),z5=zonePct(5),z2=zonePct(2);
+   const zNames=["zero","one","two","three","four","five"];
+   const zMin=n=>{
+    const ms=number(get(r,"score_zone_durations_zone_"+zNames[n]+"_milli","zone_"+zNames[n]+"_milli","zone_"+n+"_milli"));
+    if(ms!==null)return ms/60000;
+    const pct=number(get(r,"HR Zone "+n+" %","HR Zone "+n,"Heart rate zone "+n+" %"));
+    return pct!==null?mins*pct/100:0;
+   };
+   const zm=[0,1,2,3,4,5].map(zMin);
    detailed.set(id,{date:d,sport,name:CLIENT_SPORTS[sport]||String(raw(r,"activity")||"其他活动"),
     start:clockText(st),end:clockText(en),hour:clockHour(st),end_hour:clockHour(en),
-    duration_min:mins,strain:bounded(number(raw(r,"activityStrain")),0,21),
+    duration_min:mins,strain:bounded(number(raw(r,"activityStrain")??get(r,"score_strain")),0,21),
     avg_hr:bounded(number(get(r,"Average HR (bpm)","Average heart rate","score_average_heart_rate","avg_hr")),0,300),
     max_hr:bounded(number(get(r,"Max HR (bpm)","Max heart rate","score_max_heart_rate","max_hr")),0,300),
-    calories:number(get(r,"Energy burned (cal)","Energy burned (kcal)","Calories")),
-    high_zone_min:z4!==null||z5!==null?mins*((z4||0)+(z5||0))/100:0,
-    zone2_min:z2!==null?mins*z2/100:0});
+    calories:number(get(r,"Energy burned (cal)","Energy burned (kcal)","Calories"))??(()=>{const kj=number(get(r,"score_kilojoule"));return kj!==null?kj/4.184:null;})(),
+    distance_m:number(get(r,"score_distance_meter","distance_meter","Distance (m)")),
+    z0_min:zm[0],z1_min:zm[1],z2_min:zm[2],z3_min:zm[3],z4_min:zm[4],z5_min:zm[5],
+    high_zone_min:zm[4]+zm[5],zone2_min:zm[2]});
   }
   const workouts=[...detailed.values()];
   const detailedDays=new Set(workouts.map(w=>w.date));
@@ -829,7 +1184,7 @@ const PKParser=(()=>{
    }
   }
   workouts.sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
-  const extra=["spo2","skin_temp","resp","deep","rem","light","awake","efficiency","consistency","need","debt","disturbances","bedtime","wake"];
+  const extra=["spo2","skin_temp","resp","deep","rem","light","awake","efficiency","consistency","consistency_raw_zero","need","need_baseline","debt","need_strain","need_nap","disturbances","bedtime","wake","timezone_offset"];
   for(const row of data.days){
    for(const k of extra){
     row[k]=null;
@@ -877,12 +1232,19 @@ const PKParser=(()=>{
    row.workout_hours=g.reduce((s,d)=>s+(d.workoutMinutes||0),0)/60;
    return row;
   });
+  let activeMonthly=monthly, activeDays=days, activeStart=start;
+  if(w==="all"&&monthly.some(m=>m.n>0)){
+   activeMonthly=monthly.filter(m=>m.n>0);
+   const validM=new Set(activeMonthly.map(m=>m.month));
+   activeDays=days.filter(d=>validM.has(d.date.slice(0,7)));
+   if(activeDays.length)activeStart=activeDays[0].date;
+  }
   const summary={};
-  for(const k of FIELDS)summary[k]=mean(monthly.map(m=>m[k]));
-  Object.assign(summary,{start,end,recorded_days:days.length,n:days.filter(d=>d.recovery!==null&&d.recovery!==undefined).length,
-   months:monthly.length,workout_count:monthly.reduce((s,m)=>s+m.workout_count,0),
-   workout_hours:monthly.reduce((s,m)=>s+m.workout_hours,0),has_workouts:!!data.hasWorkouts});
-  return {summary,monthly};
+  for(const k of FIELDS)summary[k]=mean(activeMonthly.map(m=>m[k]));
+  Object.assign(summary,{start:activeStart,end,recorded_days:activeDays.length,n:activeDays.filter(d=>d.recovery!==null&&d.recovery!==undefined).length,
+   months:activeMonthly.length,workout_count:activeMonthly.reduce((s,m)=>s+m.workout_count,0),
+   workout_hours:activeMonthly.reduce((s,m)=>s+m.workout_hours,0),has_workouts:!!data.hasWorkouts});
+  return {summary,monthly:activeMonthly};
  }
  return {parseCSV,readFile,combine,aggregate,windowStart,addDays,dayOf,dayMs,mean,number,norm};
 })();
@@ -962,8 +1324,12 @@ function buildClientDashboard(parsedRows,displayName){
   row.high_strain_days=g.filter(d=>valid(d.strain)&&d.strain>=14).length;
   const [y,m]=month.split("-").map(Number),lastDay=new Date(Date.UTC(y,m,0)).getUTCDate();
   row.partial=n<5||(month===lastDate.slice(0,7)&&+lastDate.slice(-2)<lastDay)||(month===firstDate.slice(0,7)&&+firstDate.slice(-2)>1);
+  row.low_coverage=n<15;
   return row;
  });
+ const hasRecMonths=monthly.some(m=>m.n>0);
+ const mainMonthly=hasRecMonths?monthly.filter(m=>m.n>0):monthly;
+ const partialMonths=hasRecMonths?monthly.filter(m=>m.n===0):[];
  const sleepCols=["recovery","hrv","rhr","recovery_adj","hrv_adj","restorative","efficiency"];
  const nextCols=["next_recovery","next_hrv","next_rhr","next_hrv_delta","next_recovery_delta","next_rhr_delta","next_recovery_adj","next_hrv_adj","next_sleep"];
  const group=(label,rows,cols)=>({label,...equal(rows,cols)});
@@ -1130,11 +1496,64 @@ function buildClientDashboard(parsedRows,displayName){
  const windows={};
  for(const w of ["all","6m","90d","30d"])windows[w]=P.aggregate(data,w);
  const counts=data.counts||{cycles:days.length,recovery:days.filter(d=>valid(d.recovery)).length,sleeps:days.filter(d=>valid(d.sleep)).length,workouts:days.reduce((s,d)=>s+d.workout_n,0)};
- return {site_data:{updated_at:updated,timezone_offset:offset,display_name:displayName||"我的数据",
-  range:{start:firstDate,end:lastDate,months:monthly.length},counts,
+ const finStr=days.filter(d=>!d.unfinished&&valid(d.strain));
+ const byDtS=new Map(finStr.map(d=>[d.date,d.strain]));
+ const acwrSeries=[];
+ for(const d of finStr.slice(-120)){
+  const d7=[],d28=[];
+  for(let i=0;i<28;i++){const v=byDtS.get(shift(d.date,-i));if(valid(v)){if(i<7)d7.push(v);d28.push(v);}}
+  if(d7.length>=4&&d28.length>=14){
+   const s7=avg(d7),s28=avg(d28),ratio=s28>0?s7/s28:null;
+   acwrSeries.push({date:d.date,strain:round(d.strain,2),strain_7d:round(s7,2),strain_28d:round(s28,2),ratio:round(ratio,2),recovery:round(d.recovery,1),hrv:round(d.hrv,1)});
+  }
+ }
+ let latestAcwr=null;
+ if(acwrSeries.length){
+  const la={...acwrSeries[acwrSeries.length-1]};
+  const rv=la.ratio;
+  la.zone=!valid(rv)?"数据不足":rv>=1.3?"负荷偏高 · 警惕透支":rv>=1.15?"负荷上升 · 注意恢复":rv>=0.8?"稳态适应区间":"减载 / 恢复期";
+  la.level=!valid(rv)?"neutral":rv>=1.3?"bad":rv>=1.15?"warn":rv>=0.8?"good":"neutral";
+  let h7=0;for(let i=0;i<7;i++){if((byDtS.get(shift(la.date,-i))||0)>=14)h7++;}
+  la.high_days_7d=h7;
+  latestAcwr=la;
+ }
+ const calendar=days.map(d=>({date:d.date,recovery:round(d.recovery,0),strain:round(d.strain,1),hrv:round(d.hrv,1),sleep:round(d.sleep,2),unfinished:!!d.unfinished,workouts:d.workout_n||0}));
+ const hzMonthly=mainMonthly.map(m=>{
+  const mws=workouts.filter(w=>w.date.slice(0,7)===m.month);
+  const z01=mws.reduce((s,w)=>s+(w.z0_min||0)+(w.z1_min||0),0), z2=mws.reduce((s,w)=>s+(w.z2_min||0),0), z3=mws.reduce((s,w)=>s+(w.z3_min||0),0), z45=mws.reduce((s,w)=>s+(w.z4_min||0)+(w.z5_min||0),0);
+  const tot=z01+z2+z3+z45;
+  return {month:m.month,z01:round(z01,1),z2:round(z2,1),z3:round(z3,1),z45:round(z45,1),total:round(tot,1),
+   z01_pct:tot>0?round(z01/tot*100,1):0,z2_pct:tot>0?round(z2/tot*100,1):0,z3_pct:tot>0?round(z3/tot*100,1):0,z45_pct:tot>0?round(z45/tot*100,1):0};
+ });
+ const hzTot=hzMonthly.reduce((a,x)=>({z01:a.z01+x.z01,z2:a.z2+x.z2,z3:a.z3+x.z3,z45:a.z45+x.z45,total:a.total+x.total}),{z01:0,z2:0,z3:0,z45:0,total:0});
+ const hr_zones={monthly:hzMonthly,totals:{...hzTot,z01_pct:hzTot.total>0?round(hzTot.z01/hzTot.total*100,1):0,z2_pct:hzTot.total>0?round(hzTot.z2/hzTot.total*100,1):0,z3_pct:hzTot.total>0?round(hzTot.z3/hzTot.total*100,1):0,z45_pct:hzTot.total>0?round(hzTot.z45/hzTot.total*100,1):0}};
+ const bmCols=["recovery","hrv","rhr","sleep"];
+ const bedtime_matrix={
+  rows:["午夜前入睡 (<00:00)","午夜后入睡 (≥00:00)"],cols:["睡眠 <6h","睡眠 ≥6h"],
+  cells:[
+   [group("午夜前 · <6h",days.filter(d=>valid(d.bedtime)&&d.bedtime<6&&valid(d.sleep)&&d.sleep<6&&valid(d.recovery)),bmCols),
+    group("午夜前 · ≥6h",days.filter(d=>valid(d.bedtime)&&d.bedtime<6&&valid(d.sleep)&&d.sleep>=6&&valid(d.recovery)),bmCols)],
+   [group("午夜后 · <6h",days.filter(d=>valid(d.bedtime)&&d.bedtime>=6&&valid(d.sleep)&&d.sleep<6&&valid(d.recovery)),bmCols),
+    group("午夜后 · ≥6h",days.filter(d=>valid(d.bedtime)&&d.bedtime>=6&&valid(d.sleep)&&d.sleep>=6&&valid(d.recovery)),bmCols)]
+  ]
+ };
+ const rsBase=days.filter(d=>!d.unfinished&&valid(d.recovery)&&valid(d.strain));
+ const rsRows=[["red","红区 (<34%)",d=>d.recovery<34],["yellow","黄区 (34–66%)",d=>d.recovery>=34&&d.recovery<67],["green","绿区 (≥67%)",d=>d.recovery>=67]].map(([k,lbl,fn])=>{
+  const sub=rsBase.filter(fn), tn=sub.length;
+  const cells=[["low","低负荷 (<10)",d=>d.strain<10],["mid","中负荷 (10–14)",d=>d.strain>=10&&d.strain<14],["high","高负荷 (≥14)",d=>d.strain>=14]].map(([bk,bl,bf])=>{
+   const bsub=sub.filter(bf), bn=bsub.length, eq=equal(bsub.filter(d=>valid(d.next_recovery)),["next_recovery","next_hrv","next_recovery_delta"]);
+   return {key:bk,label:bl,n:bn,pct:tn?round(bn/tn*100,1):0,paired_n:eq.n,next_recovery:eq.next_recovery,next_hrv:eq.next_hrv,next_recovery_delta:eq.next_recovery_delta,low_n:bn<5};
+  });
+  return {key:k,label:lbl,n:tn,avg_strain:round(avg(sub.map(d=>d.strain)),2),high_pct:tn?round(sub.filter(d=>d.strain>=14).length/tn*100,1):0,cells};
+ });
+ const recovery_strain_matrix={cols:["低负荷 (<10)","中负荷 (10–14)","高负荷 (≥14)"],rows:rsRows};
+
+ Object.assign(mining,{load_warning:{latest:latestAcwr,series:acwrSeries},calendar,hr_zones,aerobic:{},travel:null,bedtime_matrix,recovery_strain_matrix});
+ return {site_data:{updated_at:updated,synced_at:updated,timezone_offset:offset,display_name:displayName||"我的数据",
+  range:{start:mainMonthly.length?(days.find(d=>d.month===mainMonthly[0].month)||{}).date||firstDate:firstDate,end:lastDate,months:mainMonthly.length},counts,
   body:{height_meter:null,weight_kilogram:null,max_heart_rate:null},
   methodology:"历史变化按自然月平均值展示。睡眠分桶、运动及负荷关联先计算各月均值，再对各月等权平均。文件在浏览器本地解析。",
-  partial_months:[],monthly,transformation,mining,milestones,recommendations,insight_library:insights,
+  partial_months:partialMonths,monthly:mainMonthly,transformation,mining,milestones,recommendations,insight_library:insights,
   pk:{anchor:lastDate,windows}},daily_reports:reports};
 }
 
@@ -1208,7 +1627,8 @@ function buildClientDashboard(parsedRows,displayName){
    const eligible=players.filter(p=>valid(p.s[m.k]));
    if(!eligible.length)continue;
    const best=eligible.reduce((b,p)=>m.low?Math.min(b,p.s[m.k]):Math.max(b,p.s[m.k]),m.low?Infinity:-Infinity);
-   eligible.filter(p=>Math.abs(p.s[m.k]-best)<1e-9).forEach(p=>p.badges.push(m.badge));
+   const tol=m.k==="sleep"?0.01:(m.k==="calories"||m.k==="steps")?1:0.05;
+   eligible.filter(p=>Math.abs(p.s[m.k]-best)<=tol).forEach(p=>p.badges.push(m.badge));
   }
   const ranked=[...players].sort((a,b)=>(b.total??-1)-(a.total??-1));
   ranked.forEach((p,i)=>{p.rank=i>0&&p.total===ranked[i-1].total?ranked[i-1].rank:i+1;});
@@ -1223,7 +1643,7 @@ function buildClientDashboard(parsedRows,displayName){
    const x=a.s[m.k],y=b.s[m.k];
    let winner=null;
    if(!valid(x)||!valid(y)){unknown++;winner="unknown";}
-   else if(Math.abs(x-y)<1e-9){ties++;winner="tie";}
+   else if(Math.abs(x-y)<=(m.k==="sleep"?0.01:(m.k==="calories"||m.k==="steps")?1:0.05)){ties++;winner="tie";}
    else if(m.low?x<y:x>y){aw++;winner="a";}
    else{bw++;winner="b";}
    return {m,x,y,winner};
@@ -1727,8 +2147,9 @@ const Perspective=(()=>{
  }
  function metadata(){
   if(!D)return;
-  const u=String(D.updated_at||"");
-  $("updated").textContent=u?"最后更新 "+u.slice(0,16).replace("T"," ")+" (UTC"+u.slice(-6)+")":"";
+  const u=String(D.synced_at||D.updated_at||"");
+  const tz=u.endsWith("Z")?"UTC":"UTC"+u.slice(-6);
+  $("updated").textContent=u?"数据同步 "+u.slice(0,16).replace("T"," ")+" ("+tz+")":"";
   const c=D.counts||{},range=D.range||{};
   $("footer").innerHTML='数据范围 '+esc(range.start)+' 至 '+esc(range.end)+' · '+(c.cycles||0)+' 个生理周期 · '+(c.sleeps||0)+' 条睡眠 · '+(c.workouts||0)+' 次运动<br>数据来自 Whoop。分析结果仅用于了解个人趋势，不构成医疗建议。 · <a href="https://github.com/0xVeryBigOrange/whoop-daily">GitHub</a>';
  }
@@ -1753,7 +2174,7 @@ const Perspective=(()=>{
  function renderAll(){
   if(!OWNER_D)return;
   for(const id of Object.keys(charts)){
-   if(["weekChart","hrvChart","recChart","sleepChart","strainChart","bucketChart","loadChart","sportChart","yearChart"].includes(id)){
+   if(!id.startsWith("pk")){
     try{charts[id].destroy();}catch(e){}
     delete charts[id];
    }
