@@ -109,6 +109,7 @@ details summary{cursor:pointer;color:var(--text);font-weight:600}details{border-
 @media(max-width:650px){header{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}.brand{gap:10px}.brand-logo{width:36px;height:36px;flex-basis:36px}.header-side{width:auto;justify-content:flex-end;flex-wrap:wrap}.header-side #updated{order:2;width:100%;text-align:right}.x-link{padding:7px 10px;font-size:12px}.perspective-bar{margin:-6px 0 18px;padding:12px}.perspective-options{width:100%}}
 @media(max-width:480px){header{flex-direction:column;align-items:stretch}.header-side{justify-content:space-between}.header-side #updated{order:0;width:auto;text-align:left}}
 
+.card{min-width:0}
 .badge-live{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#ff9f4322;color:var(--orange);border:1px solid #ff9f4355;vertical-align:middle}
 .need-breakdown{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--panel2);font-size:12px;color:var(--muted);line-height:1.5}
 .need-breakdown b{color:var(--text)}
@@ -558,9 +559,9 @@ function renderMining(){
    : '按入睡时间与睡眠时长交叉分组（先求各月均值，再各月等权平均），排除“早睡通常睡得更久”的混杂效应。';
   bedtimeCard='<div class="mt">'+card("「入睡时间 × 睡眠时长」二维矩阵（控制时长变量）",
    '<p class="note">'+take+'</p>'+
-   '<table class="matrix-tbl"><thead><tr><th></th>'+bm.cols.map(c=>'<th>'+esc(c)+'</th>').join("")+'</tr></thead><tbody>'+
+   '<div class="tablewrap"><table class="matrix-tbl"><thead><tr><th></th>'+bm.cols.map(c=>'<th>'+esc(c)+'</th>').join("")+'</tr></thead><tbody>'+
    bm.rows.map((rLbl,ri)=>'<tr><td class="row-lbl">'+esc(rLbl)+'</td>'+bm.cells[ri].map(c=>'<td style="background:'+cellBg(c.recovery)+'"><div class="m-big">'+fmt(c.recovery)+'%</div><div class="m-sub">HRV '+fmt(c.hrv)+' ms · RHR '+fmt(c.rhr)+'</div><div class="m-sub">n='+c.n+' 天 · '+c.months+' 个月</div></td>').join("")+'</tr>').join("")+
-   '</tbody></table>')+'</div>';
+   '</tbody></table></div>')+'</div>';
  }
 
  let rsCard="";
