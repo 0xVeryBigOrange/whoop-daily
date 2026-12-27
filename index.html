@@ -16,7 +16,8 @@ window.PK_RETURN=null;
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090d0c">
-<title>🍊 大橙子 · Whoop 身体数据实验室</title>
+<title>Whoop 身体数据实验室</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22orangeBody%22%20cx%3D%2235%25%22%20cy%3D%2230%25%22%20r%3D%2275%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffd166%22%2F%3E%3Cstop%20offset%3D%22.42%22%20stop-color%3D%22%23ffa12e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f26b16%22%2F%3E%3C%2FradialGradient%3E%3ClinearGradient%20id%3D%22orangeLeaf%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2316c784%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a3f77b%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2235%22%20r%3D%2226.5%22%20stroke%3D%22%23244536%22%20stroke-width%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M8.2%2047.8A26.5%2026.5%200%200%200%2055.8%2047.8%22%20stroke%3D%22%2316ec83%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2235.5%22%20r%3D%2222%22%20fill%3D%22url%28%23orangeBody%29%22%2F%3E%3Cpath%20d%3D%22M32%2014.5c-1-3-.1-5.2%201.8-7%22%20stroke%3D%22%23b7e98b%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M32.5%2014.8C34%205.7%2043.5%202.5%2051%204.2c-1.1%208.5-8.4%2013.1-18.5%2010.6Z%22%20fill%3D%22url%28%23orangeLeaf%29%22%2F%3E%3Cpath%20d%3D%22M31%2014.5C24%2015%2018.5%2011.6%2017%206.5c6.6-1.1%2012.1%201.6%2014%208Z%22%20fill%3D%22%2335d98d%22%2F%3E%3Cpath%20d%3D%22M13.5%2036h9l4-8.5%206.2%2017%205.1-12%203.2%203.5h9.5%22%20stroke%3D%22%230c110e%22%20stroke-width%3D%227.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.28%22%2F%3E%3Cpath%20d%3D%22M13.5%2036h9l4-8.5%206.2%2017%205.1-12%203.2%203.5h9.5%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
@@ -97,13 +98,23 @@ details summary{cursor:pointer;color:var(--text);font-weight:600}details{border-
 .pk-connect-btn:disabled{opacity:.7;cursor:wait}.pk-connect-note{font-size:13px;color:#c3d0c7;margin-top:10px;line-height:1.6}
 .pk-manual{margin:16px 0;border:1px solid var(--line);border-radius:12px;padding:14px}.pk-manual>summary{cursor:pointer;font-weight:650}
 @media(max-width:650px){.pk-connect-row label{flex:1 1 100%}.pk-connect-btn{width:100%}}
+
+.brand{display:flex;align-items:center;gap:14px;min-width:0}.brand-logo{width:40px;height:40px;flex:0 0 40px;filter:drop-shadow(0 3px 12px rgba(255,159,67,.18))}
+.header-side{display:flex;align-items:center;gap:16px}.header-side #updated{font-size:11px;color:var(--muted)}
+.x-link{display:inline-flex;align-items:center;gap:6px;border:1px solid #35483d;border-radius:999px;padding:8px 14px;background:#121917;color:var(--text);text-decoration:none;font-size:13px;font-weight:600;transition:border-color .15s,background .15s}.x-link:hover{border-color:var(--orange);background:#1b241e}
+.perspective-bar{margin:-12px 0 24px;padding:12px 16px;border:1px solid #315443;border-radius:14px;background:linear-gradient(100deg,#14251c,#121917);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.perspective-title{display:flex;align-items:center;gap:9px;font-size:13px}.perspective-title .muted{font-size:12px}.perspective-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px #16ec8366}
+.perspective-options{display:flex;gap:8px;flex-wrap:wrap}.perspective-btn{border-radius:999px;max-width:100%;overflow-wrap:anywhere}.perspective-btn.selected{background:#193d2b;border-color:var(--green);color:#dffff0;font-weight:650}
+.pk-view-dashboard{margin-top:10px;display:block;background:var(--green);color:#07150d;border-color:var(--green);font-weight:650}
+@media(max-width:650px){header{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}.brand{gap:10px}.brand-logo{width:36px;height:36px;flex-basis:36px}.header-side{width:auto;justify-content:flex-end;flex-wrap:wrap}.header-side #updated{order:2;width:100%;text-align:right}.x-link{padding:7px 10px;font-size:12px}.perspective-bar{margin:-6px 0 18px;padding:12px}.perspective-options{width:100%}}
+@media(max-width:480px){header{flex-direction:column;align-items:stretch}.header-side{justify-content:space-between}.header-side #updated{order:0;width:auto;text-align:left}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-<div><div class="eyebrow">WHOOP PERFORMANCE LAB</div><h1>🍊 大橙子 · Whoop 身体数据实验室</h1></div>
-<div class="header-side"><div id="updated">正在加载数据…</div><a class="hub" href="https://0xverybigorange.github.io/">← 返回 0xVeryBigOrange 主页</a></div>
+<div class="brand"><svg class="brand-logo" width="40" height="40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><defs><radialGradient id="orangeBody" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffd166"/><stop offset=".42" stop-color="#ffa12e"/><stop offset="1" stop-color="#f26b16"/></radialGradient><linearGradient id="orangeLeaf" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#16c784"/><stop offset="1" stop-color="#a3f77b"/></linearGradient></defs><circle cx="32" cy="35" r="26.5" stroke="#244536" stroke-width="2.5"/><path d="M8.2 47.8A26.5 26.5 0 0 0 55.8 47.8" stroke="#16ec83" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="35.5" r="22" fill="url(#orangeBody)"/><path d="M32 14.5c-1-3-.1-5.2 1.8-7" stroke="#b7e98b" stroke-width="2.6" stroke-linecap="round"/><path d="M32.5 14.8C34 5.7 43.5 2.5 51 4.2c-1.1 8.5-8.4 13.1-18.5 10.6Z" fill="url(#orangeLeaf)"/><path d="M31 14.5C24 15 18.5 11.6 17 6.5c6.6-1.1 12.1 1.6 14 8Z" fill="#35d98d"/><path d="M13.5 36h9l4-8.5 6.2 17 5.1-12 3.2 3.5h9.5" stroke="#0c110e" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" opacity=".28"/><path d="M13.5 36h9l4-8.5 6.2 17 5.1-12 3.2 3.5h9.5" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="eyebrow">WHOOP PERFORMANCE LAB</div><h1>Whoop 身体数据实验室</h1></div></div>
+<div class="header-side"><div id="updated">正在加载数据…</div><a class="x-link" href="https://x.com/0xVeryBigOrange" target="_blank" rel="noopener">𝕏 @0xVeryBigOrange</a></div>
 </header>
 </div>
 <nav><div class="wrap tabs" role="tablist">
@@ -112,6 +123,7 @@ details summary{cursor:pointer;color:var(--text);font-weight:600}details{border-
 <button class="tab" data-tab="mining" role="tab">数据深挖 · 身体变化规律</button>
 <button class="tab" data-tab="pk" role="tab">⚔️ PK 竞技场</button>
 </div></nav>
+<div class="wrap"><section id="perspectiveBar" class="perspective-bar hidden" aria-label="数据视角切换"></section></div>
 <main class="wrap">
 <div id="loading">正在读取 Whoop 数据…</div>
 <section id="daily" class="hidden"></section>
@@ -238,7 +250,8 @@ function renderDaily() {
 
 let historyRange="all", historyMode="avg", tableReverse=true;
 function renderHistory(){
- const all=D.monthly;
+ const all=D.monthly||[];
+ if(historyRange!=="all"&&!all.some(m=>m.month.startsWith(historyRange)))historyRange="all";
  const prevByMonth={};
  all.forEach((m,i)=>{prevByMonth[m.month]=i>0?all[i-1]:null;});
  const months=historyRange==="all"?all:all.filter(m=>m.month.startsWith(historyRange));
@@ -247,7 +260,7 @@ function renderHistory(){
  const isMom=historyMode==="mom";
  const defs=[["hrv","HRV","ms",1],["rhr","静息心率","bpm",1],["recovery","Recovery","%",1],["sleep","实际睡眠","",1]];
  const trans=defs.map(([k,name,unit,n])=>{
-  const t=D.transformation[k]; if(!t)return "";
+  const t=(D.transformation||{})[k]; if(!t)return "";
   const v=x=>k==="sleep"?hm(x):fmt(x,n);
   const positive=k==="rhr"?t.delta<0:t.delta>0;
   return '<div class="card"><div class="metric-label"><span>'+name+'</span><span>'+esc(t.start_month)+' → '+esc(t.end_month)+'</span></div>'+
@@ -258,7 +271,8 @@ function renderHistory(){
  const partial=(D.partial_months||[]).map(m=>m.month+" 仅有 "+m.recorded_days+" 个周期、"+m.n+" 天恢复数据，未纳入主要图表。").join(" ");
  $("history").innerHTML=
  head("身体变化总览",'<span class="muted">'+esc(D.range.start)+' — '+esc(D.range.end)+' · '+D.range.months+' 个月</span>')+
- '<div class="grid g4">'+trans+'</div>'+
+ (trans?'<div class="grid g4">'+trans+'</div>':'<div class="empty">暂无足够的恢复或睡眠数据，持续记录后将显示变化。</div>')+
+ (all.length===1?'<p class="note">当前只有一个月的数据，已展示该月均值；积累下个月的数据后可查看月环比变化。</p>':'')+
  head("月度趋势",'<div class="controls"><button class="btn'+(isMom?"":" pk-primary")+'" id="modeAvg">月均值</button><button class="btn'+(isMom?" pk-primary":"")+'" id="modeMom">月环比变化</button>'+options("historyRange",[["all","全部月份"]].concat([...new Set(all.map(m=>m.month.slice(0,4)))].map(y=>[y,y+" 年"])),historyRange)+'</div>')+
  '<p class="note">'+esc(D.methodology)+(isMom?" 当前显示每月相对上个月的环比变化量（本月均值 − 上月均值）。":"")+' * 表示未完整结束的月份。'+esc(partial)+'</p>'+
  '<div class="grid g2">'+
@@ -319,11 +333,15 @@ function renderHistory(){
 
 let sportMetric="next_recovery_adj", yearMetric="monthly_count", showAllSports=false;
 function renderMining(){
- const m=D.mining, b=m.sleep_buckets, sg=m.strain_groups;
+ const source=D.mining||{};
+ const m={...source,sports:source.sports||[],yearly:source.yearly||{},no_workout:source.no_workout||{n:0}};
+ const b=["<5h","5–6h","6–7h","7h+"].map((label,i)=>(source.sleep_buckets||[])[i]||{label,n:0});
+ const sg=[0,1,2,3,4].map(i=>(source.strain_groups||[])[i]||{label:["高负荷 Strain ≥14","较低负荷 Strain <14","高负荷后睡足 6h","高负荷后睡不足 6h","连续高负荷 ≥2 天"][i],n:0});
  const years=Object.keys(m.yearly).sort();
  const ya=years[0], yb=years[years.length-1];
  const preferred=["weightlifting","swimming","running","stairmaster","badminton","skiing","ice-bath","walking","elliptical","pickleball","hiit","soccer"];
- const sports=showAllSports?m.sports:m.sports.filter(s=>preferred.includes(s.sport));
+ const personal=typeof OWNER_D!=="undefined"&&OWNER_D&&D!==OWNER_D;
+ const sports=showAllSports?m.sports:m.sports.filter((s,i)=>preferred.includes(s.sport)||(personal&&i<12));
  const by=Object.fromEntries(m.sports.map(s=>[s.sport,s]));
  const metricDefs={
  next_recovery_adj:["次日 Recovery 相对当月均值","个百分点"],
@@ -335,7 +353,7 @@ function renderMining(){
  const yearDefs={monthly_count:["每月平均次数","次"],monthly_hours:["每月平均时长","小时"],count:["累计次数","次"],hours:["累计时长","小时"]};
  const sleepDiff=has(b[3].recovery)&&has(b[0].recovery)?b[3].recovery-b[0].recovery:null;
  const sleepHrv=has(b[3].hrv)&&has(b[0].hrv)?b[3].hrv-b[0].hrv:null;
- const bedtime=D.insight_library.find(x=>x.id==="bedtime");
+ const bedtime=(D.insight_library||[]).find(x=>x.id==="bedtime");
  const shiftText=(key)=>{
   const s=by[key];if(!s||!ya||!yb)return "";
   const a=s.years[ya]||{},c=s.years[yb]||{};
@@ -346,7 +364,7 @@ function renderMining(){
  '<p class="note">睡眠按醒来日期归属，对应醒来当天的 Recovery，也就是这一夜睡醒后的状态。分组统计先求各月均值，再对各月等权平均。</p>'+
  '<div class="grid g2">'+
  card("不同睡眠时长的 Recovery 与 HRV",canvas("bucketChart"))+
- card("睡得更久，恢复更好",'<p class="lead">睡足 7 小时与不足 5 小时相比，Recovery 相差 <b class="good">'+sign(sleepDiff)+' 个百分点</b>，HRV 相差 <b class="good">'+sign(sleepHrv)+' ms</b>。</p>'+
+ card("睡得更久，恢复更好",(has(sleepDiff)||has(sleepHrv)?'<p class="lead">睡足 7 小时与不足 5 小时相比，Recovery 相差 <b class="good">'+sign(sleepDiff)+' 个百分点</b>，HRV 相差 <b class="good">'+sign(sleepHrv)+' ms</b>。</p>':'<p class="lead">当前数据尚不足以比较睡足 7 小时与不足 5 小时的恢复情况，继续记录后可查看关联。</p>')+
  table(["睡眠","天数","Recovery","HRV","月内 Recovery 偏差"],b.map(x=>[esc(x.label),x.n,fmt(x.recovery)+"%",fmt(x.hrv),sign(x.recovery_adj)]))+
  (bedtime?'<div class="context"><b>'+esc(bedtime.title)+'：</b>'+esc(bedtime.summary)+'</div>':''))+ 
  '</div>'+
@@ -365,15 +383,15 @@ function renderMining(){
  sports.map(s=>[esc(s.name)+(s.paired_n<10?' <span class="muted">· 样本少</span>':''),s.count,fmt(s.hours)+" h",fmt(s.avg_strain),fmt(s.avg_duration_min,0)+" 分",s.paired_n,fmt(s.next_recovery)+"%",fmt(s.next_hrv),sign(s.next_hrv_delta),sign(s.next_recovery_adj)])
  .concat([["无运动记录日","—","—","—","—",m.no_workout.n,fmt(m.no_workout.next_recovery)+"%",fmt(m.no_workout.next_hrv),sign(m.no_workout.next_hrv_delta),sign(m.no_workout.next_recovery_adj)]]))+
  '<p class="note mt">运动时长按 Whoop 原始记录计算。部分冰浴记录持续数小时，且冰浴没有 Strain 评分，因此其时长可能包含其他活动，不宜视为实际冰浴时间。</p>')+'</div>'+
- head("03 · "+esc(ya)+" vs "+esc(yb)+" 训练结构演变",options("yearMetric",Object.entries(yearDefs).map(([k,v])=>[k,v[0]]),yearMetric))+
+ head("03 · "+(years.length>1?esc(ya)+" vs "+esc(yb)+" 训练结构演变":years.length?esc(ya)+" 年训练结构":"训练结构"),options("yearMetric",Object.entries(yearDefs).map(([k,v])=>[k,v[0]]),yearMetric))+
  '<div class="grid g2">'+years.map(y=>{const a=m.yearly[y];return card(y+" 年",'<div class="stats" style="margin:0;padding:0;border:0"><div>累计运动<b>'+a.workout_count+' 次</b></div><div>累计时长<b>'+fmt(a.workout_hours)+' h</b></div><div>每月平均次数<b>'+fmt(a.monthly_workouts)+'</b></div><div>每月平均时长<b>'+fmt(a.monthly_workout_hours)+' h</b></div><div>统计月份<b>'+a.months+'</b></div></div>');}).join("")+'</div>'+
- '<div class="mt">'+card("训练项目对比",'<p class="note">'+[shiftText("weightlifting"),shiftText("running"),shiftText("swimming")].filter(Boolean).map(esc).join("；")+'（占当年运动次数）。两年记录长度不同，月均值更适合比较；当前月份仍在进行中。</p>'+canvas("yearChart","tall")+
+ '<div class="mt">'+card("训练项目对比",'<p class="note">'+(()=>{const keys=["weightlifting","running","swimming"].filter(k=>by[k]);const chosen=keys.length?keys:m.sports.slice(0,3).map(x=>x.sport);const texts=chosen.map(shiftText).filter(Boolean);return texts.length?texts.map(esc).join("；")+"（占当年运动次数）。":"暂无可比较的运动项目。";})()+'按月平均值比较不同时间段的训练结构。</p>'+canvas("yearChart","tall")+
  table(["项目"].concat(years.flatMap(y=>[y+" 次数",y+" 时长",y+" 占比"])),sports.map(s=>[esc(s.name)].concat(years.flatMap(y=>{const a=s.years[y]||{};return [a.count??0,fmt(a.hours)+" h",fmt(a.share_pct)+"%"];})))))+'</div>'+
  head("04 · 身体变化里程碑与 "+(Number(yb||2026)+1)+" 年优化建议")+
- '<div class="grid g2">'+card("关键里程碑",'<div class="timeline">'+D.milestones.map(x=>'<div class="event"><time>'+esc(x.month)+'</time><h3>'+esc(x.title)+'</h3><div class="muted">'+esc(x.detail)+'</div></div>').join("")+'</div>')+
- '<div class="stack">'+D.recommendations.map((x,i)=>card('<span style="color:var(--orange);margin-right:8px">0'+(i+1)+'</span>'+esc(x.title),'<p class="muted">'+esc(x.detail)+'</p>')).join("")+'</div></div>'+
+ '<div class="grid g2">'+card("关键里程碑",'<div class="timeline">'+((D.milestones||[]).length?"":'<div class="empty">暂无里程碑，持续记录后将在这里显示。</div>')+(D.milestones||[]).map(x=>'<div class="event"><time>'+esc(x.month)+'</time><h3>'+esc(x.title)+'</h3><div class="muted">'+esc(x.detail)+'</div></div>').join("")+'</div>')+
+ '<div class="stack">'+(D.recommendations||[]).map((x,i)=>card('<span style="color:var(--orange);margin-right:8px">0'+(i+1)+'</span>'+esc(x.title),'<p class="muted">'+esc(x.detail)+'</p>')).join("")+'</div></div>'+
  head("更多数据发现",'<span class="muted">每日报告轮换展示</span>')+
- card("",D.insight_library.map(x=>'<details><summary>'+esc(x.title)+'</summary><p class="lead mt">'+esc(x.summary)+'</p>'+list(x.evidence)+'</details>').join(""));
+ card("",(D.insight_library||[]).map(x=>'<details><summary>'+esc(x.title)+'</summary><p class="lead mt">'+esc(x.summary)+'</p>'+list(x.evidence)+'</details>').join(""));
 
  $("sportMetric").onchange=e=>{sportMetric=e.target.value;renderMining();};
  $("yearMetric").onchange=e=>{yearMetric=e.target.value;renderMining();};
@@ -389,15 +407,18 @@ function renderMining(){
  ],{y:"Recovery %",min:0,max:100,y2:"HRV ms"});
  const sportRows=sports.filter(s=>s.paired_n>0);
  $("sportChart").parentElement.style.height=Math.max(380,sportRows.length*38+110)+"px";
+ if(!sportRows.length){$("sportChart").parentElement.style.height="auto";$("sportChart").parentElement.innerHTML='<div class="empty">暂无足够的运动及次日恢复数据。</div>';}
  chart("sportChart",sportRows.map(s=>s.name),[
  bar(metricDefs[sportMetric][0],sportRows.map(s=>s[sportMetric]),sportRows.map(s=>s[sportMetric]>=0?alpha(C.green,"bb"):alpha(C.red,"bb")),{barPercentage:0.72,categoryPercentage:0.82})
  ],{type:"bar",horizontal:true,x:metricDefs[sportMetric][1],xMaxTicks:8,yAutoSkip:false});
  const ys=sports.slice(0,showAllSports?sports.length:12);
  $("yearChart").parentElement.style.height=Math.max(380,ys.length*40+110)+"px";
+ if(!ys.length){$("yearChart").parentElement.style.height="auto";$("yearChart").parentElement.innerHTML='<div class="empty">暂无运动项目记录。</div>';}
  chart("yearChart",ys.map(s=>s.name),years.map((y,i)=>bar(y,ys.map(s=>(s.years[y]||{})[yearMetric]||0),i===0?C.blue:C.orange,{barPercentage:0.76,categoryPercentage:0.82})),{type:"bar",horizontal:true,yAutoSkip:false});
 }
 
 
+const CLIENT_SPORTS={"weightlifting": "力量训练", "swimming": "游泳", "running": "跑步", "stairmaster": "楼梯机", "badminton": "羽毛球", "walking": "步行", "elliptical": "椭圆机", "ice-bath": "冰浴", "activity": "其他活动", "pickleball": "匹克球", "hiit": "HIIT", "soccer": "足球", "spin": "动感单车", "cycling": "骑行", "weightlifting_msk": "力量训练（肌骨）", "skiing": "滑雪", "rowing": "划船", "functional-fitness": "功能性训练", "boxing": "拳击", "meditation": "冥想", "f45-training": "F45", "hiking-rucking": "徒步", "commuting": "通勤", "sauna": "桑拿", "scootering": "滑板车", "yoga": "瑜伽", "tennis": "网球", "stretching": "拉伸"};
 const PKParser=(()=>{
  const norm=h=>String(h??"").replace(/^\uFEFF/,"").normalize("NFKC").trim().toLowerCase().replace(/[^a-z0-9\u3400-\u9fff]+/g,"");
  const A={
@@ -711,8 +732,123 @@ const PKParser=(()=>{
    days.push(row);
   }
   if(!days.length)throw new Error("没有找到有效日期和可比较的数据");
-  return {days,skipped,hasWorkouts,hasWorkoutDuration,types:[...new Set(files.map(f=>f.type))]};
+  return enrich({days,skipped,hasWorkouts,hasWorkoutDuration,types:[...new Set(files.map(f=>f.type))]},files);
  }
+
+ function enrich(data,files){
+  const sports={};
+  for(const [k,v] of Object.entries(CLIENT_SPORTS)){sports[norm(k)]=k;sports[norm(v)]=k;}
+  const canonical=v=>{
+   const s=String(v??"").trim();if(!s)return "activity";
+   const n=norm(s);
+   if(sports[n])return sports[n];
+   const aliases={run:"running",swim:"swimming",walk:"walking",strengthtraining:"weightlifting",weights:"weightlifting",biking:"cycling",spinning:"spin",stairmaster:"stairmaster",hiking:"hiking-rucking",icebath:"ice-bath"};
+   return aliases[n]||s.toLowerCase().replace(/\s+/g,"-");
+  };
+  const clockHour=t=>{if(t===null||t===undefined)return null;const d=new Date(t);return d.getUTCHours()+d.getUTCMinutes()/60;};
+  const clockText=t=>{if(t===null||t===undefined)return "—";const d=new Date(t);return pad(d.getUTCHours())+":"+pad(d.getUTCMinutes());};
+  const stage=(r,base,own)=>duration(r,[[own,1],[base+" (min)",1/60],[base+" (minutes)",1/60],[base+" (hours)",1]]);
+  const extract=r=>{
+   const onset=localTime(raw(r,"onset"),r),wake=localTime(raw(r,"wake"),r);
+   const sleepState=String(get(r,"sleep_score_state")??"").trim().toUpperCase();
+   const validSleep=!sleepState||sleepState==="SCORED";
+   const x={
+    spo2:bounded(number(get(r,"Blood oxygen %","Blood oxygen","SpO2 %","SpO2","spo2_percentage")),0,100),
+    skin_temp:bounded(number(get(r,"Skin temp (celsius)","Skin temperature (celsius)","Skin temp (°C)","skin_temp_celsius")),0,60),
+    resp:bounded(number(get(r,"Respiratory rate (rpm)","Respiratory rate","Respiratory rate (brpm)","respiratory_rate")),0,100),
+    deep:stage(r,"Deep (SWS) duration","sleep_sws_deep_hours")??stage(r,"Deep sleep duration","deep_hours"),
+    rem:stage(r,"REM duration","sleep_rem_hours")??stage(r,"REM sleep duration","rem_hours"),
+    light:stage(r,"Light sleep duration","sleep_light_hours"),
+    awake:stage(r,"Awake duration","sleep_awake_hours"),
+    efficiency:bounded(number(get(r,"Sleep efficiency %","Sleep efficiency","sleep_efficiency_percentage")),0,100),
+    consistency:bounded(number(get(r,"Sleep consistency %","Sleep consistency","sleep_consistency_percentage")),0,100),
+    need:duration(r,[["sleep_needed_hours",1],["Sleep need (min)",1/60],["Sleep need (hours)",1]]),
+    debt:duration(r,[["Sleep debt (min)",1/60],["Sleep debt (hours)",1],["sleep_debt_hours",1]]),
+    disturbances:bounded(number(get(r,"sleep_disturbance_count","Disturbances","Sleep disturbances")),0,1000),
+    bedtime:onset!==null?(clockHour(onset)-18+24)%24:null,
+    wake:clockHour(wake)
+   };
+   const fahrenheit=number(get(r,"Skin temp (fahrenheit)"));
+   if(x.skin_temp===null&&fahrenheit!==null)x.skin_temp=(fahrenheit-32)*5/9;
+   if(!validSleep)for(const k of ["deep","rem","light","awake","bedtime","wake"])x[k]=null;
+   return x;
+  };
+  const sources={daily:new Map(),cycles:new Map(),sleeps:new Map()};
+  const cycleIndex=new Map();
+  for(const type of ["daily","cycles","sleeps"]){
+   for(const f of files.filter(f=>f.type===type))for(const r of f.rows){
+    if(type==="sleeps"&&truthy(raw(r,"nap")))continue;
+    const d=type==="daily"?(time(raw(r,"date"))?dayOf(time(raw(r,"date")).t):null):cycleDate(r);
+    if(!d)continue;
+    const k=String(raw(r,"cycleStart")??"").trim();
+    if(k&&!cycleIndex.has(k))cycleIndex.set(k,d);
+    const m=metrics(r,type==="daily");
+    const st=time(raw(r,"cycleStart"));
+    const item={...extract(r),recovery:m.recovery,sleep:m.sleep,order:st?st.t:0};
+    const map=sources[type],old=map.get(d);
+    if(type==="sleeps"){
+     if(!old||(item.sleep??-1)>(old.sleep??-1))map.set(d,item);
+    }else map.set(d,better(old,item));
+    if(type==="daily"){
+     const chosen=map.get(d);
+     chosen.summarySports=String(get(r,"workout_sports")??"").split(";").map(x=>x.trim()).filter(Boolean);
+     chosen.summaryCount=number(raw(r,"workoutCount"))||0;
+    }
+   }
+  }
+  const detailed=new Map();
+  for(const f of files.filter(f=>f.type==="workouts"))for(const r of f.rows){
+   const st=localTime(raw(r,"workoutStart"),r),en=localTime(raw(r,"workoutEnd"),r);
+   const k=String(raw(r,"cycleStart")??"").trim();
+   const d=cycleIndex.get(k)||(st!==null?dayOf(st):cycleDate(r));
+   if(!d)continue;
+   let mins=number(raw(r,"workoutDuration"));
+   if(mins===null&&st!==null&&en!==null&&en>=st)mins=(en-st)/60000;
+   if(mins===null||mins<0)mins=0;
+   const sport=canonical(raw(r,"activity"));
+   const id=d+"|"+(st??"")+"|"+String(raw(r,"activity")??"")+"|"+mins;
+   const zonePct=n=>number(get(r,"HR Zone "+n+" %","HR Zone "+n,"Heart rate zone "+n+" %"));
+   const z4=zonePct(4),z5=zonePct(5),z2=zonePct(2);
+   detailed.set(id,{date:d,sport,name:CLIENT_SPORTS[sport]||String(raw(r,"activity")||"其他活动"),
+    start:clockText(st),end:clockText(en),hour:clockHour(st),end_hour:clockHour(en),
+    duration_min:mins,strain:bounded(number(raw(r,"activityStrain")),0,21),
+    avg_hr:bounded(number(get(r,"Average HR (bpm)","Average heart rate","score_average_heart_rate","avg_hr")),0,300),
+    max_hr:bounded(number(get(r,"Max HR (bpm)","Max heart rate","score_max_heart_rate","max_hr")),0,300),
+    calories:number(get(r,"Energy burned (cal)","Energy burned (kcal)","Calories")),
+    high_zone_min:z4!==null||z5!==null?mins*((z4||0)+(z5||0))/100:0,
+    zone2_min:z2!==null?mins*z2/100:0});
+  }
+  const workouts=[...detailed.values()];
+  const detailedDays=new Set(workouts.map(w=>w.date));
+  for(const [d,item] of sources.daily){
+   if(detailedDays.has(d))continue;
+   for(const s of item.summarySports||[]){
+    const sport=canonical(s);
+    workouts.push({date:d,sport,name:CLIENT_SPORTS[sport]||s,start:"—",end:"—",hour:null,end_hour:null,
+     duration_min:null,strain:null,avg_hr:null,max_hr:null,calories:null,high_zone_min:0,zone2_min:0});
+   }
+  }
+  workouts.sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
+  const extra=["spo2","skin_temp","resp","deep","rem","light","awake","efficiency","consistency","need","debt","disturbances","bedtime","wake"];
+  for(const row of data.days){
+   for(const k of extra){
+    row[k]=null;
+    for(const type of ["daily","cycles","sleeps"]){
+     const src=sources[type].get(row.date);
+     if(src&&src[k]!==null&&src[k]!==undefined){row[k]=src[k];break;}
+    }
+   }
+  }
+  data.workouts=workouts;
+  data.counts={
+   cycles:files.filter(f=>f.type==="daily"||f.type==="cycles").reduce((n,f)=>n+f.rows.length,0),
+   recovery:data.days.filter(d=>d.recovery!==null).length,
+   sleeps:data.days.filter(d=>d.sleep!==null).length,
+   workouts:workouts.length
+  };
+  return data;
+ }
+
  function windowStart(end,w){
   if(w==="30d")return addDays(end,-29);
   if(w==="90d")return addDays(end,-89);
@@ -752,6 +888,256 @@ const PKParser=(()=>{
 })();
 
 
+
+
+function buildClientDashboard(parsedRows,displayName){
+ const P=PKParser;
+ const data=Array.isArray(parsedRows)?{days:parsedRows}:parsedRows;
+ if(!data||!Array.isArray(data.days)||!data.days.length)throw new Error("没有可用于个人分析的数据");
+ const valid=v=>typeof v==="number"&&Number.isFinite(v);
+ const avg=a=>P.mean(a);
+ const round=(v,n=3)=>valid(v)?Number(v.toFixed(n)):null;
+ const diff=(a,b)=>valid(a)&&valid(b)?a-b:null;
+ const percent=(a,b)=>valid(a)&&valid(b)&&b!==0?(a-b)/b*100:null;
+ const shift=P.addDays;
+ const clock=(v,offset=0)=>{if(!valid(v))return "—";const m=((Math.round((v+offset)*60)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");};
+ const CORE=["recovery","hrv","rhr","sleep","deep","rem","light","awake","restorative","restorative_pct","efficiency","consistency","performance","need","sleep_gap","debt","strain","spo2","skin_temp","resp","disturbances","bedtime","wake","calories"];
+ const workouts=(data.workouts||[]).map(w=>({...w}));
+ const byDay=new Map();
+ for(const w of workouts){if(!byDay.has(w.date))byDay.set(w.date,[]);byDay.get(w.date).push(w);}
+ const unique=new Map();
+ for(const r of data.days)if(r&&/^\d{4}-\d{2}-\d{2}$/.test(r.date||""))unique.set(r.date,r);
+ const days=[...unique.values()].sort((a,b)=>a.date.localeCompare(b.date)).map(src=>{
+  const r={date:src.date,month:src.date.slice(0,7)};
+  for(const k of CORE)r[k]=valid(src[k])?src[k]:null;
+  r.restorative=valid(r.deep)&&valid(r.rem)?r.deep+r.rem:null;
+  r.restorative_pct=valid(r.restorative)&&r.sleep>0?r.restorative/r.sleep*100:null;
+  r.deep_pct=valid(r.deep)&&r.sleep>0?r.deep/r.sleep*100:null;
+  r.rem_pct=valid(r.rem)&&r.sleep>0?r.rem/r.sleep*100:null;
+  r.sleep_gap=diff(r.need,r.sleep);
+  r.steps=valid(src.steps)?src.steps:null;
+  const ws=byDay.get(r.date)||[];
+  r.workout_n=ws.length||src.workoutCount||0;
+  r.workout_hours=ws.length?ws.reduce((s,w)=>s+(w.duration_min||0),0)/60:(src.workoutMinutes||0)/60;
+  r.high_zone=ws.reduce((s,w)=>s+(w.high_zone_min||0),0);
+  r.zone2=ws.reduce((s,w)=>s+(w.zone2_min||0),0);
+  r.late_workout=ws.some(w=>valid(w.hour)&&w.hour>=19&&(w.strain||0)>=8)?1:0;
+  return r;
+ });
+ if(!days.length)throw new Error("没有可用于个人分析的数据");
+ const index=new Map(days.map(d=>[d.date,d]));
+ const groupBy=(rows,key)=>{const m=new Map();for(const r of rows){const k=typeof key==="function"?key(r):r[key];if(!m.has(k))m.set(k,[]);m.get(k).push(r);}return m;};
+ const std=a=>{const v=a.filter(valid);if(v.length<2)return null;const m=avg(v);return Math.sqrt(v.reduce((s,x)=>s+(x-m)**2,0)/(v.length-1));};
+ const monthGroups=groupBy(days,"month");
+ for(const g of monthGroups.values())for(const k of ["recovery","hrv","rhr"]){
+  const m=avg(g.map(d=>d[k]));for(const d of g)d[k+"_adj"]=diff(d[k],m);
+ }
+ for(const d of days){
+  const next=index.get(shift(d.date,1));
+  for(const k of ["recovery","hrv","rhr","sleep","efficiency","recovery_adj","hrv_adj","rhr_adj"])d["next_"+k]=next&&valid(next[k])?next[k]:null;
+  for(const k of ["hrv","recovery","rhr"])d["next_"+k+"_delta"]=diff(d["next_"+k],d[k]);
+  const prev=index.get(shift(d.date,-1));
+  d.prev_high=prev&&valid(prev.strain)&&prev.strain>=14?1:0;
+ }
+ const equal=(rows,cols)=>{
+  const groups=[...groupBy(rows,"month").values()];
+  const out={n:rows.length,months:groups.length};
+  for(const c of cols)out[c]=round(avg(groups.map(g=>avg(g.map(r=>r[c])))));
+  return out;
+ };
+ const firstDate=days[0].date,lastDate=days[days.length-1].date;
+ const monthly=[...monthGroups].map(([month,g])=>{
+  const rec=g.map(d=>d.recovery).filter(valid),n=rec.length;
+  const row={month,n,recorded_days:g.length,sleep_n:g.filter(d=>valid(d.sleep)).length,strain_n:g.filter(d=>valid(d.strain)).length};
+  for(const k of CORE)row[k]=round(avg(g.map(d=>d[k])));
+  row.green_pct=n?round(rec.filter(v=>v>=67).length/n*100,2):null;
+  row.yellow_pct=n?round(rec.filter(v=>v>=34&&v<67).length/n*100,2):null;
+  row.red_pct=n?round(rec.filter(v=>v<34).length/n*100,2):null;
+  row.workout_count=g.reduce((s,d)=>s+d.workout_n,0);
+  row.workout_hours=round(g.reduce((s,d)=>s+d.workout_hours,0),2);
+  row.hrv_std=round(std(g.map(d=>d.hrv)),2);
+  row.bedtime_std=round(std(g.map(d=>d.bedtime)),2);
+  const sl=g.map(d=>d.sleep).filter(valid);
+  row.short_sleep_pct=sl.length?round(sl.filter(v=>v<6).length/sl.length*100,2):null;
+  row.high_strain_days=g.filter(d=>valid(d.strain)&&d.strain>=14).length;
+  const [y,m]=month.split("-").map(Number),lastDay=new Date(Date.UTC(y,m,0)).getUTCDate();
+  row.partial=n<5||(month===lastDate.slice(0,7)&&+lastDate.slice(-2)<lastDay)||(month===firstDate.slice(0,7)&&+firstDate.slice(-2)>1);
+  return row;
+ });
+ const sleepCols=["recovery","hrv","rhr","recovery_adj","hrv_adj","restorative","efficiency"];
+ const nextCols=["next_recovery","next_hrv","next_rhr","next_hrv_delta","next_recovery_delta","next_rhr_delta","next_recovery_adj","next_hrv_adj","next_sleep"];
+ const group=(label,rows,cols)=>({label,...equal(rows,cols)});
+ const sleep_buckets=[["<5h",0,5],["5–6h",5,6],["6–7h",6,7],["7h+",7,100]].map(([label,lo,hi])=>
+  group(label,days.filter(d=>valid(d.sleep)&&d.sleep>=lo&&d.sleep<hi&&valid(d.recovery)),sleepCols));
+ const paired=days.filter(d=>valid(d.next_recovery));
+ const high=d=>valid(d.strain)&&d.strain>=14;
+ const strain_groups=[
+  group("高负荷 Strain ≥14",paired.filter(high),nextCols),
+  group("较低负荷 Strain <14",paired.filter(d=>valid(d.strain)&&d.strain<14),nextCols),
+  group("高负荷后睡足 6h",paired.filter(d=>high(d)&&valid(d.next_sleep)&&d.next_sleep>=6),nextCols),
+  group("高负荷后睡不足 6h",paired.filter(d=>high(d)&&valid(d.next_sleep)&&d.next_sleep<6),nextCols),
+  group("连续高负荷 ≥2 天",paired.filter(d=>high(d)&&d.prev_high===1),nextCols)
+ ];
+ const eligible=monthly.filter(m=>m.n>=5);
+ const yearMonths=groupBy(eligible.length?eligible:monthly,m=>m.month.slice(0,4));
+ const years=[...new Set([...yearMonths.keys(),...workouts.map(w=>w.date.slice(0,4))])].sort();
+ const sportGroups=groupBy(workouts,"sport");
+ const sports=[...sportGroups].map(([sport,ws])=>{
+  const sportDays=new Set(ws.map(w=>w.date));
+  const a=equal(ws.map(w=>({...w,month:w.date.slice(0,7)})),["strain","duration_min","avg_hr","high_zone_min"]);
+  const relation=equal(paired.filter(d=>sportDays.has(d.date)),nextCols);
+  const paired_n=relation.n;delete relation.n;delete relation.months;
+  const item={sport,name:ws[0].name||CLIENT_SPORTS[sport]||sport,count:ws.length,
+   hours:round(ws.reduce((s,w)=>s+(w.duration_min||0),0)/60,2),days:sportDays.size,
+   first:ws[0].date,last:ws[ws.length-1].date,avg_strain:a.strain,avg_duration_min:a.duration_min,
+   avg_hr:a.avg_hr,avg_high_zone_min:a.high_zone_min,...relation,paired_n,years:{}};
+  for(const y of years){
+   const yw=ws.filter(w=>w.date.startsWith(y)),total=workouts.filter(w=>w.date.startsWith(y)).length;
+   const ym=new Set((yearMonths.get(y)||[]).map(m=>m.month));
+   const included=yw.filter(w=>ym.has(w.date.slice(0,7)));
+   item.years[y]={count:yw.length,hours:round(yw.reduce((s,w)=>s+(w.duration_min||0),0)/60,2),
+    share_pct:total?round(yw.length/total*100,2):0,
+    monthly_count:ym.size?round(included.length/ym.size,2):null,
+    monthly_hours:ym.size?round(included.reduce((s,w)=>s+(w.duration_min||0),0)/60/ym.size,2):null};
+  }
+  return item;
+ }).sort((a,b)=>b.count-a.count||a.sport.localeCompare(b.sport));
+ const yearly={};
+ for(const [y,ms] of yearMonths){
+  const yw=workouts.filter(w=>w.date.startsWith(y));
+  const ds=days.filter(d=>d.date.startsWith(y));
+  yearly[y]={months:ms.length,workout_count:workouts.length?yw.length:ds.reduce((s,d)=>s+d.workout_n,0),
+   workout_hours:round(ds.reduce((s,d)=>s+d.workout_hours,0),2),
+   monthly_workouts:round(avg(ms.map(m=>m.workout_count)),2),
+   monthly_workout_hours:round(avg(ms.map(m=>m.workout_hours)),2)};
+  for(const k of [...CORE,"green_pct","red_pct","short_sleep_pct"])yearly[y][k]=round(avg(ms.map(m=>m[k])));
+ }
+ const mining={sleep_buckets,strain_groups,sports,yearly,no_workout:group("无运动记录日",paired.filter(d=>d.workout_n===0),nextCols)};
+ const transformation={};
+ for(const k of ["hrv","rhr","recovery","sleep"]){
+  let ms=(eligible.length?eligible:monthly).filter(m=>valid(m[k]));
+  if(!ms.length)ms=monthly.filter(m=>valid(m[k]));
+  if(!ms.length)continue;
+  const a=ms[0],b=ms[ms.length-1];
+  const hi=ms.reduce((x,y)=>y[k]>x[k]?y:x),lo=ms.reduce((x,y)=>y[k]<x[k]?y:x);
+  transformation[k]={start_month:a.month,end_month:b.month,start:a[k],end:b[k],
+   delta:round(b[k]-a[k]),delta_pct:round(percent(b[k],a[k]),2),
+   max:{month:hi.month,value:hi[k]},min:{month:lo.month,value:lo[k]}};
+ }
+ const first=monthly[0],last=monthly[monthly.length-1];
+ const milestones=[{month:first.month,title:"开始记录个人数据",detail:"HRV "+fmt(first.hrv)+" ms · 静息心率 "+fmt(first.rhr)+" bpm · Recovery "+fmt(first.recovery)+"%"}];
+ for(const [k,title,test] of [
+  ["hrv","HRV 月均值首次达到 70 ms",v=>v>=70],
+  ["rhr","静息心率月均值首次降至 55 bpm 以下",v=>v<=55],
+  ["recovery","Recovery 月均值首次达到 70%",v=>v>=70],
+  ["hrv","HRV 月均值首次达到 90 ms",v=>v>=90]]){
+  const m=(eligible.length?eligible:monthly).find(m=>valid(m[k])&&test(m[k]));
+  if(m)milestones.push({month:m.month,title,detail:"HRV "+fmt(m.hrv)+" ms · 静息心率 "+fmt(m.rhr)+" bpm · Recovery "+fmt(m.recovery)+"%"});
+ }
+ const activeMonth=monthly.reduce((a,b)=>b.workout_hours>a.workout_hours||(b.workout_hours===a.workout_hours&&b.workout_count>a.workout_count)?b:a);
+ if(activeMonth.workout_count)milestones.push({month:activeMonth.month,title:"训练较多的月份",detail:activeMonth.workout_count+" 次运动，共 "+fmt(activeMonth.workout_hours)+" 小时"});
+ if(last!==first)milestones.push({month:last.month,title:"最新月份",detail:"HRV "+fmt(last.hrv)+" ms · 静息心率 "+fmt(last.rhr)+" bpm · 睡眠 "+hm(last.sleep)});
+ milestones.sort((a,b)=>a.month.localeCompare(b.month));
+
+ const insights=[];
+ const add=(id,title,summary,evidence,action)=>insights.push({id,title,summary,evidence,action});
+ add("coverage","佩戴与记录完整度",last.month+" 有 "+last.recorded_days+" 天记录，其中 "+last.n+" 天有恢复评分。",
+  monthly.slice(-3).map(m=>m.month+"：记录 "+m.recorded_days+" 天，恢复评分 "+m.n+" 天，睡眠 "+m.sleep_n+" 天。"),
+  "睡前检查手环电量，早晨打开 Whoop 同步；缺失数据不会被当作零值。");
+ if(days.some(d=>valid(d.sleep)))add("debt","睡眠需求与实际睡眠",last.month+" 实际睡眠月均值 "+hm(last.sleep)+"。",
+  monthly.slice(-3).map(m=>m.month+"：实际 "+hm(m.sleep)+" / 需求 "+hm(m.need)+"；不足 6 小时的夜晚占 "+fmt(m.short_sleep_pct)+"% 。"),
+  "保持规律作息，逐步接近 7–8 小时实际睡眠。");
+ const compare=(id,title,al,ar,bl,br,k,label,unit,action)=>{
+  const a=equal(ar,[k]),b=equal(br,[k]);
+  if(!a.n||!b.n||!valid(a[k])||!valid(b[k]))return;
+  add(id,title,al+"与"+bl+"相比，"+label+"相差 "+sign(a[k]-b[k])+unit+"。",
+   [al+"（"+a.n+" 天）："+fmt(a[k])+unit,bl+"（"+b.n+" 天）："+fmt(b[k])+unit,"先计算各月均值，再对各月等权平均；这是观察性关联，不代表因果。"],action);
+ };
+ compare("sleep_recovery","睡眠时长与恢复","睡足 7 小时",days.filter(d=>valid(d.sleep)&&d.sleep>=7&&valid(d.recovery)),
+  "睡眠不足 7 小时",days.filter(d=>valid(d.sleep)&&d.sleep<7&&valid(d.recovery)),"recovery","Recovery","%","优先保证充足且规律的睡眠。");
+ compare("bedtime","入睡时间与身体恢复","午夜前入睡",days.filter(d=>valid(d.bedtime)&&d.bedtime<6&&valid(d.recovery)),
+  "午夜后入睡",days.filter(d=>valid(d.bedtime)&&d.bedtime>=6&&valid(d.recovery)),"recovery","Recovery","%","尝试保持稳定的入睡时间。");
+ compare("load","训练负荷与次日恢复","高负荷日",paired.filter(high),"较低负荷日",paired.filter(d=>valid(d.strain)&&d.strain<14),
+  "next_recovery","次日 Recovery","%","连续高负荷后安排轻松活动。");
+ compare("exercise","运动日与休息日","有运动记录日",paired.filter(d=>d.workout_n>0),"无运动记录日",paired.filter(d=>d.workout_n===0),
+  "next_hrv","次日 HRV"," ms","结合个人恢复情况安排训练与休息。");
+ if(monthly.length>1)add("trend","月度身体指标变化",first.month+" 到 "+last.month+"，HRV 月均值从 "+fmt(first.hrv)+" 变为 "+fmt(last.hrv)+" ms。",
+  monthly.slice(-3).map(m=>m.month+"：HRV "+fmt(m.hrv)+" ms，静息心率 "+fmt(m.rhr)+" bpm，Recovery "+fmt(m.recovery)+"%"),
+  "持续观察月度变化，避免根据单日波动判断长期趋势。");
+
+ const record=d=>d?{...Object.fromEntries(CORE.map(k=>[k,round(d[k])])),date:d.date}:null;
+ const defs=[["recovery","Recovery","%"],["hrv","HRV","ms"],["rhr","静息心率","bpm"],["sleep","实际睡眠","h"],["spo2","血氧","%"],["skin_temp","皮温","°C"],["resp","呼吸率","次/分"],["strain","Strain",""]];
+ const now=new Date();
+ const off=-now.getTimezoneOffset(),abs=Math.abs(off);
+ const offset=(off<0?"-":"+")+String(Math.floor(abs/60)).padStart(2,"0")+":"+String(abs%60).padStart(2,"0");
+ const updated=new Date(now.getTime()+off*60000).toISOString().slice(0,19)+offset;
+ const reports=days.slice(-14).map((today,i)=>{
+  const day=today.date,yd=shift(day,-1),yesterday=index.get(yd);
+  const base=days.filter(d=>d.date>=shift(day,-30)&&d.date<day);
+  const metrics={};
+  for(const [k,label,unit] of defs){
+   const value=round(today[k]),vals=base.map(d=>d[k]).filter(valid),baseline=round(avg(vals));
+   metrics[k]={label,unit,value,baseline,delta:round(diff(value,baseline)),delta_pct:round(percent(value,baseline),2),baseline_n:vals.length};
+  }
+  const rec=metrics.recovery.value;
+  let status,label,target,headline;
+  if(rec===null){status="missing";label="等待同步";target="待同步后评估";headline="当天恢复数据尚未同步或没有记录，暂不根据缺失数据判断恢复状态。";}
+  else if(rec>=67){status="green";label="绿区 · 恢复良好";target="14–18";headline="恢复 "+fmt(rec,0)+"%，身体状态良好，可以按计划进行较高强度训练。";}
+  else if(rec>=34){status="yellow";label="黄区 · 适度训练";target="10–14";headline="恢复 "+fmt(rec,0)+"%，建议以中等强度训练为主，根据体感调整负荷。";}
+  else{status="red";label="红区 · 优先恢复";target="0–10";headline="恢复 "+fmt(rec,0)+"%，建议今天主动恢复，避免叠加高强度训练。";}
+  const warnings=[];
+  if(valid(metrics.hrv.delta_pct)&&metrics.hrv.delta_pct<=-15)warnings.push("HRV 比前 30 天基线低 "+fmt(Math.abs(metrics.hrv.delta_pct))+"%");
+  if(valid(metrics.rhr.delta)&&metrics.rhr.delta>=4)warnings.push("静息心率比基线高 "+fmt(metrics.rhr.delta)+" bpm");
+  if(valid(metrics.skin_temp.delta)&&Math.abs(metrics.skin_temp.delta)>=.8)warnings.push("皮温偏离基线 "+sign(metrics.skin_temp.delta,2)+"°C");
+  if(valid(metrics.resp.delta)&&Math.abs(metrics.resp.delta)>=1)warnings.push("呼吸率偏离基线 "+fmt(Math.abs(metrics.resp.delta))+" 次/分");
+  if(valid(today.spo2)&&today.spo2<93)warnings.push("血氧 "+fmt(today.spo2)+"%，需结合海拔和身体感受观察");
+  if(status==="green"&&warnings.length>=2){target="10–14";headline="恢复 "+fmt(rec,0)+"%，但多项指标偏离个人基线，建议控制训练强度。";}
+  const advice=[{missing:"打开 Whoop App 同步数据；同步前以主观疲劳感和最近一次有效恢复记录安排训练。",
+   red:"今天选择散步、拉伸或轻松骑行，避免叠加高强度训练。",
+   yellow:"选择中等强度力量训练或 Zone 2 有氧，根据体感调整负荷。",
+   green:"可以按计划完成主要训练，训练后继续观察疲劳感。"}[status]];
+  if(!valid(today.sleep))advice.push("今晚佩戴手环入睡，并在睡前确认电量充足。");
+  else if(today.sleep<7)advice.push("昨晚实际睡眠 "+hm(today.sleep)+"；今晚提前 30–60 分钟上床，争取 7–8 小时实际睡眠。");
+  else advice.push("昨晚睡眠达到 7 小时，今晚继续保持相近的入睡和起床时间。");
+  const yws=byDay.get(yd)||[],tws=byDay.get(day)||[];
+  const ys=yesterday?round(yesterday.strain,2):null;
+  if(valid(ys)&&ys>=14)advice.push("昨日 Strain "+fmt(ys)+"（"+([...new Set(yws.map(w=>w.name))].join("、")||"日常活动")+"），今天注意补水并避免连续刺激同一肌群。");
+  else if(yws.length)advice.push("昨日有训练记录，今天可轮换训练肌群，或加入轻松有氧。");
+  else advice.push("保持规律补水和日常活动，训练前充分热身。");
+  const week=Array.from({length:7},(_,j)=>{const d=shift(day,j-6);return record(index.get(d))||{date:d,...Object.fromEntries(CORE.map(k=>[k,null]))};});
+  const highCount=week.filter(high).length,red=week.filter(d=>valid(d.recovery)&&d.recovery<34).length;
+  const scored=week.filter(d=>valid(d.recovery));
+  const summary="近 7 天有 "+highCount+" 天高负荷（Strain ≥14）、"+red+" 天红区恢复；共 "+scored.length+" 天有恢复评分。"+(highCount>=3&&(red>0||(scored.length&&scored[scored.length-1].recovery<50))?"存在负荷累积迹象。":"");
+  let context=null;
+  if(rec===null){for(let j=days.indexOf(today)-1;j>=0;j--)if(valid(days[j].recovery)){context=record(days[j]);break;}}
+  let sleep=null;
+  if(valid(today.sleep)){
+   sleep=Object.fromEntries(["deep","rem","light","awake","sleep","need","debt","efficiency","consistency","performance","restorative","restorative_pct","disturbances"].map(k=>[k,round(today[k])]));
+   sleep.bedtime=clock(today.bedtime,18);sleep.wake=clock(today.wake);
+  }
+  return {date:day,status_zone:status,status_label:label,headline,target_strain:target,metrics,warnings,sleep,
+   workouts:{yesterday_date:yd,yesterday:yws,today:tws,yesterday_strain:ys,yesterday_calories:yesterday?round(yesterday.calories,0):null},
+   seven_day_trend:{days:week,high_strain_days:highCount,red_days:red,summary},
+   latest_scored_context:context,advice,daily_insight:{...insights[i%insights.length]},
+   baseline_definition:"报告日前 30 个自然日的有效记录均值，不包含报告日；缺失值不计入。",generated_at:now.toISOString()};
+ });
+ const recommendations=[
+  {title:"保持规律睡眠",detail:last.month+" 睡眠月均值为 "+hm(last.sleep)+"。优先保证连续、规律的睡眠，争取每晚 7–8 小时。"},
+  {title:"高负荷后安排恢复日",detail:"连续两天 Strain ≥14 后，安排一天轻松活动；红区恢复时降低训练强度。"},
+  {title:"维持力量与有氧训练",detail:"每周结合力量训练、轻松有氧和适量高强度训练，按月比较 HRV、静息心率与恢复变化。"},
+  {title:"提高夜间佩戴完整度",detail:"睡前检查电量，旅行时也持续佩戴。若多项身体指标连续多日异常，及时休息并关注症状。"}
+ ];
+ const windows={};
+ for(const w of ["all","6m","90d","30d"])windows[w]=P.aggregate(data,w);
+ const counts=data.counts||{cycles:days.length,recovery:days.filter(d=>valid(d.recovery)).length,sleeps:days.filter(d=>valid(d.sleep)).length,workouts:days.reduce((s,d)=>s+d.workout_n,0)};
+ return {site_data:{updated_at:updated,timezone_offset:offset,display_name:displayName||"我的数据",
+  range:{start:firstDate,end:lastDate,months:monthly.length},counts,
+  body:{height_meter:null,weight_kilogram:null,max_heart_rate:null},
+  methodology:"历史变化按自然月平均值展示。睡眠分桶、运动及负荷关联先计算各月均值，再对各月等权平均。文件在浏览器本地解析。",
+  partial_months:[],monthly,transformation,mining,milestones,recommendations,insight_library:insights,
+  pk:{anchor:lastDate,windows}},daily_reports:reports};
+}
+
 (()=>{
  const P=PKParser;
  const metrics=[
@@ -790,15 +1176,16 @@ const PKParser=(()=>{
  }
 
  function owner(){
-  return {id:"owner",name:"🍊 大橙子",color:"#ff9f43",owner:true};
+  return {id:"owner",name:"@0xVeryBigOrange",color:"#ff9f43",owner:true};
  }
  function aggregate(p,w=state.window){
   if(!p.owner)return p.windows?(p.windows[w]||null):P.aggregate(p.data,w);
-  if(D.pk&&D.pk.windows&&D.pk.windows[w])return D.pk.windows[w];
+  const host=OWNER_D||D;
+   if(host.pk&&host.pk.windows&&host.pk.windows[w])return host.pk.windows[w];
   if(w==="all"){
-   const monthly=D.monthly||[],summary={};
+   const monthly=host.monthly||[],summary={};
    metrics.forEach(m=>summary[m.k]=P.mean(monthly.map(x=>x[m.k])));
-   Object.assign(summary,{start:D.range.start,end:D.range.end,recorded_days:monthly.reduce((s,m)=>s+m.recorded_days,0),
+   Object.assign(summary,{start:host.range.start,end:host.range.end,recorded_days:monthly.reduce((s,m)=>s+m.recorded_days,0),
     n:monthly.reduce((s,m)=>s+m.n,0),months:monthly.length,
     workout_count:monthly.reduce((s,m)=>s+(m.workout_count||0),0),
     workout_hours:monthly.reduce((s,m)=>s+(m.workout_hours||0),0),has_workouts:true});
@@ -848,7 +1235,7 @@ const PKParser=(()=>{
   const root=$("pk");
   root.innerHTML=
    '<div class="card pk-hero"><div class="eyebrow">WHOOP PK ARENA</div><h2>⚔️ PK 竞技场</h2>'+
-   '<p class="lead">带上你的 Whoop 数据，挑战大橙子，或邀请朋友一起进行多人 PK。</p>'+
+   '<p class="lead">带上你的 Whoop 数据，挑战@0xVeryBigOrange，或邀请朋友一起进行多人 PK。</p>'+
    '<div class="pk-connect"><div class="pk-connect-row"><label>挑战者昵称（可选）<input id="pkOAuthNick" maxlength="24" placeholder="留空则使用 Whoop 名字" autocomplete="off"></label>'+
    '<button type="button" class="pk-connect-btn" id="pkConnect">⚡ 一键连接 Whoop 授权导入</button></div>'+
    '<p class="pk-connect-note">授权后仅实时拉取一次数据用于本页对比，服务器不存储任何个人健康数据；当前为 Whoop 开发者沙盒模式，最多支持 10 位好友直接授权连接。</p>'+
@@ -864,7 +1251,7 @@ const PKParser=(()=>{
    '<p class="note mt">同一人的多个互补 CSV 可一起选择，会合并为一名挑战者；多个 ZIP 会分别成为不同挑战者。</p>'+
    '</details><div class="controls"><button class="btn" id="pkDemo">🎮 加载示例对手试玩</button><button class="btn hidden" id="pkClearDemo">移除示例数据</button></div>'+
    '<div id="pkStatus" role="status" aria-live="polite"></div></div>'+
-   '<div class="card"><h3>参赛玩家</h3><p class="note">大橙子固定为 1 号玩家，昵称可随时修改。</p><div id="pkPlayers"></div>'+
+   '<div class="card"><h3>参赛玩家</h3><p class="note">@0xVeryBigOrange固定为 1 号玩家，昵称可随时修改。</p><div id="pkPlayers"></div>'+
    '<details class="pk-tutorial"><summary>30 秒导出 Whoop 数据教程</summary><ol>'+
    '<li><b>iOS：</b>打开 Whoop App → More → App Settings → Data Export → Create Export。</li>'+
    '<li><b>Android：</b>打开 Whoop App → More → Data Export → Create Export。</li>'+
@@ -891,7 +1278,9 @@ const PKParser=(()=>{
  }
 
  function status(){
-  $("pkStatus").innerHTML=state.messages.map(m=>'<div class="pk-message '+(m.error?"error":"")+'">'+esc(m.text)+'</div>').join("");
+  $("pkStatus").innerHTML=state.messages.map(m=>'<div class="pk-message '+(m.error?"error":"")+'">'+esc(m.text)+
+   (m.player&&Perspective.has(m.player)?'<button type="button" class="btn pk-view-dashboard" data-view-dashboard="'+esc(m.player)+'">查看我的前三个菜单完整分析 →</button>':'')+'</div>').join("");
+  $("pkStatus").querySelectorAll("[data-view-dashboard]").forEach(b=>b.onclick=()=>Perspective.select(b.dataset.viewDashboard,"daily"));
  }
  function addPlayer(files,data,name,demo=false){
   const id="p"+(++state.seq);
@@ -900,6 +1289,10 @@ const PKParser=(()=>{
   const p={id,name:name.slice(0,32),color,files,data,demo};
   state.players.push(p);
   return p;
+ }
+ function registerFileDashboard(p,data,messages){
+  try{Perspective.set(p,buildClientDashboard(data,p.name));}
+  catch(e){console.error(e);messages.push({text:"PK 数据已导入，但个人分析生成失败，请检查文件内容。",error:true});}
  }
  async function handleFiles(files){
   if(!files.length)return;
@@ -930,14 +1323,17 @@ const PKParser=(()=>{
       const combined=[...target.files,...g.files];
       const data=P.combine(combined);
       target.files=combined;target.data=data;state.selected=target.id;
-      messages.push({text:"已补充 "+display(target)+" 的数据，共 "+data.days.length+" 天。"});
+      const dashboardMessage={text:"已补充 "+display(target)+" 的数据，共 "+data.days.length+" 天。",player:target.id};
+      registerFileDashboard(target,data,messages);
+      messages.push(dashboardMessage);
       if(data.skipped)messages.push({text:"跳过 "+data.skipped+" 条无法识别日期的记录。",error:true});
      }else{
       const data=P.combine(g.files);
       const name=nick?(groups.length>1?nick+" "+(added+1):nick):"挑战者 "+(state.seq+1);
       const p=addPlayer(g.files,data,name);added++;
       if(!state.selected||added===1)state.selected=p.id;
-      messages.push({text:"已添加 "+p.name+"："+data.days.length+" 天（"+data.days[0].date+" 至 "+data.days[data.days.length-1].date+"）。"});
+      messages.push({text:"已添加 "+p.name+"："+data.days.length+" 天（"+data.days[0].date+" 至 "+data.days[data.days.length-1].date+"）。",player:p.id});
+      registerFileDashboard(p,data,messages);
       if(data.skipped)messages.push({text:"跳过 "+data.skipped+" 条无法识别日期的记录。",error:true});
       if(data.types.length===1&&data.types[0]==="workouts")messages.push({text:"仅运动文件可展示运动次数和时长；日 Strain、恢复和睡眠需要 physiological_cycles.csv 或 sleeps.csv。"});
      }
@@ -951,7 +1347,7 @@ const PKParser=(()=>{
 
  function loadDemo(){
   state.players=state.players.filter(p=>!p.demo);
-  const end=(D.pk&&D.pk.anchor)||D.range.end;
+  const host=OWNER_D||D;const end=(host.pk&&host.pk.anchor)||host.range.end;
   const configs=[
    {name:"示例数据 · 睡眠达人",hrv:78,rhr:53,recovery:72,sleep:7.7,strain:8.8,seed:17},
    {name:"示例数据 · 训练狂魔",hrv:66,rhr:57,recovery:55,sleep:6.8,strain:15.2,seed:41}
@@ -1028,13 +1424,14 @@ const PKParser=(()=>{
   if(!D)return;
   if(!initialized)setup();
   saveRoster();
+  Perspective.sync(state.players);
   const {players,ranked}=compute(),vs=matchup(players);
   renderPlayers(players);status();
   document.querySelectorAll("[data-pk-window]").forEach(b=>{
    const on=b.dataset.pkWindow===state.window;b.classList.toggle("pk-selected",on);b.setAttribute("aria-pressed",String(on));
   });
   $("pkWindowNote").textContent=(state.window==="all"?
-   "全历史：先计算每个自然月的平均值，再对各月份等权平均。大橙子与历史全量分析一致，从 2025 年 3 月起统计。":
+   "全历史：先计算每个自然月的平均值，再对各月份等权平均。@0xVeryBigOrange与历史全量分析一致，从 2025 年 3 月起统计。":
    "最近时间范围以每位玩家自己的最后一条记录日期为终点，方便比较不同时间导出的数据。窗口内先按自然月求平均，再对各月份等权平均；首尾月份只计入窗口内的日期。")+
    " 缺失值不作为原始零值。";
   destroyCharts();
@@ -1066,7 +1463,7 @@ const PKParser=(()=>{
     '<p class="pk-result">'+result+'<span class="muted"> · 平局 '+vs.ties+' 项'+(vs.unknown?' · 无法比较 '+vs.unknown+' 项':'')+'</span></p>'+
     vs.rows.map(({m,x,y,winner})=>{
      const delta=valid(x)&&valid(y)?y-x:null;
-     const ds=delta===null?"缺少数据，无法比较":"挑战者 − 大橙子："+(delta>0?"+":"")+(m.k==="sleep"?Math.round(delta*60)+" 分钟":delta.toFixed(1)+(m.k==="recovery"||m.k==="green_pct"?" 个百分点":m.unit?" "+m.unit:""));
+     const ds=delta===null?"缺少数据，无法比较":"挑战者 − @0xVeryBigOrange："+(delta>0?"+":"")+(m.k==="sleep"?Math.round(delta*60)+" 分钟":delta.toFixed(1)+(m.k==="recovery"||m.k==="green_pct"?" 个百分点":m.unit?" "+m.unit:""));
      return '<div class="pk-compare"><div class="pk-compare-top"><strong>'+value(m,x)+'</strong><span>'+m.name+(m.low?' <small>（越低越好）</small>':'')+'</span><strong>'+value(m,y)+'</strong></div>'+
       '<div class="pk-bars"><div><i style="width:'+(a.scores[m.k]??0)+'%;background:'+a.color+'"></i></div><div><i style="width:'+(b.scores[m.k]??0)+'%;background:'+b.color+'"></i></div></div>'+
       '<div class="pk-compare-bottom"><span>'+ds+'</span><span class="pk-winner">'+(winner==="a"?"🏆 "+esc(display(a)):winner==="b"?"🏆 "+esc(display(b)):winner==="tie"?"平局":"—")+'</span></div></div>';
@@ -1190,7 +1587,7 @@ const PKParser=(()=>{
      if(ax>0)rect(590-half*ax/100,yy+20,half*ax/100,9,vs.a.color,4);
      if(bx>0)rect(610,yy+20,half*bx/100,9,vs.b.color,4);
      const delta=valid(x)&&valid(yv)?yv-x:null;
-     const deltaText=delta===null?"缺少数据":"差值（挑战者 − 大橙子）："+(delta>0?"+":"")+(m.k==="sleep"?Math.round(delta*60)+" 分钟":delta.toFixed(1)+(m.unit?" "+m.unit:""));
+     const deltaText=delta===null?"缺少数据":"差值（挑战者 − @0xVeryBigOrange）："+(delta>0?"+":"")+(m.k==="sleep"?Math.round(delta*60)+" 分钟":delta.toFixed(1)+(m.unit?" "+m.unit:""));
      text(deltaText,80,yy+48,14,"#94a59c",400,"left",650);
      text(winner==="a"?"胜者："+display(vs.a):winner==="b"?"胜者："+display(vs.b):winner==="tie"?"平局":"无法比较",W-80,yy+48,14,"#dce6df",500,"right",390);
     });
@@ -1272,7 +1669,8 @@ const PKParser=(()=>{
   try{
    const r=await fetch(OAUTH_BASE+"/api/pk/pickup?token="+encodeURIComponent(ret.token),{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});
    if(!r.ok)throw new Error(r.status===404?"导入数据已过期或已被读取，请重新连接 Whoop。":"导入失败，请重新连接 Whoop。");
-   const data=await r.json();
+   const payload=await r.json();
+   const data=payload&&payload.participant?payload.participant:payload;
    if(!validParticipant(data))throw new Error("返回的数据格式不正确，请重新连接 Whoop。");
    state.players=state.players.filter(p=>!p.demo);
    let player=data.participant_key?state.players.find(p=>p.participantKey===data.participant_key):null;
@@ -1283,17 +1681,128 @@ const PKParser=(()=>{
     player.windows=data.windows;
     if(data.participant_key)player.participantKey=data.participant_key;
    }
+   const hasDashboard=Perspective.set(player,payload.dashboard);
    state.selected=player.id;
-   state.messages=[{text:"已通过 Whoop 导入 "+player.name+"（"+data.start+" 至 "+data.end+"）。"}];
+   state.messages=[{text:"已通过 Whoop 导入 "+player.name+"（"+data.start+" 至 "+data.end+"）。",player:player.id}];
    render();
-   oauthStatus("连接成功，已生成 PK 对比。可以继续连接其他好友进行多人 PK。");
+   oauthStatus(hasDashboard?"连接成功，已生成 PK 对比和个人分析。可以继续连接其他好友进行多人 PK。":"连接成功，已生成 PK 对比。个人分析暂时无法生成，请重新连接或手动上传文件。");
+   if(hasDashboard){
+    const b=document.createElement("button");
+    b.type="button";b.className="btn pk-view-dashboard";b.textContent="查看我的前三个菜单完整分析 →";
+    b.onclick=()=>Perspective.select(player.id,"daily");
+    $("pkOAuthStatus").appendChild(b);
+   }
   }catch(e){
    oauthStatus(e instanceof TypeError?"网络连接失败，请重新连接 Whoop，或手动上传文件。":(e.message||"导入失败，请重新连接 Whoop。"),true);
   }
  }
 
+ window.syncPersonalDashboards=()=>Perspective.sync(state.players);
  window.renderPK=()=>{render();wake();};
  window.finishPKReturn=finishReturn;
+})();
+
+
+let OWNER_D=null,OWNER_R=[];
+const Perspective=(()=>{
+ const KEY="whoop-personal-dashboards-v1";
+ const profiles=new Map();
+ let current="owner";
+ const valid=d=>!!(d&&d.site_data&&Array.isArray(d.site_data.monthly)&&d.site_data.mining&&Array.isArray(d.daily_reports));
+ try{
+  const saved=JSON.parse(sessionStorage.getItem(KEY)||"null");
+  if(saved&&Array.isArray(saved.profiles)){
+   for(const p of saved.profiles)if(p&&/^p\d+$/.test(p.id)&&valid(p.dashboard))profiles.set(p.id,{name:String(p.name||"我的数据"),dashboard:p.dashboard});
+   if(profiles.has(saved.current))current=saved.current;
+  }
+ }catch(e){}
+ function persist(){
+  try{
+   const payload=JSON.stringify({current,profiles:[...profiles].map(([id,p])=>({id,name:p.name,dashboard:p.dashboard}))});
+   if(new Blob([payload]).size>3.5*1024*1024)throw new Error("Dashboard storage limit");
+   sessionStorage.setItem(KEY,payload);
+  }catch(e){
+   try{sessionStorage.removeItem(KEY);}catch(_){}
+  }
+ }
+ function metadata(){
+  if(!D)return;
+  const u=String(D.updated_at||"");
+  $("updated").textContent=u?"最后更新 "+u.slice(0,16).replace("T"," ")+" (UTC"+u.slice(-6)+")":"";
+  const c=D.counts||{},range=D.range||{};
+  $("footer").innerHTML='数据范围 '+esc(range.start)+' 至 '+esc(range.end)+' · '+(c.cycles||0)+' 个生理周期 · '+(c.sleeps||0)+' 条睡眠 · '+(c.workouts||0)+' 次运动<br>数据来自 Whoop。分析结果仅用于了解个人趋势，不构成医疗建议。 · <a href="https://github.com/0xVeryBigOrange/whoop-daily">GitHub</a>';
+ }
+ function draw(){
+  const bar=$("perspectiveBar");
+  bar.classList.toggle("hidden",profiles.size===0);
+  if(!profiles.size){bar.innerHTML="";return;}
+  const buttons=[["owner","@0xVeryBigOrange（默认展示）"],...[...profiles].map(([id,p])=>[id,"我的数据 · "+p.name])];
+  bar.innerHTML='<div class="perspective-title"><span class="perspective-dot"></span><strong>查看数据</strong><span class="muted">'+(current==="owner"?"当前显示默认数据":"仅在当前浏览器中查看")+'</span></div><div class="perspective-options" role="group" aria-label="切换分析数据">'+
+   buttons.map(([id,label])=>'<button type="button" class="btn perspective-btn'+(id===current?" selected":"")+'" data-perspective="'+esc(id)+'" aria-pressed="'+(id===current)+'">'+esc(label)+'</button>').join("")+'</div>';
+  bar.querySelectorAll("[data-perspective]").forEach(b=>b.onclick=()=>select(b.dataset.perspective,active==="pk"?"daily":null));
+ }
+ function renderAll(){
+  if(!OWNER_D)return;
+  for(const id of Object.keys(charts)){
+   if(["weekChart","hrvChart","recChart","sleepChart","strainChart","bucketChart","loadChart","sportChart","yearChart"].includes(id)){
+    try{charts[id].destroy();}catch(e){}
+    delete charts[id];
+   }
+  }
+  for(const [id,fn] of [["daily",renderDaily],["history",renderHistory],["mining",renderMining]]){
+   try{fn();}catch(e){
+    console.error(e);
+    $(id).innerHTML='<div class="empty">这部分数据暂时无法显示，请重新导入完整的 Whoop 数据。</div>';
+   }
+  }
+ }
+ function select(id,tab=null){
+  if(!OWNER_D)return;
+  if(id!=="owner"&&!profiles.has(id))id="owner";
+  current=id;
+  if(id==="owner"){D=OWNER_D;R=OWNER_R;}
+  else{
+   const p=profiles.get(id).dashboard;
+   D=p.site_data;R=[...p.daily_reports].sort((a,b)=>b.date.localeCompare(a.date));
+  }
+  selected=0;historyRange="all";showAllSports=false;
+  metadata();draw();renderAll();persist();
+  if(tab){history.replaceState(null,"","#"+tab);switchTab(tab);window.scrollTo({top:0,behavior:"smooth"});}
+  else if(active!=="pk")switchTab(active);
+ }
+ function sync(players){
+  const ids=new Set(players.filter(p=>!p.demo).map(p=>p.id));
+  let changed=false;
+  for(const id of [...profiles.keys()])if(!ids.has(id)){profiles.delete(id);changed=true;}
+  for(const p of players){
+   if(p.demo)continue;
+   const existing=profiles.get(p.id);
+   if(existing){
+    if(existing.name!==p.name){existing.name=p.name;changed=true;}
+   }else if(p.data&&Array.isArray(p.data.days)&&p.data.days.length){
+    try{
+     const data=Array.isArray(p.files)&&p.files.length?PKParser.combine(p.files):p.data;
+     profiles.set(p.id,{name:p.name,dashboard:buildClientDashboard(data,p.name)});changed=true;
+    }catch(e){console.error(e);}
+   }
+  }
+  if(current!=="owner"&&!profiles.has(current)){select("owner");return;}
+  if(changed)persist();
+  draw();
+ }
+ function set(p,dashboard){
+  if(!valid(dashboard))return false;
+  profiles.set(p.id,{name:p.name,dashboard});
+  persist();draw();
+  if(current===p.id)select(p.id);
+  return true;
+ }
+ function start(){
+  OWNER_D=D;OWNER_R=R;
+  if(current!=="owner"&&profiles.has(current))select(current);
+  else{metadata();draw();}
+ }
+ return {sync,set,select,start,has:id=>profiles.has(id),current:()=>current};
 })();
 
 function switchTab(tab){
@@ -1317,9 +1826,8 @@ async function init(){
   [D,R]=await Promise.all([get("whoop_site_data.json"),get("daily_reports.json")]);
   R.sort((a,b)=>b.date.localeCompare(a.date));
   if(window.Chart){Chart.defaults.font.family='Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif';Chart.defaults.color="#94a59c";}
-  const u=D.updated_at;
-  $("updated").textContent="最后更新 "+u.slice(0,16).replace("T"," ")+" (UTC"+u.slice(-6)+")";
-  $("footer").innerHTML='数据范围 '+esc(D.range.start)+' 至 '+esc(D.range.end)+' · '+D.counts.cycles+' 个生理周期 · '+D.counts.sleeps+' 条睡眠 · '+D.counts.workouts+' 次运动<br>数据来自 Whoop。分析结果仅用于了解个人趋势，不构成医疗建议。 · <a href="https://github.com/0xVeryBigOrange/whoop-daily">GitHub</a>';
+  Perspective.start();
+  window.syncPersonalDashboards();
   $("loading").classList.add("hidden");
   if(window.PK_RETURN){
    switchTab("pk");
