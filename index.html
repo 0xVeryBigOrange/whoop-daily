@@ -2,6 +2,18 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<script>
+window.PK_RETURN=null;
+(function(){
+ const u=new URL(location.href);
+ if(u.searchParams.has("pk_token")||u.searchParams.has("pk_error")){
+  window.PK_RETURN={token:u.searchParams.get("pk_token"),error:u.searchParams.has("pk_error")?(u.searchParams.get("pk_error")||"Whoop 授权未完成，请重试。"):null};
+  u.searchParams.delete("pk_token");u.searchParams.delete("pk_error");u.hash="pk";
+  history.replaceState(null,"",u.pathname+u.search+u.hash);
+ }
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090d0c">
 <title>🍊 大橙子 · Whoop 身体数据实验室</title>
@@ -79,6 +91,12 @@ details summary{cursor:pointer;color:var(--text);font-weight:600}details{border-
 .pk-bars{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 7px}.pk-bars>div{height:10px;background:#29362e;border-radius:8px;overflow:hidden;display:flex}.pk-bars>div:first-child{justify-content:flex-end}.pk-bars i{display:block;height:100%;border-radius:8px}
 .pk-compare-bottom{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12px}.pk-winner{color:var(--text);font-weight:650;overflow-wrap:anywhere}
 @media(max-width:650px){.pk-form{grid-template-columns:1fr}.pk-hero{padding:20px}.pk-vs-head{font-size:16px;gap:8px}.pk-vs-score{font-size:32px}.pk-compare-top{font-size:13px}}
+.pk-connect{margin-top:20px}.pk-connect-row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.pk-connect-row label{font-size:12px;color:var(--muted);flex:0 1 260px}.pk-connect-row input{display:block;width:100%;margin-top:5px}
+.pk-connect-btn{background:var(--green);color:#08150e;border:1px solid var(--green);border-radius:12px;padding:13px 24px;font-size:17px;font-weight:750;cursor:pointer}
+.pk-connect-btn:disabled{opacity:.7;cursor:wait}.pk-connect-note{font-size:13px;color:#c3d0c7;margin-top:10px;line-height:1.6}
+.pk-manual{margin:16px 0;border:1px solid var(--line);border-radius:12px;padding:14px}.pk-manual>summary{cursor:pointer;font-weight:650}
+@media(max-width:650px){.pk-connect-row label{flex:1 1 100%}.pk-connect-btn{width:100%}}
 </style>
 </head>
 <body>
@@ -735,12 +753,29 @@ const PKParser=(()=>{
  const value=(m,v)=>!valid(v)?"—":m.k==="sleep"?hm(v):v.toFixed(1)+(m.unit?(m.unit==="%"?"%":" "+m.unit):"");
  const winName=()=>windows.find(w=>w[0]===state.window)[1];
  let initialized=false;
+ const STORAGE_KEY="whoop-pk-arena-v1";
+ try{
+  const saved=JSON.parse(sessionStorage.getItem(STORAGE_KEY)||"null");
+  if(saved&&Array.isArray(saved.players)){
+   state.players=saved.players.filter(p=>p&&/^p\d+$/.test(p.id)&&typeof p.name==="string"&&
+    /^(#[0-9a-f]{6}|hsl\(\d+,75%,65%\))$/i.test(p.color)&&(p.windows||(p.data&&Array.isArray(p.data.days))));
+   state.seq=Math.max(Number(saved.seq)||0,...state.players.map(p=>Number(p.id.slice(1))),0);
+   state.selected=state.players.some(p=>p.id===saved.selected)?saved.selected:null;
+   if(windows.some(w=>w[0]===saved.window))state.window=saved.window;
+  }
+ }catch(e){}
+ function saveRoster(){
+  try{
+   sessionStorage.setItem(STORAGE_KEY,JSON.stringify({players:state.players,seq:state.seq,selected:state.selected,window:state.window}));
+   return true;
+  }catch(e){return false;}
+ }
 
  function owner(){
   return {id:"owner",name:"🍊 大橙子",color:"#ff9f43",owner:true};
  }
  function aggregate(p,w=state.window){
-  if(!p.owner)return P.aggregate(p.data,w);
+  if(!p.owner)return p.windows?(p.windows[w]||null):P.aggregate(p.data,w);
   if(D.pk&&D.pk.windows&&D.pk.windows[w])return D.pk.windows[w];
   if(w==="all"){
    const monthly=D.monthly||[],summary={};
@@ -796,8 +831,12 @@ const PKParser=(()=>{
   root.innerHTML=
    '<div class="card pk-hero"><div class="eyebrow">WHOOP PK ARENA</div><h2>⚔️ PK 竞技场</h2>'+
    '<p class="lead">带上你的 Whoop 数据，挑战大橙子，或邀请朋友一起进行多人 PK。</p>'+
-   '<p class="pk-private">🔒 数据仅在你的浏览器本地解析，绝不上传任何服务器。刷新或关闭页面后，本次导入的数据即清除。</p></div>'+
-   '<div class="grid g2 mt"><div class="card"><h3>添加挑战者</h3>'+
+   '<div class="pk-connect"><div class="pk-connect-row"><label>挑战者昵称（可选）<input id="pkOAuthNick" maxlength="24" placeholder="留空则使用 Whoop 名字" autocomplete="off"></label>'+
+   '<button type="button" class="pk-connect-btn" id="pkConnect">⚡ 一键连接 Whoop 授权导入</button></div>'+
+   '<p class="pk-connect-note">授权后仅实时拉取一次数据用于本页对比，服务器不存储任何个人健康数据；当前为 Whoop 开发者沙盒模式，最多支持 10 位好友直接授权连接。</p>'+
+   '<div id="pkOAuthStatus" class="pk-message" role="status" aria-live="polite"></div></div>'+
+   '<p class="pk-private">🔒 手动上传的文件仅在你的浏览器本地解析。导入结果暂存在当前标签页，关闭标签页后清除，也可以随时删除参赛玩家。</p></div>'+
+   '<div class="grid g2 mt"><div class="card"><h3>添加挑战者</h3><p class="note">再次点击上方的连接按钮，可添加更多好友进行多人 PK。</p><details class="pk-manual" id="pkManual"><summary>备选：手动上传 Whoop 导出 ZIP / CSV</summary>'+
    '<div class="pk-form"><label>挑战者昵称<input id="pkNick" maxlength="24" placeholder="@你的X账号 / 朋友A" autocomplete="off"></label>'+
    '<label>导入方式<select id="pkMode"></select></label></div>'+
    '<div id="pkDrop" class="pk-drop" role="button" tabindex="0" aria-label="选择或拖入 Whoop 数据文件">'+
@@ -805,7 +844,7 @@ const PKParser=(()=>{
    '<span class="muted">支持官方 ZIP、physiological_cycles.csv、sleeps.csv、workouts.csv 和 daily_summary.csv</span>'+
    '<input type="file" id="pkFile" accept=".zip,.csv,application/zip,text/csv" multiple hidden></div>'+
    '<p class="note mt">同一人的多个互补 CSV 可一起选择，会合并为一名挑战者；多个 ZIP 会分别成为不同挑战者。</p>'+
-   '<div class="controls"><button class="btn pk-primary" id="pkDemo">🎮 加载示例对手试玩</button><button class="btn hidden" id="pkClearDemo">移除示例数据</button></div>'+
+   '</details><div class="controls"><button class="btn" id="pkDemo">🎮 加载示例对手试玩</button><button class="btn hidden" id="pkClearDemo">移除示例数据</button></div>'+
    '<div id="pkStatus" role="status" aria-live="polite"></div></div>'+
    '<div class="card"><h3>参赛玩家</h3><p class="note">大橙子固定为 1 号玩家，昵称可随时修改。</p><div id="pkPlayers"></div>'+
    '<details class="pk-tutorial"><summary>30 秒导出 Whoop 数据教程</summary><ol>'+
@@ -829,6 +868,7 @@ const PKParser=(()=>{
   $("pkClearDemo").onclick=()=>{state.players=state.players.filter(p=>!p.demo);state.messages=[];render();};
   $("pkWindows").onclick=e=>{const b=e.target.closest("[data-pk-window]");if(b){state.window=b.dataset.pkWindow;render();}};
   $("pkExport").onclick=exportPNG;
+  $("pkConnect").onclick=connect;
   initialized=true;
  }
 
@@ -926,14 +966,14 @@ const PKParser=(()=>{
    '<div class="pk-player" style="--pc:'+p.color+'"><span class="pk-player-index">'+(i+1)+'</span><span class="pk-dot"></span>'+
    '<div class="pk-player-main">'+(p.owner?'<strong>'+esc(p.name)+'</strong> <span class="pk-tag">固定擂主</span>':
     '<input class="pk-name" data-pk-name="'+p.id+'" maxlength="24" value="'+esc(p.name)+'" aria-label="修改挑战者昵称">')+
-   '<div class="muted">'+(p.demo?'<span class="pk-tag demo">示例数据</span> ':"")+
+   '<div class="muted">'+(p.demo?'<span class="pk-tag demo">示例数据</span> ':"")+(p.windows?'<span class="pk-tag">Whoop 授权</span> ':"")+
    (p.s.start?esc(p.s.start)+" 至 "+esc(p.s.end)+" · "+p.s.recorded_days+" 天 · "+p.s.months+" 个月":"暂无数据")+
    (p.missing.length&&p.missing.length<6?'<div>缺少：'+esc(p.missing.join("、"))+'</div>':"")+
    '</div></div>'+(p.owner?"":'<button class="btn pk-delete" data-pk-delete="'+p.id+'" aria-label="删除 '+esc(display(p))+'">删除</button>')+'</div>'
   ).join("");
   const mode=$("pkMode"),old=mode.value;
   const opts=[["auto","自动合并互补文件 / 添加新挑战者"],["separate","每个文件分别作为一名新挑战者"],
-   ...state.players.filter(p=>!p.demo).map(p=>[p.id,"补充文件到："+p.name])];
+   ...state.players.filter(p=>!p.demo&&!p.windows).map(p=>[p.id,"补充文件到："+p.name])];
   mode.innerHTML=opts.map(([v,n])=>'<option value="'+esc(v)+'">'+esc(n)+'</option>').join("");
   mode.value=opts.some(o=>o[0]===old)?old:"auto";
   $("pkClearDemo").classList.toggle("hidden",!state.players.some(p=>p.demo));
@@ -969,6 +1009,7 @@ const PKParser=(()=>{
  function render(){
   if(!D)return;
   if(!initialized)setup();
+  saveRoster();
   const {players,ranked}=compute(),vs=matchup(players);
   renderPlayers(players);status();
   document.querySelectorAll("[data-pk-window]").forEach(b=>{
@@ -991,7 +1032,7 @@ const PKParser=(()=>{
    '<details class="mt"><summary>查看透明计分规则</summary><div class="tablewrap"><table><thead><tr><th>维度</th><th>权重</th><th>计分方式（限制在 0–100 分）</th></tr></thead><tbody>'+
    metrics.map(m=>'<tr><td>'+m.name+'</td><td>'+m.weight+'%</td><td>'+m.rule+'</td></tr>').join("")+
    '</tbody></table></div><p class="note mt">各维度在上述上下限之间线性计分，超出范围按 0 或 100 分计算。缺少某个维度时，该维度计 0 分，并在参赛玩家中提示。此分数仅供娱乐比较；训练负荷越高不代表越健康，HRV 和静息心率也存在个体差异。</p></details></div>';
-  if(!state.players.length)html+='<div class="card mt empty">上传数据或点击「🎮 加载示例对手试玩」，即可开始 PK。</div>';
+  if(!state.players.length)html+='<div class="card mt empty">连接 Whoop、手动上传数据或点击「🎮 加载示例对手试玩」，即可开始 PK。</div>';
   html+='<div class="grid g2 mt">'+card("6 维战力雷达图",'<p class="note">六个维度均换算为 0–100 分，静息心率越低，得分越高。</p>'+canvas("pkRadar","tall"))+
    card("月均值趋势 PK",'<div class="controls">'+options("pkTrend",metrics.filter(m=>m.k!=="green_pct").map(m=>[m.k,m.k==="rhr"?"静息心率 RHR":m.k==="recovery"?"Recovery %":m.name]),state.trend)+
    options("pkAlign",[["calendar","按自然月份对齐"],["relative","按各自最后月份对齐"]],state.align)+'</div>'+
@@ -1013,6 +1054,10 @@ const PKParser=(()=>{
       '<div class="pk-compare-bottom"><span>'+ds+'</span><span class="pk-winner">'+(winner==="a"?"🏆 "+esc(display(a)):winner==="b"?"🏆 "+esc(display(b)):winner==="tie"?"平局":"—")+'</span></div></div>';
     }).join("")+'</div>';
   }else html+='<div class="card empty">添加一位挑战者后显示逐项对比。</div>';
+  const categorized=players.filter(p=>p.windows&&Array.isArray(p.s.workout_categories));
+  if(categorized.length)html+='<details class="card mt"><summary>查看 Whoop 授权玩家的运动分类</summary>'+categorized.map(p=>
+   '<p><strong>'+esc(display(p))+'</strong>：'+(p.s.workout_categories.length?p.s.workout_categories.map(c=>esc(c.name)+' '+esc(c.count)+' 次（'+fmt(c.hours,1)+' h）').join('、'):'暂无运动记录')+'</p>'
+  ).join('')+'</details>';
   $("pkResults").innerHTML=html;
   if($("pkOpponent"))$("pkOpponent").onchange=e=>{state.selected=e.target.value;render();};
   $("pkTrend").onchange=e=>{state.trend=e.target.value;render();};
@@ -1149,7 +1194,88 @@ const PKParser=(()=>{
    },"image/png");
   }catch(e){state.messages=[{text:"生成战报图失败："+e.message,error:true}];status();}
  }
- window.renderPK=render;
+ const OAUTH_BASE="https://whoop-pk-oauth.onrender.com";
+ let wakePromise=null,lastAwake=0;
+ function oauthStatus(text,error=false){
+  const el=$("pkOAuthStatus");
+  if(el){el.textContent=text;el.classList.toggle("error",error);}
+ }
+ function wake(){
+  if(wakePromise)return wakePromise;
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),75000);
+  wakePromise=fetch(OAUTH_BASE+"/health",{cache:"no-store",credentials:"omit",signal:controller.signal})
+   .then(r=>{if(!r.ok)throw new Error("health");lastAwake=Date.now();return true;})
+   .catch(()=>{lastAwake=0;return false;})
+   .finally(()=>{clearTimeout(timer);wakePromise=null;});
+  return wakePromise;
+ }
+ function resetConnect(){
+  const b=$("pkConnect");
+  if(b){b.disabled=false;b.textContent="⚡ 一键连接 Whoop 授权导入";}
+ }
+ async function connect(){
+  const b=$("pkConnect");
+  if(b.disabled||state.busy)return;
+  b.disabled=true;
+  const saved=saveRoster();
+  if(!saved&&state.players.length){
+   oauthStatus("浏览器无法暂存当前参赛玩家，继续连接后可能丢失已添加的玩家。请删除部分玩家后重试。",true);
+   resetConnect();return;
+  }
+  const label=$("pkOAuthNick").value.trim().slice(0,24);
+  oauthStatus(Date.now()-lastAwake<60000?"正在前往 Whoop 授权…":"正在唤醒连接服务，免费服务首次启动可能需要约一分钟…");
+  b.textContent="正在连接 Whoop…";
+  const ok=Date.now()-lastAwake<60000||await wake();
+  if(!ok){
+   oauthStatus("暂时无法连接授权服务，请重试，或使用下方的手动上传。",true);
+   resetConnect();return;
+  }
+  saveRoster();
+  oauthStatus("正在前往 Whoop 授权…");
+  location.assign(OAUTH_BASE+"/auth/whoop/login"+(label?"?label="+encodeURIComponent(label):""));
+ }
+ window.addEventListener("pageshow",e=>{if(e.persisted){resetConnect();oauthStatus("");}});
+
+ function validParticipant(p){
+  if(!p||typeof p.name!=="string"||!p.windows)return false;
+  return windows.every(([w])=>{
+   const a=p.windows[w];
+   return a&&a.summary&&Array.isArray(a.monthly)&&typeof a.summary.start==="string"&&typeof a.summary.end==="string";
+  });
+ }
+ async function finishReturn(){
+  const ret=window.PK_RETURN;
+  if(!ret)return;
+  window.PK_RETURN=null;
+  if(ret.error){oauthStatus(String(ret.error).slice(0,300),true);return;}
+  if(!ret.token){oauthStatus("未收到导入凭证，请重新连接 Whoop。",true);return;}
+  oauthStatus("正在导入 Whoop 数据…");
+  try{
+   const r=await fetch(OAUTH_BASE+"/api/pk/pickup?token="+encodeURIComponent(ret.token),{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});
+   if(!r.ok)throw new Error(r.status===404?"导入数据已过期或已被读取，请重新连接 Whoop。":"导入失败，请重新连接 Whoop。");
+   const data=await r.json();
+   if(!validParticipant(data))throw new Error("返回的数据格式不正确，请重新连接 Whoop。");
+   state.players=state.players.filter(p=>!p.demo);
+   let player=data.participant_key?state.players.find(p=>p.participantKey===data.participant_key):null;
+   if(player){
+    player.windows=data.windows;player.name=data.name.slice(0,32);
+   }else{
+    player=addPlayer([],{hasWorkouts:true,hasWorkoutDuration:true,types:["whoop_oauth"]},data.name||"Whoop 挑战者");
+    player.windows=data.windows;
+    if(data.participant_key)player.participantKey=data.participant_key;
+   }
+   state.selected=player.id;
+   state.messages=[{text:"已通过 Whoop 导入 "+player.name+"（"+data.start+" 至 "+data.end+"）。"}];
+   render();
+   oauthStatus("连接成功，已生成 PK 对比。可以继续连接其他好友进行多人 PK。");
+  }catch(e){
+   oauthStatus(e instanceof TypeError?"网络连接失败，请重新连接 Whoop，或手动上传文件。":(e.message||"导入失败，请重新连接 Whoop。"),true);
+  }
+ }
+
+ window.renderPK=()=>{render();wake();};
+ window.finishPKReturn=finishReturn;
 })();
 
 function switchTab(tab){
@@ -1177,7 +1303,10 @@ async function init(){
   $("updated").textContent="最后更新 "+u.slice(0,16).replace("T"," ")+" (UTC"+u.slice(-6)+")";
   $("footer").innerHTML='数据范围 '+esc(D.range.start)+' 至 '+esc(D.range.end)+' · '+D.counts.cycles+' 个生理周期 · '+D.counts.sleeps+' 条睡眠 · '+D.counts.workouts+' 次运动<br>数据来自 Whoop。分析结果仅用于了解个人趋势，不构成医疗建议。 · <a href="https://github.com/0xVeryBigOrange/whoop-daily">GitHub</a>';
   $("loading").classList.add("hidden");
-  switchTab(location.hash.slice(1)||"daily");
+  if(window.PK_RETURN){
+   switchTab("pk");
+   await window.finishPKReturn();
+  }else switchTab(location.hash.slice(1)||"daily");
  }catch(e){
   $("loading").textContent="数据加载失败："+e.message+"。请刷新页面重试。";
  }
