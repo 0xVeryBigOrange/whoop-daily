@@ -147,11 +147,12 @@ function chart(id, labels, datasets, opt={}) {
  if(charts[id]){charts[id].destroy();delete charts[id];}
  const el=$(id); if(!el)return;
  if(!window.Chart){el.parentElement.innerHTML='<div class="empty">图表库加载失败，请刷新页面；下方数据表仍可查看。</div>';return;}
+ const yCol=opt.yColor||"#94a59c", y2Col=opt.y2Color||"#94a59c";
  const scales={
   x:{stacked:!!opt.stacked,grid:{display:!!opt.horizontal,color:"#24302a"},ticks:{color:"#94a59c",maxRotation:0,autoSkip:true,maxTicksLimit:opt.xMaxTicks||12},title:{display:!!opt.x,text:opt.x||"",color:"#94a59c"}},
-  y:{stacked:!!opt.stacked,beginAtZero:!!opt.zero,min:opt.min,max:opt.max,grid:{color:"#24302a"},ticks:{color:"#94a59c",autoSkip:opt.yAutoSkip!==undefined?opt.yAutoSkip:!opt.horizontal},title:{display:!!opt.y,text:opt.y,color:"#94a59c"}}
+  y:{stacked:!!opt.stacked,beginAtZero:!!opt.zero,min:opt.min,max:opt.max,grid:{color:"#24302a"},ticks:{color:yCol,autoSkip:opt.yAutoSkip!==undefined?opt.yAutoSkip:!opt.horizontal},title:{display:!!opt.y,text:opt.y,color:yCol}}
  };
- if(opt.y2) scales.y2={position:"right",beginAtZero:!!opt.y2zero,grid:{display:false},ticks:{color:"#94a59c"},title:{display:true,text:opt.y2,color:"#94a59c"}};
+ if(opt.y2) scales.y2={position:"right",beginAtZero:!!opt.y2zero,grid:{display:false},ticks:{color:y2Col},title:{display:true,text:opt.y2,color:y2Col}};
  charts[id]=new Chart(el,{type:opt.type||"line",data:{labels,datasets},options:{
   responsive:true,maintainAspectRatio:false,animation:{duration:250},
   indexAxis:opt.horizontal?"y":"x",interaction:{mode:"index",intersect:false},
@@ -235,11 +236,15 @@ function renderDaily() {
  ],{y:"Recovery %",min:0,max:100,y2:"Strain",y2zero:true});
 }
 
-let historyRange="all", tableReverse=true;
+let historyRange="all", historyMode="avg", tableReverse=true;
 function renderHistory(){
  const all=D.monthly;
+ const prevByMonth={};
+ all.forEach((m,i)=>{prevByMonth[m.month]=i>0?all[i-1]:null;});
  const months=historyRange==="all"?all:all.filter(m=>m.month.startsWith(historyRange));
  const labels=months.map(m=>m.month+(m.partial?" *":""));
+ const mom=(k,mult=1)=>months.map(m=>{const p=prevByMonth[m.month];return p&&has(m[k])&&has(p[k])?Number(((m[k]-p[k])*mult).toFixed(2)):null;});
+ const isMom=historyMode==="mom";
  const defs=[["hrv","HRV","ms",1],["rhr","静息心率","bpm",1],["recovery","Recovery","%",1],["sleep","实际睡眠","",1]];
  const trans=defs.map(([k,name,unit,n])=>{
   const t=D.transformation[k]; if(!t)return "";
@@ -254,13 +259,13 @@ function renderHistory(){
  $("history").innerHTML=
  head("身体变化总览",'<span class="muted">'+esc(D.range.start)+' — '+esc(D.range.end)+' · '+D.range.months+' 个月</span>')+
  '<div class="grid g4">'+trans+'</div>'+
- head("月度趋势",options("historyRange",[["all","全部月份"]].concat([...new Set(all.map(m=>m.month.slice(0,4)))].map(y=>[y,y+" 年"])),historyRange))+
- '<p class="note">'+esc(D.methodology)+' * 表示未完整结束的月份。'+esc(partial)+'</p>'+
+ head("月度趋势",'<div class="controls"><button class="btn'+(isMom?"":" pk-primary")+'" id="modeAvg">月均值</button><button class="btn'+(isMom?" pk-primary":"")+'" id="modeMom">月环比变化</button>'+options("historyRange",[["all","全部月份"]].concat([...new Set(all.map(m=>m.month.slice(0,4)))].map(y=>[y,y+" 年"])),historyRange)+'</div>')+
+ '<p class="note">'+esc(D.methodology)+(isMom?" 当前显示每月相对上个月的环比变化量（本月均值 − 上月均值）。":"")+' * 表示未完整结束的月份。'+esc(partial)+'</p>'+
  '<div class="grid g2">'+
- card("HRV 与静息心率",'<p class="note">HRV（左轴）与静息心率（右轴）的月平均值</p>'+canvas("hrvChart"))+
- card("Recovery 与恢复区间",'<p class="note">柱形为绿 / 黄 / 红区占比，折线为 Recovery 月均值</p>'+canvas("recChart"))+
- card("睡眠时长与深睡 / REM",'<p class="note">主睡眠，不包含小睡；单位：小时</p>'+canvas("sleepChart"))+
- card("日均 Strain 与训练次数",'<p class="note">日 Strain 月均值与每月运动记录次数</p>'+canvas("strainChart"))+
+ card(isMom?"HRV 与静息心率 · 月环比变化":"HRV 与静息心率",'<p class="note">'+(isMom?"柱形为 HRV 月环比（左轴绿，+为上升），折线为静息心率月环比（右轴橙，−为下降改善）":"HRV（左轴 · 绿）与静息心率（右轴 · 橙）的月平均值")+'</p>'+canvas("hrvChart"))+
+ card(isMom?"Recovery 与绿区占比 · 月环比变化":"Recovery 与恢复区间",'<p class="note">'+(isMom?"柱形为 Recovery 月均值环比（百分点），折线为绿区占比环比":"柱形为绿 / 黄 / 红区占比，折线为 Recovery 月均值")+'</p>'+canvas("recChart"))+
+ card(isMom?"睡眠与深睡 / REM · 月环比变化":"睡眠时长与深睡 / REM",'<p class="note">'+(isMom?"柱形为实际睡眠月环比（分钟），折线为深睡+REM 月环比（分钟）":"主睡眠，不包含小睡；单位：小时")+'</p>'+canvas("sleepChart"))+
+ card(isMom?"日均 Strain 与训练次数 · 月环比变化":"日均 Strain 与训练次数",'<p class="note">'+(isMom?"柱形为日均 Strain 环比（左轴），折线为月运动次数环比（右轴）":"日 Strain 月均值（左轴 · 橙）与每月运动次数（右轴 · 蓝）")+'</p>'+canvas("strainChart"))+
  '</div>'+
  head("完整月度数据",'<button class="btn" id="sortMonths">'+(tableReverse?"最新月份在前 ↓":"最早月份在前 ↑")+'</button>')+
  card("",table(["月份","有效天数 n","HRV ms","静息心率","Recovery","绿 / 黄 / 红","睡眠","深睡+REM","睡眠效率","Strain","运动次数","运动时长"],
@@ -271,24 +276,45 @@ function renderHistory(){
  fmt(m.strain),m.workout_count,fmt(m.workout_hours)+" h"])))+
  '<p class="note mt">n 为有 Recovery 评分的天数。绿区 ≥67%，黄区 34–66%，红区 ≤33%。各指标仅使用自身有效记录计算月均值。</p>';
  $("historyRange").onchange=e=>{historyRange=e.target.value;renderHistory();};
+ $("modeAvg").onclick=()=>{historyMode="avg";renderHistory();};
+ $("modeMom").onclick=()=>{historyMode="mom";renderHistory();};
  $("sortMonths").onclick=()=>{tableReverse=!tableReverse;renderHistory();};
- $("sortMonths").onclick=()=>{tableReverse=!tableReverse;renderHistory();};
- chart("hrvChart",labels,[ds("HRV",months.map(m=>m.hrv),C.green,{fill:true,backgroundColor:alpha(C.green,"12")}),ds("静息心率",months.map(m=>m.rhr),C.orange,{yAxisID:"y2"})],{y:"HRV ms",y2:"RHR bpm"});
- chart("recChart",labels,[
- bar("绿区",months.map(m=>m.green_pct),alpha(C.green,"88"),{stack:"zones",borderRadius:0}),
- bar("黄区",months.map(m=>m.yellow_pct),alpha(C.yellow,"88"),{stack:"zones",borderRadius:0}),
- bar("红区",months.map(m=>m.red_pct),alpha(C.red,"88"),{stack:"zones",borderRadius:0}),
- ds("Recovery 月均值",months.map(m=>m.recovery),"#ffffff",{borderWidth:2.5})
- ],{stacked:true,y:"%",min:0,max:100});
- chart("sleepChart",labels,[
- bar("深睡",months.map(m=>m.deep),C.purple,{stack:"sleep",borderRadius:0}),
- bar("REM",months.map(m=>m.rem),C.blue,{stack:"sleep",borderRadius:0}),
- ds("实际睡眠",months.map(m=>m.sleep),C.green)
- ],{stacked:true,y:"小时",zero:true});
- chart("strainChart",labels,[
- bar("运动次数",months.map(m=>m.workout_count),alpha(C.blue,"99"),{yAxisID:"y2"}),
- ds("日均 Strain",months.map(m=>m.strain),C.orange)
- ],{y:"Strain",zero:true,y2:"运动次数",y2zero:true});
+ if(!isMom){
+  chart("hrvChart",labels,[ds("HRV",months.map(m=>m.hrv),C.green,{fill:true,backgroundColor:alpha(C.green,"12")}),ds("静息心率",months.map(m=>m.rhr),C.orange,{yAxisID:"y2"})],{y:"HRV ms",yColor:C.green,y2:"RHR bpm",y2Color:C.orange});
+  chart("recChart",labels,[
+  bar("绿区",months.map(m=>m.green_pct),alpha(C.green,"88"),{stack:"zones",borderRadius:0}),
+  bar("黄区",months.map(m=>m.yellow_pct),alpha(C.yellow,"88"),{stack:"zones",borderRadius:0}),
+  bar("红区",months.map(m=>m.red_pct),alpha(C.red,"88"),{stack:"zones",borderRadius:0}),
+  ds("Recovery 月均值",months.map(m=>m.recovery),"#ffffff",{borderWidth:2.5})
+  ],{stacked:true,y:"%",min:0,max:100});
+  chart("sleepChart",labels,[
+  bar("深睡",months.map(m=>m.deep),C.purple,{stack:"sleep",borderRadius:0}),
+  bar("REM",months.map(m=>m.rem),C.blue,{stack:"sleep",borderRadius:0}),
+  ds("实际睡眠",months.map(m=>m.sleep),C.green)
+  ],{stacked:true,y:"小时",zero:true});
+  chart("strainChart",labels,[
+  bar("运动次数",months.map(m=>m.workout_count),alpha(C.blue,"99"),{yAxisID:"y2"}),
+  ds("日均 Strain",months.map(m=>m.strain),C.orange)
+  ],{y:"Strain",yColor:C.orange,zero:true,y2:"运动次数",y2Color:C.blue,y2zero:true});
+ } else {
+  const dHrv=mom("hrv"), dRhr=mom("rhr"), dRec=mom("recovery"), dGreen=mom("green_pct"), dSleep=mom("sleep",60), dRest=mom("restorative",60), dStrain=mom("strain"), dWorkouts=mom("workout_count");
+  chart("hrvChart",labels,[
+   bar("Δ HRV ms",dHrv,dHrv.map(v=>v==null?alpha(C.muted,"44"):v>=0?alpha(C.green,"bb"):alpha(C.red,"bb"))),
+   ds("Δ 静息心率 bpm",dRhr,C.orange,{yAxisID:"y2"})
+  ],{y:"Δ HRV ms",yColor:C.green,y2:"Δ RHR bpm",y2Color:C.orange});
+  chart("recChart",labels,[
+   bar("Δ Recovery 百分点",dRec,dRec.map(v=>v==null?alpha(C.muted,"44"):v>=0?alpha(C.green,"bb"):alpha(C.red,"bb"))),
+   ds("Δ 绿区占比 百分点",dGreen,"#ffffff",{borderWidth:2})
+  ],{y:"Δ 百分点"});
+  chart("sleepChart",labels,[
+   bar("Δ 实际睡眠 分钟",dSleep,dSleep.map(v=>v==null?alpha(C.muted,"44"):v>=0?alpha(C.green,"bb"):alpha(C.red,"bb"))),
+   ds("Δ 深睡+REM 分钟",dRest,C.purple)
+  ],{y:"Δ 分钟"});
+  chart("strainChart",labels,[
+   bar("Δ 日均 Strain",dStrain,dStrain.map(v=>v==null?alpha(C.muted,"44"):v>=0?alpha(C.orange,"bb"):alpha(C.blue,"aa"))),
+   ds("Δ 运动次数",dWorkouts,C.blue,{yAxisID:"y2"})
+  ],{y:"Δ Strain",yColor:C.orange,y2:"Δ 运动次数",y2Color:C.blue});
+ }
 }
 
 let sportMetric="next_recovery_adj", yearMetric="monthly_count", showAllSports=false;
