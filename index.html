@@ -148,8 +148,8 @@ function chart(id, labels, datasets, opt={}) {
  const el=$(id); if(!el)return;
  if(!window.Chart){el.parentElement.innerHTML='<div class="empty">图表库加载失败，请刷新页面；下方数据表仍可查看。</div>';return;}
  const scales={
-  x:{stacked:!!opt.stacked,grid:{display:!!opt.horizontal,color:"#24302a"},ticks:{color:"#94a59c",maxRotation:0,autoSkip:true,maxTicksLimit:12}},
-  y:{stacked:!!opt.stacked,beginAtZero:!!opt.zero,min:opt.min,max:opt.max,grid:{color:"#24302a"},ticks:{color:"#94a59c"},title:{display:!!opt.y,text:opt.y,color:"#94a59c"}}
+  x:{stacked:!!opt.stacked,grid:{display:!!opt.horizontal,color:"#24302a"},ticks:{color:"#94a59c",maxRotation:0,autoSkip:true,maxTicksLimit:opt.xMaxTicks||12},title:{display:!!opt.x,text:opt.x||"",color:"#94a59c"}},
+  y:{stacked:!!opt.stacked,beginAtZero:!!opt.zero,min:opt.min,max:opt.max,grid:{color:"#24302a"},ticks:{color:"#94a59c",autoSkip:opt.yAutoSkip!==undefined?opt.yAutoSkip:!opt.horizontal},title:{display:!!opt.y,text:opt.y,color:"#94a59c"}}
  };
  if(opt.y2) scales.y2={position:"right",beginAtZero:!!opt.y2zero,grid:{display:false},ticks:{color:"#94a59c"},title:{display:true,text:opt.y2,color:"#94a59c"}};
  charts[id]=new Chart(el,{type:opt.type||"line",data:{labels,datasets},options:{
@@ -362,21 +362,13 @@ function renderMining(){
  ds("次日 HRV ms",sg.map(x=>x.next_hrv),C.orange,{yAxisID:"y2",pointRadius:4})
  ],{y:"Recovery %",min:0,max:100,y2:"HRV ms"});
  const sportRows=sports.filter(s=>s.paired_n>0);
- $("sportChart").parentElement.style.height=Math.max(350,sportRows.length*34+90)+"px";
+ $("sportChart").parentElement.style.height=Math.max(380,sportRows.length*38+110)+"px";
  chart("sportChart",sportRows.map(s=>s.name),[
- bar(metricDefs[sportMetric][0],sportRows.map(s=>s[sportMetric]),sportRows.map(s=>s[sportMetric]>=0?alpha(C.green,"bb"):alpha(C.red,"bb")))
- ],{type:"bar",horizontal:true});
- if(charts.sportChart){
-  charts.sportChart.options.scales.x.display=true;
-  charts.sportChart.options.scales.x.title={display:true,text:metricDefs[sportMetric][1],color:"#94a59c"};
-  charts.sportChart.options.scales.x.ticks.maxTicksLimit=8;
-  charts.sportChart.options.scales.y.ticks.autoSkip=false;
-  charts.sportChart.update("none");
- }
+ bar(metricDefs[sportMetric][0],sportRows.map(s=>s[sportMetric]),sportRows.map(s=>s[sportMetric]>=0?alpha(C.green,"bb"):alpha(C.red,"bb")),{barPercentage:0.72,categoryPercentage:0.82})
+ ],{type:"bar",horizontal:true,x:metricDefs[sportMetric][1],xMaxTicks:8,yAutoSkip:false});
  const ys=sports.slice(0,showAllSports?sports.length:12);
- $("yearChart").parentElement.style.height=Math.max(350,ys.length*38+90)+"px";
- chart("yearChart",ys.map(s=>s.name),years.map((y,i)=>bar(y,ys.map(s=>(s.years[y]||{})[yearMetric]||0),i===0?C.blue:C.orange)),{type:"bar",horizontal:true});
- if(charts.yearChart){charts.yearChart.options.scales.y.ticks.autoSkip=false;charts.yearChart.update("none");}
+ $("yearChart").parentElement.style.height=Math.max(380,ys.length*40+110)+"px";
+ chart("yearChart",ys.map(s=>s.name),years.map((y,i)=>bar(y,ys.map(s=>(s.years[y]||{})[yearMetric]||0),i===0?C.blue:C.orange,{barPercentage:0.76,categoryPercentage:0.82})),{type:"bar",horizontal:true,yAutoSkip:false});
 }
 
 
