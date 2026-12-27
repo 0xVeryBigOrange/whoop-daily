@@ -1734,10 +1734,19 @@ const Perspective=(()=>{
  }
  function draw(){
   const bar=$("perspectiveBar");
-  bar.classList.toggle("hidden",profiles.size===0);
-  if(!profiles.size){bar.innerHTML="";return;}
-  const buttons=[["owner","@0xVeryBigOrange（默认展示）"],...[...profiles].map(([id,p])=>[id,"我的数据 · "+p.name])];
-  bar.innerHTML='<div class="perspective-title"><span class="perspective-dot"></span><strong>查看数据</strong><span class="muted">'+(current==="owner"?"当前显示默认数据":"仅在当前浏览器中查看")+'</span></div><div class="perspective-options" role="group" aria-label="切换分析数据">'+
+  if(!bar)return;
+  if(!profiles.size){
+   const hide=active==="pk";
+   bar.classList.toggle("hidden",hide);
+   if(hide){bar.innerHTML="";return;}
+   bar.innerHTML='<div class="perspective-title"><span class="perspective-dot"></span><strong>模板参考</strong><span class="muted">这是大橙子的数据，供模板参考；想要查看自己的分析，可以导入你自己的 Whoop 数据。</span></div><div class="perspective-options"><button type="button" class="btn pk-primary perspective-btn" id="goImportOwn">导入我的 Whoop 数据 →</button></div>';
+   const btn=$("goImportOwn");
+   if(btn)btn.onclick=()=>{history.replaceState(null,"","#pk");switchTab("pk");};
+   return;
+  }
+  bar.classList.remove("hidden");
+  const buttons=[["owner","大橙子（模板参考）"],...[...profiles].map(([id,p])=>[id,"我的数据 · "+p.name])];
+  bar.innerHTML='<div class="perspective-title"><span class="perspective-dot"></span><strong>查看数据</strong><span class="muted">'+(current==="owner"?"这是大橙子的数据供模板参考，可切换或导入你自己的 Whoop 数据":"当前展示你自己的 Whoop 数据，仅在当前浏览器中查看")+'</span></div><div class="perspective-options" role="group" aria-label="切换分析数据">'+
    buttons.map(([id,label])=>'<button type="button" class="btn perspective-btn'+(id===current?" selected":"")+'" data-perspective="'+esc(id)+'" aria-pressed="'+(id===current)+'">'+esc(label)+'</button>').join("")+'</div>';
   bar.querySelectorAll("[data-perspective]").forEach(b=>b.onclick=()=>select(b.dataset.perspective,active==="pk"?"daily":null));
  }
@@ -1802,7 +1811,7 @@ const Perspective=(()=>{
   if(current!=="owner"&&profiles.has(current))select(current);
   else{metadata();draw();}
  }
- return {sync,set,select,start,has:id=>profiles.has(id),current:()=>current};
+ return {sync,set,select,start,draw,has:id=>profiles.has(id),current:()=>current};
 })();
 
 function switchTab(tab){
@@ -1815,6 +1824,7 @@ function switchTab(tab){
  if(tab==="history")renderHistory();
  if(tab==="mining")renderMining();
  if(tab==="pk")window.renderPK();
+ if(typeof Perspective!=="undefined"&&Perspective.draw)Perspective.draw();
 }
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{history.replaceState(null,"","#"+b.dataset.tab);switchTab(b.dataset.tab);});
 window.addEventListener("hashchange",()=>switchTab(location.hash.slice(1)));
