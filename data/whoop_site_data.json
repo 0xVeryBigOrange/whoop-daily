@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-27T16:57:52+01:00",
-  "synced_at": "2026-12-27T05:43:26+01:00",
+  "updated_at": "2026-12-28T08:40:24+01:00",
+  "synced_at": "2026-12-28T06:33:28+01:00",
   "timezone_offset": "+01:00",
   "range": {
     "start": "2025-03-01",
-    "end": "2026-12-27",
+    "end": "2026-12-28",
     "months": 22
   },
   "counts": {
-    "cycles": 611,
-    "recovery": 494,
-    "sleeps": 501,
+    "cycles": 612,
+    "recovery": 495,
+    "sleeps": 502,
     "workouts": 728
   },
   "incomplete_wear_days": 47,
@@ -949,42 +949,42 @@
     },
     {
       "month": "2026-12",
-      "n": 16,
-      "recorded_days": 26,
-      "sleep_n": 16,
-      "strain_n": 25,
-      "recovery": 68.75,
-      "hrv": 94.003,
-      "rhr": 50.812,
-      "sleep": 5.942,
-      "deep": 1.476,
-      "rem": 1.522,
-      "light": 2.944,
-      "awake": 1.112,
-      "restorative": 2.997,
-      "restorative_pct": 50.657,
-      "efficiency": 85.114,
+      "n": 17,
+      "recorded_days": 27,
+      "sleep_n": 17,
+      "strain_n": 26,
+      "recovery": 69.118,
+      "hrv": 93.819,
+      "rhr": 50.882,
+      "sleep": 6.024,
+      "deep": 1.501,
+      "rem": 1.591,
+      "light": 2.932,
+      "awake": 1.107,
+      "restorative": 3.092,
+      "restorative_pct": 51.374,
+      "efficiency": 85.279,
       "consistency": 68.5,
-      "performance": 65.5,
-      "need": 9.83,
-      "sleep_gap": 3.888,
-      "debt": 1.933,
-      "strain": 11.303,
-      "spo2": 93.667,
-      "skin_temp": 32.252,
-      "resp": 16.121,
-      "disturbances": 11.75,
-      "bedtime": 4.098,
-      "wake": 5.16,
-      "calories": 1254.672,
-      "green_pct": 56.25,
-      "yellow_pct": 31.25,
-      "red_pct": 12.5,
+      "performance": 66.353,
+      "need": 9.848,
+      "sleep_gap": 3.824,
+      "debt": 1.944,
+      "strain": 11.394,
+      "spo2": 93.641,
+      "skin_temp": 32.302,
+      "resp": 16.159,
+      "disturbances": 11.529,
+      "bedtime": 4.102,
+      "wake": 5.24,
+      "calories": 1299.427,
+      "green_pct": 58.82,
+      "yellow_pct": 29.41,
+      "red_pct": 11.76,
       "workout_count": 45,
       "workout_hours": 47.4,
-      "hrv_std": 11.57,
-      "bedtime_std": 0.83,
-      "short_sleep_pct": 50.0,
+      "hrv_std": 11.23,
+      "bedtime_std": 0.81,
+      "short_sleep_pct": 47.06,
       "high_strain_days": 8,
       "partial": true,
       "low_coverage": false
@@ -995,12 +995,12 @@
       "start_month": "2025-03",
       "end_month": "2026-12",
       "start": 56.755,
-      "end": 94.003,
-      "delta": 37.248,
-      "delta_pct": 65.63,
+      "end": 93.819,
+      "delta": 37.064,
+      "delta_pct": 65.31,
       "max": {
         "month": "2026-12",
-        "value": 94.003
+        "value": 93.819
       },
       "min": {
         "month": "2025-04",
@@ -1011,9 +1011,9 @@
       "start_month": "2025-03",
       "end_month": "2026-12",
       "start": 64.567,
-      "end": 50.812,
-      "delta": -13.755,
-      "delta_pct": -21.3,
+      "end": 50.882,
+      "delta": -13.685,
+      "delta_pct": -21.2,
       "max": {
         "month": "2025-04",
         "value": 71.706
@@ -1027,9 +1027,9 @@
       "start_month": "2025-03",
       "end_month": "2026-12",
       "start": 46.3,
-      "end": 68.75,
-      "delta": 22.45,
-      "delta_pct": 48.49,
+      "end": 69.118,
+      "delta": 22.818,
+      "delta_pct": 49.28,
       "max": {
         "month": "2026-10",
         "value": 70.136
@@ -1043,9 +1043,9 @@
       "start_month": "2025-03",
       "end_month": "2026-12",
       "start": 5.696,
-      "end": 5.942,
-      "delta": 0.246,
-      "delta_pct": 4.32,
+      "end": 6.024,
+      "delta": 0.328,
+      "delta_pct": 5.76,
       "max": {
         "month": "2026-11",
         "value": 6.225
@@ -1065,8 +1065,8 @@
         "recovery": 34.143,
         "hrv": 55.311,
         "rhr": 64.287,
-        "recovery_adj": -22.353,
-        "hrv_adj": -8.137,
+        "recovery_adj": -22.37,
+        "hrv_adj": -8.129,
         "restorative": 2.466,
         "efficiency": 82.282
       },
@@ -1077,8 +1077,8 @@
         "recovery": 55.783,
         "hrv": 63.108,
         "rhr": 60.75,
-        "recovery_adj": -0.713,
-        "hrv_adj": -0.341,
+        "recovery_adj": -0.73,
+        "hrv_adj": -0.332,
         "restorative": 3.024,
         "efficiency": 85.084
       },
@@ -1089,22 +1089,22 @@
         "recovery": 66.072,
         "hrv": 67.067,
         "rhr": 60.112,
-        "recovery_adj": 9.142,
-        "hrv_adj": 2.995,
+        "recovery_adj": 9.125,
+        "hrv_adj": 3.004,
         "restorative": 3.417,
         "efficiency": 87.168
       },
       {
         "label": "7h+",
-        "n": 36,
-        "months": 16,
-        "recovery": 71.75,
-        "hrv": 70.153,
-        "rhr": 62.375,
-        "recovery_adj": 14.417,
-        "hrv_adj": 6.06,
-        "restorative": 3.812,
-        "efficiency": 89.247
+        "n": 37,
+        "months": 17,
+        "recovery": 71.941,
+        "hrv": 71.372,
+        "rhr": 61.765,
+        "recovery_adj": 13.915,
+        "hrv_adj": 5.53,
+        "restorative": 3.859,
+        "efficiency": 89.169
       }
     ],
     "strain_groups": [
@@ -1118,23 +1118,23 @@
         "next_hrv_delta": -2.928,
         "next_recovery_delta": -6.844,
         "next_rhr_delta": 1.004,
-        "next_recovery_adj": -10.418,
-        "next_hrv_adj": -6.632,
+        "next_recovery_adj": -10.441,
+        "next_hrv_adj": -6.62,
         "next_sleep": 5.786
       },
       {
         "label": "较低负荷 Strain <14",
-        "n": 423,
+        "n": 424,
         "months": 22,
-        "next_recovery": 57.295,
-        "next_hrv": 63.889,
-        "next_rhr": 61.278,
-        "next_hrv_delta": 0.042,
-        "next_recovery_delta": -0.921,
-        "next_rhr_delta": -0.183,
-        "next_recovery_adj": 0.736,
-        "next_hrv_adj": 0.426,
-        "next_sleep": 5.789
+        "next_recovery": 57.291,
+        "next_hrv": 63.868,
+        "next_rhr": 61.285,
+        "next_hrv_delta": 0.152,
+        "next_recovery_delta": -0.734,
+        "next_rhr_delta": -0.214,
+        "next_recovery_adj": 0.717,
+        "next_hrv_adj": 0.414,
+        "next_sleep": 5.793
       },
       {
         "label": "高负荷后睡足 6h",
@@ -1146,8 +1146,8 @@
         "next_hrv_delta": -2.39,
         "next_recovery_delta": 7.144,
         "next_rhr_delta": 1.311,
-        "next_recovery_adj": -5.057,
-        "next_hrv_adj": -5.962,
+        "next_recovery_adj": -5.085,
+        "next_hrv_adj": -5.948,
         "next_sleep": 6.442
       },
       {
@@ -1160,8 +1160,8 @@
         "next_hrv_delta": -3.924,
         "next_recovery_delta": -18.764,
         "next_rhr_delta": 0.678,
-        "next_recovery_adj": -12.033,
-        "next_hrv_adj": -4.306,
+        "next_recovery_adj": -12.061,
+        "next_hrv_adj": -4.291,
         "next_sleep": 5.025
       },
       {
@@ -1174,8 +1174,8 @@
         "next_hrv_delta": 3.415,
         "next_recovery_delta": 3.0,
         "next_rhr_delta": -0.75,
-        "next_recovery_adj": -7.159,
-        "next_hrv_adj": -5.239,
+        "next_recovery_adj": -7.25,
+        "next_hrv_adj": -5.193,
         "next_sleep": 5.743
       }
     ],
@@ -1198,8 +1198,8 @@
         "next_hrv_delta": -4.003,
         "next_recovery_delta": -8.295,
         "next_rhr_delta": 1.09,
-        "next_recovery_adj": -4.385,
-        "next_hrv_adj": -2.012,
+        "next_recovery_adj": -4.406,
+        "next_hrv_adj": -2.002,
         "next_sleep": 5.759,
         "paired_n": 116,
         "years": {
@@ -1276,8 +1276,8 @@
         "next_hrv_delta": -0.39,
         "next_recovery_delta": 0.169,
         "next_rhr_delta": -0.079,
-        "next_recovery_adj": -1.364,
-        "next_hrv_adj": -0.591,
+        "next_recovery_adj": -1.388,
+        "next_hrv_adj": -0.578,
         "next_sleep": 5.848,
         "paired_n": 82,
         "years": {
@@ -1354,8 +1354,8 @@
         "next_hrv_delta": -6.852,
         "next_recovery_delta": -9.952,
         "next_rhr_delta": 2.118,
-        "next_recovery_adj": -4.416,
-        "next_hrv_adj": -3.185,
+        "next_recovery_adj": -4.437,
+        "next_hrv_adj": -3.174,
         "next_sleep": 5.571,
         "paired_n": 41,
         "years": {
@@ -1393,8 +1393,8 @@
         "next_hrv_delta": 2.283,
         "next_recovery_delta": 0.647,
         "next_rhr_delta": -0.556,
-        "next_recovery_adj": 1.832,
-        "next_hrv_adj": 1.12,
+        "next_recovery_adj": 1.808,
+        "next_hrv_adj": 1.132,
         "next_sleep": 6.116,
         "paired_n": 40,
         "years": {
@@ -1510,8 +1510,8 @@
         "next_hrv_delta": -3.485,
         "next_recovery_delta": -4.056,
         "next_rhr_delta": 0.861,
-        "next_recovery_adj": -7.741,
-        "next_hrv_adj": -2.795,
+        "next_recovery_adj": -7.769,
+        "next_hrv_adj": -2.78,
         "next_sleep": 5.752,
         "paired_n": 15,
         "years": {
@@ -1666,8 +1666,8 @@
         "next_hrv_delta": 4.922,
         "next_recovery_delta": 12.4,
         "next_rhr_delta": 0.2,
-        "next_recovery_adj": 4.599,
-        "next_hrv_adj": 2.383,
+        "next_recovery_adj": 4.538,
+        "next_hrv_adj": 2.414,
         "next_sleep": 6.092,
         "paired_n": 6,
         "years": {
@@ -1783,8 +1783,8 @@
         "next_hrv_delta": -6.017,
         "next_recovery_delta": -7.0,
         "next_rhr_delta": 2.0,
-        "next_recovery_adj": -25.75,
-        "next_hrv_adj": -13.361,
+        "next_recovery_adj": -26.118,
+        "next_hrv_adj": -13.176,
         "next_sleep": 5.786,
         "paired_n": 4,
         "years": {
@@ -1801,45 +1801,6 @@
             "share_pct": 1.51,
             "monthly_count": 0.58,
             "monthly_hours": 1.3
-          }
-        }
-      },
-      {
-        "sport": "rowing",
-        "name": "划船",
-        "count": 5,
-        "hours": 2.1,
-        "days": 5,
-        "first": "2026-01-18",
-        "last": "2026-11-23",
-        "avg_strain": 7.396,
-        "avg_duration_min": 25.22,
-        "avg_hr": 96.4,
-        "avg_high_zone_min": 0.0,
-        "next_recovery": 54.0,
-        "next_hrv": 64.778,
-        "next_rhr": 58.0,
-        "next_hrv_delta": -7.684,
-        "next_recovery_delta": -13.0,
-        "next_rhr_delta": 1.4,
-        "next_recovery_adj": -2.943,
-        "next_hrv_adj": -5.156,
-        "next_sleep": 5.944,
-        "paired_n": 5,
-        "years": {
-          "2025": {
-            "count": 0,
-            "hours": 0.0,
-            "share_pct": 0.0,
-            "monthly_count": 0.0,
-            "monthly_hours": 0.0
-          },
-          "2026": {
-            "count": 5,
-            "hours": 2.1,
-            "share_pct": 1.08,
-            "monthly_count": 0.42,
-            "monthly_hours": 0.18
           }
         }
       },
@@ -1883,41 +1844,41 @@
         }
       },
       {
-        "sport": "meditation",
-        "name": "冥想",
-        "count": 2,
-        "hours": 0.07,
-        "days": 1,
-        "first": "2025-03-04",
-        "last": "2025-03-04",
-        "avg_strain": null,
-        "avg_duration_min": 2.0,
-        "avg_hr": null,
+        "sport": "rowing",
+        "name": "划船",
+        "count": 5,
+        "hours": 2.1,
+        "days": 5,
+        "first": "2026-01-18",
+        "last": "2026-11-23",
+        "avg_strain": 7.396,
+        "avg_duration_min": 25.22,
+        "avg_hr": 96.4,
         "avg_high_zone_min": 0.0,
-        "next_recovery": 70.0,
-        "next_hrv": 91.91,
-        "next_rhr": 55.0,
-        "next_hrv_delta": 12.54,
-        "next_recovery_delta": -22.0,
-        "next_rhr_delta": -4.0,
-        "next_recovery_adj": 23.7,
-        "next_hrv_adj": 35.155,
-        "next_sleep": 5.016,
-        "paired_n": 1,
+        "next_recovery": 54.0,
+        "next_hrv": 64.778,
+        "next_rhr": 58.0,
+        "next_hrv_delta": -7.684,
+        "next_recovery_delta": -13.0,
+        "next_rhr_delta": 1.4,
+        "next_recovery_adj": -2.943,
+        "next_hrv_adj": -5.156,
+        "next_sleep": 5.944,
+        "paired_n": 5,
         "years": {
           "2025": {
-            "count": 2,
-            "hours": 0.07,
-            "share_pct": 0.75,
-            "monthly_count": 0.2,
-            "monthly_hours": 0.01
-          },
-          "2026": {
             "count": 0,
             "hours": 0.0,
             "share_pct": 0.0,
             "monthly_count": 0.0,
             "monthly_hours": 0.0
+          },
+          "2026": {
+            "count": 5,
+            "hours": 2.1,
+            "share_pct": 1.08,
+            "monthly_count": 0.42,
+            "monthly_hours": 0.18
           }
         }
       },
@@ -1961,6 +1922,84 @@
         }
       },
       {
+        "sport": "meditation",
+        "name": "冥想",
+        "count": 2,
+        "hours": 0.07,
+        "days": 1,
+        "first": "2025-03-04",
+        "last": "2025-03-04",
+        "avg_strain": null,
+        "avg_duration_min": 2.0,
+        "avg_hr": null,
+        "avg_high_zone_min": 0.0,
+        "next_recovery": 70.0,
+        "next_hrv": 91.91,
+        "next_rhr": 55.0,
+        "next_hrv_delta": 12.54,
+        "next_recovery_delta": -22.0,
+        "next_rhr_delta": -4.0,
+        "next_recovery_adj": 23.7,
+        "next_hrv_adj": 35.155,
+        "next_sleep": 5.016,
+        "paired_n": 1,
+        "years": {
+          "2025": {
+            "count": 2,
+            "hours": 0.07,
+            "share_pct": 0.75,
+            "monthly_count": 0.2,
+            "monthly_hours": 0.01
+          },
+          "2026": {
+            "count": 0,
+            "hours": 0.0,
+            "share_pct": 0.0,
+            "monthly_count": 0.0,
+            "monthly_hours": 0.0
+          }
+        }
+      },
+      {
+        "sport": "commuting",
+        "name": "通勤",
+        "count": 1,
+        "hours": 1.18,
+        "days": 1,
+        "first": "2026-02-18",
+        "last": "2026-02-18",
+        "avg_strain": 17.36,
+        "avg_duration_min": 70.5,
+        "avg_hr": 160.0,
+        "avg_high_zone_min": 38.6,
+        "next_recovery": 57.0,
+        "next_hrv": 69.54,
+        "next_rhr": 64.0,
+        "next_hrv_delta": 46.18,
+        "next_recovery_delta": 48.0,
+        "next_rhr_delta": -19.0,
+        "next_recovery_adj": -0.13,
+        "next_hrv_adj": -0.476,
+        "next_sleep": 5.918,
+        "paired_n": 1,
+        "years": {
+          "2025": {
+            "count": 0,
+            "hours": 0.0,
+            "share_pct": 0.0,
+            "monthly_count": 0.0,
+            "monthly_hours": 0.0
+          },
+          "2026": {
+            "count": 1,
+            "hours": 1.18,
+            "share_pct": 0.22,
+            "monthly_count": 0.08,
+            "monthly_hours": 0.1
+          }
+        }
+      },
+      {
         "sport": "f45-training",
         "name": "F45",
         "count": 1,
@@ -1996,84 +2035,6 @@
             "share_pct": 0.22,
             "monthly_count": 0.08,
             "monthly_hours": 0.01
-          }
-        }
-      },
-      {
-        "sport": "hiking-rucking",
-        "name": "徒步",
-        "count": 1,
-        "hours": 1.18,
-        "days": 1,
-        "first": "2026-03-16",
-        "last": "2026-03-16",
-        "avg_strain": 4.75,
-        "avg_duration_min": 71.0,
-        "avg_hr": 97.0,
-        "avg_high_zone_min": 0.0,
-        "next_recovery": 64.0,
-        "next_hrv": 84.28,
-        "next_rhr": 57.0,
-        "next_hrv_delta": 5.27,
-        "next_recovery_delta": -8.0,
-        "next_rhr_delta": -3.0,
-        "next_recovery_adj": -1.407,
-        "next_hrv_adj": 3.651,
-        "next_sleep": 6.194,
-        "paired_n": 1,
-        "years": {
-          "2025": {
-            "count": 0,
-            "hours": 0.0,
-            "share_pct": 0.0,
-            "monthly_count": 0.0,
-            "monthly_hours": 0.0
-          },
-          "2026": {
-            "count": 1,
-            "hours": 1.18,
-            "share_pct": 0.22,
-            "monthly_count": 0.08,
-            "monthly_hours": 0.1
-          }
-        }
-      },
-      {
-        "sport": "scootering",
-        "name": "滑板车",
-        "count": 1,
-        "hours": 1.71,
-        "days": 1,
-        "first": "2025-06-08",
-        "last": "2025-06-08",
-        "avg_strain": 10.8,
-        "avg_duration_min": 102.8,
-        "avg_hr": 120.0,
-        "avg_high_zone_min": 0.1,
-        "next_recovery": 64.0,
-        "next_hrv": 66.1,
-        "next_rhr": 60.0,
-        "next_hrv_delta": 7.48,
-        "next_recovery_delta": -8.0,
-        "next_rhr_delta": -2.0,
-        "next_recovery_adj": 16.619,
-        "next_hrv_adj": 15.748,
-        "next_sleep": 5.119,
-        "paired_n": 1,
-        "years": {
-          "2025": {
-            "count": 1,
-            "hours": 1.71,
-            "share_pct": 0.38,
-            "monthly_count": 0.1,
-            "monthly_hours": 0.17
-          },
-          "2026": {
-            "count": 0,
-            "hours": 0.0,
-            "share_pct": 0.0,
-            "monthly_count": 0.0,
-            "monthly_hours": 0.0
           }
         }
       },
@@ -2117,26 +2078,65 @@
         }
       },
       {
-        "sport": "commuting",
-        "name": "通勤",
+        "sport": "scootering",
+        "name": "滑板车",
+        "count": 1,
+        "hours": 1.71,
+        "days": 1,
+        "first": "2025-06-08",
+        "last": "2025-06-08",
+        "avg_strain": 10.8,
+        "avg_duration_min": 102.8,
+        "avg_hr": 120.0,
+        "avg_high_zone_min": 0.1,
+        "next_recovery": 64.0,
+        "next_hrv": 66.1,
+        "next_rhr": 60.0,
+        "next_hrv_delta": 7.48,
+        "next_recovery_delta": -8.0,
+        "next_rhr_delta": -2.0,
+        "next_recovery_adj": 16.619,
+        "next_hrv_adj": 15.748,
+        "next_sleep": 5.119,
+        "paired_n": 1,
+        "years": {
+          "2025": {
+            "count": 1,
+            "hours": 1.71,
+            "share_pct": 0.38,
+            "monthly_count": 0.1,
+            "monthly_hours": 0.17
+          },
+          "2026": {
+            "count": 0,
+            "hours": 0.0,
+            "share_pct": 0.0,
+            "monthly_count": 0.0,
+            "monthly_hours": 0.0
+          }
+        }
+      },
+      {
+        "sport": "hiking-rucking",
+        "name": "徒步",
         "count": 1,
         "hours": 1.18,
         "days": 1,
-        "first": "2026-02-18",
-        "last": "2026-02-18",
-        "avg_strain": 17.36,
-        "avg_duration_min": 70.5,
-        "avg_hr": 160.0,
-        "avg_high_zone_min": 38.6,
-        "next_recovery": 57.0,
-        "next_hrv": 69.54,
-        "next_rhr": 64.0,
-        "next_hrv_delta": 46.18,
-        "next_recovery_delta": 48.0,
-        "next_rhr_delta": -19.0,
-        "next_recovery_adj": -0.13,
-        "next_hrv_adj": -0.476,
-        "next_sleep": 5.918,
+        "first": "2026-03-16",
+        "last": "2026-03-16",
+        "avg_strain": 4.75,
+        "avg_duration_min": 71.0,
+        "avg_hr": 97.0,
+        "avg_high_zone_min": 0.0,
+        "next_recovery": 64.0,
+        "next_hrv": 84.28,
+        "next_rhr": 57.0,
+        "next_hrv_delta": 5.27,
+        "next_recovery_delta": -8.0,
+        "next_rhr_delta": -3.0,
+        "next_recovery_adj": -1.407,
+        "next_hrv_adj": 3.651,
+        "next_sleep": 6.194,
         "paired_n": 1,
         "years": {
           "2025": {
@@ -2197,72 +2197,63 @@
         "workout_hours": 446.66,
         "monthly_workouts": 38.58,
         "monthly_workout_hours": 37.22,
-        "recovery": 59.204,
-        "hrv": 71.9,
-        "rhr": 57.335,
-        "sleep": 5.941,
-        "deep": 1.546,
-        "rem": 1.631,
-        "light": 2.763,
+        "recovery": 59.234,
+        "hrv": 71.885,
+        "rhr": 57.341,
+        "sleep": 5.947,
+        "deep": 1.549,
+        "rem": 1.637,
+        "light": 2.762,
         "awake": 0.946,
-        "restorative": 3.177,
-        "restorative_pct": 53.58,
-        "efficiency": 86.665,
+        "restorative": 3.185,
+        "restorative_pct": 53.639,
+        "efficiency": 86.678,
         "consistency": 75.978,
-        "performance": 68.662,
-        "need": 9.729,
-        "sleep_gap": 3.788,
-        "debt": 1.972,
-        "strain": 8.31,
-        "spo2": 93.782,
-        "skin_temp": 32.249,
-        "resp": 15.636,
-        "disturbances": 9.238,
-        "bedtime": 5.612,
-        "wake": 6.505,
-        "calories": 1366.203,
-        "green_pct": 35.769,
-        "red_pct": 11.359,
-        "short_sleep_pct": 52.162
+        "performance": 68.733,
+        "need": 9.73,
+        "sleep_gap": 3.783,
+        "debt": 1.973,
+        "strain": 8.318,
+        "spo2": 93.78,
+        "skin_temp": 32.254,
+        "resp": 15.639,
+        "disturbances": 9.219,
+        "bedtime": 5.613,
+        "wake": 6.511,
+        "calories": 1369.932,
+        "green_pct": 35.983,
+        "red_pct": 11.297,
+        "short_sleep_pct": 51.917
       }
     },
     "no_workout": {
       "label": "无运动记录日",
-      "n": 159,
+      "n": 160,
       "months": 22,
-      "next_recovery": 62.23,
-      "next_hrv": 66.675,
-      "next_rhr": 61.492,
-      "next_hrv_delta": 10.082,
-      "next_recovery_delta": 14.528,
-      "next_rhr_delta": -2.308,
-      "next_recovery_adj": 5.754,
-      "next_hrv_adj": 3.253,
-      "next_sleep": 5.902
+      "next_recovery": 62.167,
+      "next_hrv": 66.556,
+      "next_rhr": 61.533,
+      "next_hrv_delta": 9.945,
+      "next_recovery_delta": 14.551,
+      "next_rhr_delta": -2.341,
+      "next_recovery_adj": 5.674,
+      "next_hrv_adj": 3.143,
+      "next_sleep": 5.915
     },
     "load_warning": {
       "latest": {
-        "date": "2026-12-26",
-        "strain": 13.33,
-        "strain_7d": 14.61,
-        "strain_28d": 11.5,
-        "ratio": 1.27,
-        "recovery": null,
-        "hrv": null,
-        "zone": "负荷上升 · 注意恢复",
-        "level": "warn",
+        "date": "2026-12-27",
+        "strain": 13.67,
+        "strain_7d": 15.94,
+        "strain_28d": 11.57,
+        "ratio": 1.38,
+        "recovery": 60.0,
+        "hrv": 83.7,
+        "zone": "负荷偏高 · 警惕透支",
+        "level": "bad",
         "high_days_7d": 4
       },
       "series": [
-        {
-          "date": "2026-08-20",
-          "strain": 12.55,
-          "strain_7d": 6.57,
-          "strain_28d": 7.26,
-          "ratio": 0.9,
-          "recovery": 69.0,
-          "hrv": 70.3
-        },
         {
           "date": "2026-08-21",
           "strain": 0.06,
@@ -3333,6 +3324,15 @@
           "ratio": 1.27,
           "recovery": null,
           "hrv": null
+        },
+        {
+          "date": "2026-12-27",
+          "strain": 13.67,
+          "strain_7d": 15.94,
+          "strain_28d": 11.57,
+          "ratio": 1.38,
+          "recovery": 60.0,
+          "hrv": 83.7
         }
       ]
     },
@@ -8812,9 +8812,18 @@
       {
         "date": "2026-12-27",
         "recovery": 60.0,
-        "strain": 0.4,
+        "strain": 13.7,
         "hrv": 83.7,
         "sleep": 6.06,
+        "unfinished": false,
+        "workouts": 0
+      },
+      {
+        "date": "2026-12-28",
+        "recovery": 75.0,
+        "strain": 0.3,
+        "hrv": 90.9,
+        "sleep": 7.34,
         "unfinished": true,
         "workouts": 0
       }
@@ -9429,20 +9438,20 @@
       },
       "away": {
         "label": "出行/异地时区",
-        "n": 78,
+        "n": 79,
         "months": 15,
-        "recovery": 56.449,
-        "hrv": 63.349,
-        "rhr": 63.006,
+        "recovery": 56.556,
+        "hrv": 63.344,
+        "rhr": 63.002,
         "spo2": 93.343,
-        "sleep": 5.82,
-        "strain": 7.892
+        "sleep": 5.83,
+        "strain": 7.898
       },
       "trips": [
         {
           "start": "2026-12-14",
-          "end": "2026-12-27",
-          "days": 14,
+          "end": "2026-12-28",
+          "days": 15,
           "tz": "+01:00",
           "pre": {
             "n": 3,
@@ -9623,12 +9632,12 @@
           },
           {
             "label": "午夜前 · ≥6h",
-            "n": 171,
+            "n": 172,
             "months": 21,
-            "recovery": 70.061,
-            "hrv": 69.093,
-            "rhr": 59.102,
-            "sleep": 6.628
+            "recovery": 70.035,
+            "hrv": 69.078,
+            "rhr": 59.113,
+            "sleep": 6.633
           }
         ],
         [
@@ -9705,15 +9714,15 @@
         {
           "key": "yellow",
           "label": "黄区 (34–66%)",
-          "n": 250,
-          "avg_strain": 8.86,
-          "high_pct": 13.2,
+          "n": 251,
+          "avg_strain": 8.88,
+          "high_pct": 13.1,
           "cells": [
             {
               "key": "low",
               "label": "低负荷 (<10)",
               "n": 136,
-              "pct": 54.4,
+              "pct": 54.2,
               "paired_n": 103,
               "next_recovery": 56.331,
               "next_hrv": 62.558,
@@ -9723,19 +9732,19 @@
             {
               "key": "mid",
               "label": "中负荷 (10–14)",
-              "n": 81,
-              "pct": 32.4,
-              "paired_n": 60,
-              "next_recovery": 53.726,
-              "next_hrv": 62.721,
-              "next_recovery_delta": 1.356,
+              "n": 82,
+              "pct": 32.7,
+              "paired_n": 61,
+              "next_recovery": 53.464,
+              "next_hrv": 62.404,
+              "next_recovery_delta": 1.047,
               "low_n": false
             },
             {
               "key": "high",
               "label": "高负荷 (≥14)",
               "n": 33,
-              "pct": 13.2,
+              "pct": 13.1,
               "paired_n": 27,
               "next_recovery": 52.578,
               "next_hrv": 62.586,
@@ -9823,18 +9832,18 @@
     {
       "month": "2026-12",
       "title": "HRV 月均值首次达到 90 ms",
-      "detail": "HRV 94.0 ms · 静息心率 50.8 bpm · Recovery 68.8% · 有效 16 天"
+      "detail": "HRV 93.8 ms · 静息心率 50.9 bpm · Recovery 69.1% · 有效 17 天"
     },
     {
       "month": "2026-12",
       "title": "最新月份",
-      "detail": "HRV 94.0 ms，静息心率 50.8 bpm，睡眠 5h57m。本月尚未结束。"
+      "detail": "HRV 93.8 ms，静息心率 50.9 bpm，睡眠 6h01m。本月尚未结束。"
     }
   ],
   "recommendations": [
     {
       "title": "把睡眠延长到 7–8 小时",
-      "detail": "2026-12 睡眠月均值为 5h57m。每周提前 15–30 分钟上床，优先保证连续、规律的睡眠。"
+      "detail": "2026-12 睡眠月均值为 6h01m。每周提前 15–30 分钟上床，优先保证连续、规律的睡眠。"
     },
     {
       "title": "高负荷后安排恢复日",
@@ -9853,19 +9862,19 @@
     {
       "id": "cardio",
       "title": "心血管恢复的长期变化",
-      "summary": "2025-03 到 2026-12，HRV 月均值从 56.8 变为 94.0 ms（+65.6%），静息心率从 64.6 变为 50.8 bpm。",
+      "summary": "2025-03 到 2026-12，HRV 月均值从 56.8 变为 93.8 ms（+65.3%），静息心率从 64.6 变为 50.9 bpm。",
       "evidence": [
-        "HRV 月均值最高：2026-12，94.0 ms。",
-        "首月有效 30 天，最新月有效 16 天。"
+        "HRV 月均值最高：2026-12，93.8 ms。",
+        "首月有效 30 天，最新月有效 17 天。"
       ],
       "action": "用最近一个月的个人基线判断日常波动，不要再用一年前的较低 HRV 作为当前标准。"
     },
     {
       "id": "turning",
       "title": "HRV 的上升与回落转折点",
-      "summary": "HRV 月均值最大升幅出现在 2026-11 → 2026-12（+18.5 ms），最大降幅出现在 2025-03 → 2025-04（-14.2 ms）。",
+      "summary": "HRV 月均值最大升幅出现在 2026-11 → 2026-12（+18.3 ms），最大降幅出现在 2025-03 → 2025-04（-14.2 ms）。",
       "evidence": [
-        "2026-11：75.5 ms → 2026-12：94.0 ms；同期睡眠 6h14m → 5h57m，Strain 10.4 → 11.3。",
+        "2026-11：75.5 ms → 2026-12：93.8 ms；同期睡眠 6h14m → 6h01m，Strain 10.4 → 11.4。",
         "2025-03：56.8 ms → 2025-04：42.6 ms；同期睡眠 5h42m → 5h45m，Strain 9.8 → 8.3。"
       ],
       "action": "回顾这两个转折月份的训练、旅行和生活安排，找出可以重复或需要避免的因素。"
@@ -9876,7 +9885,7 @@
       "summary": "睡眠效率 ≥90%与睡眠效率 <90%相比，Recovery 相差 -1.7 个百分点。",
       "evidence": [
         "睡眠效率 ≥90%（115 天，22 个月）：Recovery 55.2%，HRV 60.9 ms，睡眠 5.99 h",
-        "睡眠效率 <90%（379 天，22 个月）：Recovery 56.9%，HRV 64.0 ms，睡眠 5.74 h",
+        "睡眠效率 <90%（380 天，22 个月）：Recovery 56.9%，HRV 64.0 ms，睡眠 5.74 h",
         "先计算各月均值，再对各月等权平均；这是观察性关联，不代表因果。"
       ],
       "action": "保持卧室凉爽、黑暗，减少夜间干扰；同时保证足够的卧床时间。"
@@ -9886,7 +9895,7 @@
       "title": "入睡时间与身体恢复（控制睡眠时长 ≥6h）",
       "summary": "午夜前入睡且睡足 ≥6h与午夜后入睡且睡足 ≥6h相比，Recovery 相差 +16.8 个百分点。",
       "evidence": [
-        "午夜前入睡且睡足 ≥6h（171 天，21 个月）：Recovery 70.1%，HRV 69.1 ms，睡眠 6.63 h",
+        "午夜前入睡且睡足 ≥6h（172 天，21 个月）：Recovery 70.0%，HRV 69.1 ms，睡眠 6.63 h",
         "午夜后入睡且睡足 ≥6h（38 天，18 个月）：Recovery 53.2%，HRV 57.5 ms，睡眠 6.46 h",
         "先计算各月均值，再对各月等权平均；这是观察性关联，不代表因果。"
       ],
@@ -9897,8 +9906,8 @@
       "title": "工作日与周末的恢复差异",
       "summary": "周末与工作日相比，Recovery 相差 +0.8 个百分点。",
       "evidence": [
-        "周末（138 天，22 个月）：Recovery 57.0%，HRV 63.0 ms，睡眠 5.90 h，Strain 7.5",
-        "工作日（356 天，22 个月）：Recovery 56.2%，HRV 63.5 ms，睡眠 5.76 h，Strain 9.2",
+        "周末（138 天，22 个月）：Recovery 57.0%，HRV 63.0 ms，睡眠 5.90 h，Strain 7.6",
+        "工作日（357 天，22 个月）：Recovery 56.2%，HRV 63.5 ms，睡眠 5.77 h，Strain 9.1",
         "先计算各月均值，再对各月等权平均；这是观察性关联，不代表因果。"
       ],
       "action": "尽量让周末和工作日的起床时间相差不超过一小时。"
@@ -9908,7 +9917,7 @@
       "title": "深睡与 REM 的恢复价值",
       "summary": "深睡+REM ≥3h与深睡+REM <3h相比，Recovery 相差 +14.0 个百分点。",
       "evidence": [
-        "深睡+REM ≥3h（291 天，22 个月）：Recovery 62.5%，HRV 64.8 ms，睡眠 6.20 h",
+        "深睡+REM ≥3h（292 天，22 个月）：Recovery 62.5%，HRV 64.7 ms，睡眠 6.21 h",
         "深睡+REM <3h（203 天，22 个月）：Recovery 48.5%，HRV 61.6 ms，睡眠 5.23 h",
         "先计算各月均值，再对各月等权平均；这是观察性关联，不代表因果。"
       ],
@@ -9974,7 +9983,7 @@
       "title": "无运动记录日之后的恢复",
       "summary": "无运动记录日与有运动记录日相比，次日 Recovery 相差 +9.3 个百分点。",
       "evidence": [
-        "无运动记录日（160 天，23 个月）：次日 Recovery 62.2%，次日 HRV 66.5 ms，次日 HRV 变化 10.1 ms",
+        "无运动记录日（161 天，23 个月）：次日 Recovery 62.2%，次日 HRV 66.4 ms，次日 HRV 变化 9.9 ms",
         "有运动记录日（312 天，22 个月）：次日 Recovery 52.9%，次日 HRV 61.6 ms，次日 HRV 变化 -3.3 ms",
         "先计算各月均值，再对各月等权平均；这是观察性关联，不代表因果。"
       ],
@@ -9986,7 +9995,7 @@
       "summary": "此前连续两晚睡眠 <6h与其他有睡眠记录日相比，Recovery 相差 -4.0 个百分点。",
       "evidence": [
         "此前连续两晚睡眠 <6h（105 天，20 个月）：Recovery 52.3%，HRV 61.4 ms，静息心率 61.9 bpm",
-        "其他有睡眠记录日（389 天，22 个月）：Recovery 56.4%，HRV 63.3 ms，静息心率 61.3 bpm",
+        "其他有睡眠记录日（390 天，22 个月）：Recovery 56.4%，HRV 63.3 ms，静息心率 61.3 bpm",
         "先计算各月均值，再对各月等权平均；这是观察性关联，不代表因果。"
       ],
       "action": "连续两晚睡不足 6 小时后，优先补觉并降低训练强度。"
@@ -9994,10 +10003,10 @@
     {
       "id": "travel",
       "title": "不同时区下的身体状态",
-      "summary": "新加坡时区（UTC+8）与其他时区相比，Recovery 相差 -0.2 个百分点。",
+      "summary": "新加坡时区（UTC+8）与其他时区相比，Recovery 相差 -0.3 个百分点。",
       "evidence": [
         "新加坡时区（UTC+8）（416 天，22 个月）：Recovery 56.2%，HRV 63.1 ms，睡眠 5.79 h，Strain 9.0",
-        "其他时区（78 天，15 个月）：Recovery 56.4%，HRV 63.3 ms，睡眠 5.82 h，Strain 7.9",
+        "其他时区（79 天，15 个月）：Recovery 56.6%，HRV 63.3 ms，睡眠 5.83 h，Strain 7.9",
         "先计算各月均值，再对各月等权平均；这是观察性关联，不代表因果。"
       ],
       "action": "旅行期间提前适应新时区，夜间也佩戴手环以保留恢复数据。"
@@ -10005,9 +10014,9 @@
     {
       "id": "disturbance",
       "title": "夜间醒来次数与恢复",
-      "summary": "夜间干扰 ≤8 次与夜间干扰 >8 次相比，Recovery 相差 -11.9 个百分点。",
+      "summary": "夜间干扰 ≤8 次与夜间干扰 >8 次相比，Recovery 相差 -11.8 个百分点。",
       "evidence": [
-        "夜间干扰 ≤8 次（239 天，22 个月）：Recovery 49.9%，HRV 60.4 ms，睡眠 5.50 h",
+        "夜间干扰 ≤8 次（240 天，22 个月）：Recovery 50.0%，HRV 60.4 ms，睡眠 5.52 h",
         "夜间干扰 >8 次（255 天，22 个月）：Recovery 61.9%，HRV 65.9 ms，睡眠 6.05 h",
         "先计算各月均值，再对各月等权平均；这是观察性关联，不代表因果。"
       ],
@@ -10027,20 +10036,20 @@
     {
       "id": "sleep_stages",
       "title": "睡眠结构的长期演变",
-      "summary": "从 2025-03 到 2026-12，深睡月均值 1h26m → 1h29m，REM 1h35m → 1h31m。",
+      "summary": "从 2025-03 到 2026-12，深睡月均值 1h26m → 1h30m，REM 1h35m → 1h35m。",
       "evidence": [
         "2025-03：总睡眠 5h42m，深睡+REM 占 53.1%，睡眠效率 84.2%。",
-        "2026-12：总睡眠 5h57m，深睡+REM 占 50.7%，睡眠效率 85.1%。"
+        "2026-12：总睡眠 6h01m，深睡+REM 占 51.4%，睡眠效率 85.3%。"
       ],
       "action": "继续记录睡眠；心血管指标改善并不意味着睡眠时长已经充足。"
     },
     {
       "id": "recent_phase",
       "title": "最近三个月与前三个月",
-      "summary": "2026-10–2026-12 相比 2026-07–2026-09，HRV 变化 +16.3 ms，静息心率变化 -4.6 bpm。",
+      "summary": "2026-10–2026-12 相比 2026-07–2026-09，HRV 变化 +16.2 ms，静息心率变化 -4.6 bpm。",
       "evidence": [
-        "HRV：68.8 → 85.1 ms；Recovery：55.7% → 65.8%。",
-        "睡眠：5h39m → 6h05m；Strain：7.3 → 10.7。",
+        "HRV：68.8 → 85.0 ms；Recovery：55.7% → 65.9%。",
+        "睡眠：5h39m → 6h06m；Strain：7.3 → 10.7。",
         "每三个月均按月均值等权计算；当前月份可能尚未结束。"
       ],
       "action": "观察连续三个月的方向，避免因单日波动大幅改变训练计划。"
@@ -10048,31 +10057,31 @@
     {
       "id": "stability",
       "title": "HRV 稳定性：平均值之外的波动",
-      "summary": "2026-12 HRV 的月内标准差为 11.6 ms；历史最稳定月份是 2026-08（8.9 ms）。",
+      "summary": "2026-12 HRV 的月内标准差为 11.2 ms；历史最稳定月份是 2026-08（8.9 ms）。",
       "evidence": [
         "波动最大：2026-02，标准差 22.4 ms。",
-        "2025-03 标准差 20.2 ms；2026-12 有效 16 天。"
+        "2025-03 标准差 20.2 ms；2026-12 有效 17 天。"
       ],
       "action": "如果 HRV 连续数日低于个人近期水平，即使单月均值不错，也应降低负荷。"
     },
     {
       "id": "seasonal",
       "title": "同月份跨年对比",
-      "summary": "2025-12 与 2026-12 相比，HRV 从 54.9 变为 94.0 ms，Recovery 从 61.3% 变为 68.8%。",
+      "summary": "2025-12 与 2026-12 相比，HRV 从 54.9 变为 93.8 ms，Recovery 从 61.3% 变为 69.1%。",
       "evidence": [
-        "静息心率：63.7 → 50.8 bpm。",
-        "睡眠：6h04m → 5h57m；Strain：4.7 → 11.3。"
+        "静息心率：63.7 → 50.9 bpm。",
+        "睡眠：6h04m → 6h01m；Strain：4.7 → 11.4。"
       ],
       "action": "明年同月继续对照，区分季节性变化和持续的体能进步。"
     },
     {
       "id": "vitals",
       "title": "夜间生命体征的月度变化",
-      "summary": "2026-12 血氧月均值 93.7%，皮温 32.25°C，呼吸率 16.12 次/分。",
+      "summary": "2026-12 血氧月均值 93.6%，皮温 32.30°C，呼吸率 16.16 次/分。",
       "evidence": [
         "2026-10：血氧 94.4%，皮温 32.26°C，呼吸率 15.60 次/分。",
         "2026-11：血氧 94.9%，皮温 32.79°C，呼吸率 15.90 次/分。",
-        "2026-12：血氧 93.7%，皮温 32.25°C，呼吸率 16.12 次/分。"
+        "2026-12：血氧 93.6%，皮温 32.30°C，呼吸率 16.16 次/分。"
       ],
       "action": "关注多项指标是否同时偏离个人基线；可穿戴设备数据不能用于诊断。"
     },
@@ -10089,43 +10098,43 @@
     {
       "id": "debt",
       "title": "睡眠需求与实际睡眠的差距",
-      "summary": "2026-12 实际睡眠月均值 5h57m，Whoop 睡眠需求月均值 9h50m，相差 3h53m。",
+      "summary": "2026-12 实际睡眠月均值 6h01m，Whoop 睡眠需求月均值 9h51m，相差 3h49m。",
       "evidence": [
         "2025-03：实际 5h42m / 需求 9h46m；不足 6 小时的夜晚占 56.7%。",
-        "2026-12：实际 5h57m / 需求 9h50m；不足 6 小时的夜晚占 50.0%。"
+        "2026-12：实际 6h01m / 需求 9h51m；不足 6 小时的夜晚占 47.1%。"
       ],
       "action": "本周每晚提前 20–30 分钟上床，逐步接近 7–8 小时实际睡眠。"
     },
     {
       "id": "coverage",
       "title": "佩戴与记录完整度",
-      "summary": "2026-12 有 26 个生理周期，其中 16 天有恢复评分。",
+      "summary": "2026-12 有 27 个生理周期，其中 17 天有恢复评分。",
       "evidence": [
         "2026-10：记录 28 天，恢复评分 22 天，睡眠 22 天。",
         "2026-11：记录 29 天，恢复评分 21 天，睡眠 21 天。",
-        "2026-12：记录 26 天，恢复评分 16 天，睡眠 16 天。"
+        "2026-12：记录 27 天，恢复评分 17 天，睡眠 17 天。"
       ],
       "action": "睡前检查手环电量，早晨打开 Whoop 同步；缺失数据不会被当作零值。"
     }
   ],
   "pk": {
-    "anchor": "2026-12-27",
+    "anchor": "2026-12-28",
     "windows": {
       "all": {
         "summary": {
-          "hrv": 63.448,
-          "rhr": 61.284,
-          "recovery": 56.496,
-          "sleep": 5.794,
-          "strain": 8.006,
-          "green_pct": 34.654,
-          "calories": 1495.174,
-          "performance": 65.341,
+          "hrv": 63.44,
+          "rhr": 61.287,
+          "recovery": 56.512,
+          "sleep": 5.798,
+          "strain": 8.01,
+          "green_pct": 34.771,
+          "calories": 1497.209,
+          "performance": 65.38,
           "steps": null,
           "start": "2025-03-01",
-          "end": "2026-12-27",
-          "recorded_days": 609,
-          "n": 494,
+          "end": "2026-12-28",
+          "recorded_days": 610,
+          "n": 495,
           "months": 22,
           "workout_count": 728,
           "workout_hours": 674.8,
@@ -10491,16 +10500,16 @@
           },
           {
             "month": "2026-12",
-            "n": 16,
-            "recorded_days": 26,
-            "hrv": 94.003,
-            "rhr": 50.812,
-            "recovery": 68.75,
-            "sleep": 5.942,
-            "strain": 11.303,
-            "green_pct": 56.25,
-            "calories": 1254.672,
-            "performance": 65.5,
+            "n": 17,
+            "recorded_days": 27,
+            "hrv": 93.819,
+            "rhr": 50.882,
+            "recovery": 69.118,
+            "sleep": 6.024,
+            "strain": 11.394,
+            "green_pct": 58.82,
+            "calories": 1299.427,
+            "performance": 66.353,
             "steps": null,
             "workout_count": 45,
             "workout_hours": 47.398,
@@ -10510,41 +10519,41 @@
       },
       "6m": {
         "summary": {
-          "hrv": 73.595,
-          "rhr": 54.668,
-          "recovery": 59.704,
-          "sleep": 5.882,
-          "strain": 9.19,
-          "green_pct": 42.931,
-          "calories": 1329.594,
-          "performance": 67.859,
+          "hrv": 71.738,
+          "rhr": 55.25,
+          "recovery": 56.971,
+          "sleep": 5.839,
+          "strain": 9.025,
+          "green_pct": 36.156,
+          "calories": 1324.947,
+          "performance": 67.196,
           "steps": null,
-          "start": "2026-06-28",
-          "end": "2026-12-27",
+          "start": "2026-06-29",
+          "end": "2026-12-28",
           "recorded_days": 167,
           "n": 128,
           "months": 7,
-          "workout_count": 252,
-          "workout_hours": 242.46,
+          "workout_count": 251,
+          "workout_hours": 241.13,
           "has_workouts": true
         },
         "monthly": [
           {
             "month": "2026-06",
-            "n": 2,
-            "recorded_days": 3,
-            "hrv": 53.705,
-            "rhr": 63.0,
-            "recovery": 53.5,
-            "sleep": 5.99,
-            "strain": 10.322,
-            "green_pct": 50.0,
-            "calories": 1223.433,
-            "performance": 71.5,
+            "n": 1,
+            "recorded_days": 2,
+            "hrv": 40.89,
+            "rhr": 67.0,
+            "recovery": 34.0,
+            "sleep": 5.61,
+            "strain": 9.077,
+            "green_pct": 0.0,
+            "calories": 1146.15,
+            "performance": 66.0,
             "steps": null,
-            "workout_count": 2,
-            "workout_hours": 2.557,
-            "workout_days": 2
+            "workout_count": 1,
+            "workout_hours": 1.222,
+            "workout_days": 1
           },
           {
             "month": "2026-07",
@@ -10633,16 +10642,16 @@
           },
           {
             "month": "2026-12",
-            "n": 16,
-            "recorded_days": 26,
-            "hrv": 94.003,
-            "rhr": 50.812,
-            "recovery": 68.75,
-            "sleep": 5.942,
-            "strain": 11.303,
-            "green_pct": 56.25,
-            "calories": 1254.672,
-            "performance": 65.5,
+            "n": 17,
+            "recorded_days": 27,
+            "hrv": 93.819,
+            "rhr": 50.882,
+            "recovery": 69.118,
+            "sleep": 6.024,
+            "strain": 11.394,
+            "green_pct": 58.82,
+            "calories": 1299.427,
+            "performance": 66.353,
             "steps": null,
             "workout_count": 45,
             "workout_hours": 47.398,
@@ -10652,41 +10661,41 @@
       },
       "90d": {
         "summary": {
-          "hrv": 82.246,
-          "rhr": 52.363,
-          "recovery": 66.352,
-          "sleep": 6.194,
-          "strain": 10.912,
-          "green_pct": 53.188,
-          "calories": 1540.734,
-          "performance": 71.033,
+          "hrv": 83.216,
+          "rhr": 52.005,
+          "recovery": 67.945,
+          "sleep": 6.257,
+          "strain": 11.169,
+          "green_pct": 66.33,
+          "calories": 1565.76,
+          "performance": 71.871,
           "steps": null,
-          "start": "2026-09-29",
-          "end": "2026-12-27",
+          "start": "2026-09-30",
+          "end": "2026-12-28",
           "recorded_days": 85,
           "n": 61,
           "months": 4,
-          "workout_count": 160,
-          "workout_hours": 154.17,
+          "workout_count": 157,
+          "workout_hours": 152.38,
           "has_workouts": true
         },
         "monthly": [
           {
             "month": "2026-09",
-            "n": 2,
-            "recorded_days": 2,
-            "hrv": 73.825,
-            "rhr": 56.5,
-            "recovery": 68.0,
-            "sleep": 6.542,
-            "strain": 11.592,
-            "green_pct": 50.0,
-            "calories": 1746.25,
-            "performance": 73.5,
+            "n": 1,
+            "recorded_days": 1,
+            "hrv": 77.89,
+            "rhr": 55.0,
+            "recovery": 74.0,
+            "sleep": 6.713,
+            "strain": 12.527,
+            "green_pct": 100.0,
+            "calories": 1801.6,
+            "performance": 76.0,
             "steps": null,
-            "workout_count": 5,
-            "workout_hours": 2.988,
-            "workout_days": 2
+            "workout_count": 2,
+            "workout_hours": 1.198,
+            "workout_days": 1
           },
           {
             "month": "2026-10",
@@ -10724,16 +10733,16 @@
           },
           {
             "month": "2026-12",
-            "n": 16,
-            "recorded_days": 26,
-            "hrv": 94.003,
-            "rhr": 50.812,
-            "recovery": 68.75,
-            "sleep": 5.942,
-            "strain": 11.303,
-            "green_pct": 56.25,
-            "calories": 1254.672,
-            "performance": 65.5,
+            "n": 17,
+            "recorded_days": 27,
+            "hrv": 93.819,
+            "rhr": 50.882,
+            "recovery": 69.118,
+            "sleep": 6.024,
+            "strain": 11.394,
+            "green_pct": 58.82,
+            "calories": 1299.427,
+            "performance": 66.353,
             "steps": null,
             "workout_count": 45,
             "workout_hours": 47.398,
@@ -10743,54 +10752,54 @@
       },
       "30d": {
         "summary": {
-          "hrv": 91.661,
-          "rhr": 49.156,
-          "recovery": 73.375,
-          "sleep": 5.721,
-          "strain": 11.48,
-          "green_pct": 78.125,
-          "calories": 1467.503,
-          "performance": 65.25,
+          "hrv": 90.834,
+          "rhr": 49.941,
+          "recovery": 70.059,
+          "sleep": 5.627,
+          "strain": 12.702,
+          "green_pct": 79.41,
+          "calories": 1568.063,
+          "performance": 64.177,
           "steps": null,
-          "start": "2026-11-28",
-          "end": "2026-12-27",
+          "start": "2026-11-29",
+          "end": "2026-12-28",
           "recorded_days": 29,
           "n": 18,
           "months": 2,
-          "workout_count": 50,
-          "workout_hours": 52.61,
+          "workout_count": 48,
+          "workout_hours": 51.47,
           "has_workouts": true
         },
         "monthly": [
           {
             "month": "2026-11",
-            "n": 2,
-            "recorded_days": 3,
-            "hrv": 89.32,
-            "rhr": 47.5,
-            "recovery": 78.0,
-            "sleep": 5.5,
-            "strain": 11.656,
+            "n": 1,
+            "recorded_days": 2,
+            "hrv": 87.85,
+            "rhr": 49.0,
+            "recovery": 71.0,
+            "sleep": 5.229,
+            "strain": 14.01,
             "green_pct": 100.0,
-            "calories": 1680.333,
-            "performance": 65.0,
+            "calories": 1836.7,
+            "performance": 62.0,
             "steps": null,
-            "workout_count": 5,
-            "workout_hours": 5.208,
-            "workout_days": 3
+            "workout_count": 3,
+            "workout_hours": 4.075,
+            "workout_days": 2
           },
           {
             "month": "2026-12",
-            "n": 16,
-            "recorded_days": 26,
-            "hrv": 94.003,
-            "rhr": 50.812,
-            "recovery": 68.75,
-            "sleep": 5.942,
-            "strain": 11.303,
-            "green_pct": 56.25,
-            "calories": 1254.672,
-            "performance": 65.5,
+            "n": 17,
+            "recorded_days": 27,
+            "hrv": 93.819,
+            "rhr": 50.882,
+            "recovery": 69.118,
+            "sleep": 6.024,
+            "strain": 11.394,
+            "green_pct": 58.82,
+            "calories": 1299.427,
+            "performance": 66.353,
             "steps": null,
             "workout_count": 45,
             "workout_hours": 47.398,
