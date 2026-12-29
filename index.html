@@ -224,7 +224,7 @@ function chart(id, labels, datasets, opt={}) {
  charts[id]=new Chart(el,{type:opt.type||"line",data:{labels,datasets},options:{
   responsive:true,maintainAspectRatio:false,animation:{duration:250},
   indexAxis:opt.horizontal?"y":"x",interaction:{mode:"index",intersect:false},
-  plugins:{legend:{position:"bottom",labels:{color:"#b7c5bc",usePointStyle:true,boxWidth:7,padding:16,font:{size:11}}},
+  plugins:{legend:{position:"bottom",labels:{color:"#b7c5bc",usePointStyle:true,boxWidth:7,padding:16,font:{size:11},generateLabels(c){const items=Chart.defaults.plugins.legend.labels.generateLabels(c);items.forEach(it=>{const d=c.data.datasets[it.datasetIndex];if(d&&d.legendColor){it.fillStyle=d.legendColor;it.strokeStyle=d.legendColor;}});return items;}}},
    tooltip:{backgroundColor:"#080c0a",borderColor:"#34463c",borderWidth:1,padding:12}},
   scales
  }});
@@ -487,19 +487,19 @@ function renderHistory(){
   const dHrv=mom("hrv"), dRhr=mom("rhr"), dRec=mom("recovery"), dGreen=mom("green_pct"), dSleep=mom("sleep",60), dRest=mom("restorative",60), dStrain=mom("strain"), dWorkouts=mom("workout_count");
   const ax1=alignZeroAxes(dHrv,dRhr), ax2=alignZeroAxes(dRec,dGreen), ax3=alignZeroAxes(dSleep,dRest), ax4=alignZeroAxes(dStrain,dWorkouts);
   chart("hrvChart",labels,[
-   bar("Δ HRV ms",dHrv,dHrv.map(v=>v==null?alpha(C.gray,"44"):v>=0?alpha(C.green,"bb"):alpha(C.red,"bb"))),
+   bar("Δ HRV ms（绿=升 红=降）",dHrv,dHrv.map(v=>v==null?alpha(C.gray,"44"):v>=0?alpha(C.green,"bb"):alpha(C.red,"bb")),{legendColor:C.green}),
    ds("Δ 静息心率 bpm",dRhr,C.orange,{yAxisID:"y2"})
   ],{y:"Δ HRV ms",yColor:C.green,y2:"Δ RHR bpm",y2Color:C.orange,...ax1});
   chart("recChart",labels,[
-   bar("Δ Recovery 百分点",dRec,dRec.map(v=>v==null?alpha(C.gray,"44"):v>=0?alpha(C.green,"bb"):alpha(C.red,"bb"))),
+   bar("Δ Recovery 百分点（绿=升 红=降）",dRec,dRec.map(v=>v==null?alpha(C.gray,"44"):v>=0?alpha(C.green,"bb"):alpha(C.red,"bb")),{legendColor:C.green}),
    ds("Δ 绿区占比 百分点",dGreen,C.blue,{yAxisID:"y2"})
   ],{y:"Δ Recovery",yColor:C.green,y2:"Δ 绿区%",y2Color:C.blue,...ax2});
   chart("sleepChart",labels,[
-   bar("Δ 实际睡眠 分钟",dSleep,dSleep.map(v=>v==null?alpha(C.gray,"44"):v>=0?alpha(C.green,"bb"):alpha(C.red,"bb"))),
+   bar("Δ 实际睡眠 分钟（绿=增 红=减）",dSleep,dSleep.map(v=>v==null?alpha(C.gray,"44"):v>=0?alpha(C.green,"bb"):alpha(C.red,"bb")),{legendColor:C.green}),
    ds("Δ 深睡+REM 分钟",dRest,C.purple,{yAxisID:"y2"})
   ],{y:"Δ 睡眠(分)",yColor:C.green,y2:"Δ 深睡+REM(分)",y2Color:C.purple,...ax3});
   chart("strainChart",labels,[
-   bar("Δ 日均 Strain",dStrain,dStrain.map(v=>v==null?alpha(C.gray,"44"):v>=0?alpha(C.orange,"bb"):alpha(C.blue,"bb"))),
+   bar("Δ 日均 Strain（橙=升 蓝=降）",dStrain,dStrain.map(v=>v==null?alpha(C.gray,"44"):v>=0?alpha(C.orange,"bb"):alpha(C.blue,"bb")),{legendColor:C.orange}),
    ds("Δ 运动次数",dWorkouts,C.blue,{yAxisID:"y2"})
   ],{y:"Δ Strain",yColor:C.orange,y2:"Δ 次数",y2Color:C.blue,...ax4});
  }
