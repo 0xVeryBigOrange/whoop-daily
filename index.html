@@ -32,6 +32,7 @@ h1{font-size:clamp(24px,3.5vw,38px);line-height:1.25;margin:0;letter-spacing:-.0
 .header-side{text-align:right;font-size:13px;color:var(--muted);white-space:nowrap}
 .hub{display:inline-block;margin-top:8px;border:1px solid var(--line);padding:6px 12px;border-radius:30px;color:var(--text);background:#121917}
 nav{position:sticky;top:0;z-index:10;background:rgba(9,13,12,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);margin-bottom:28px}
+:root{color-scheme:dark}
 .tabs{display:flex;gap:8px;overflow-x:auto}
 .tab{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:16px 18px;font:inherit;font-weight:650;cursor:pointer;white-space:nowrap}
 .tab.active{color:var(--green);border-bottom-color:var(--green)}
@@ -154,6 +155,9 @@ details summary{cursor:pointer;color:var(--text);font-weight:600}details{border-
  .matrix-tbl{border-spacing:4px}
  .matrix-tbl td{padding:8px 6px}
  .m-big{font-size:16px}
+ .metric-label{flex-wrap:wrap;row-gap:2px}
+ .metric-label>span:first-child{white-space:nowrap}
+ nav{background:rgba(9,13,12,.98)}
 }
 
 </style>
@@ -2316,6 +2320,7 @@ function switchTab(tab){
  active=tab;
  document.querySelectorAll(".tab").forEach(b=>{b.classList.toggle("active",b.dataset.tab===tab);b.setAttribute("aria-selected",String(b.dataset.tab===tab));});
  ["daily","history","mining","pk"].forEach(t=>$(t).classList.toggle("hidden",t!==tab));
+ const at=document.querySelector(".tab.active"),tb=at&&at.parentElement;if(tb&&tb.scrollWidth>tb.clientWidth)tb.scrollLeft=Math.max(0,at.offsetLeft-tb.offsetLeft-(tb.clientWidth-at.offsetWidth)/2);
  if(!D)return;
  if(tab==="daily")renderDaily();
  if(tab==="history")renderHistory();
