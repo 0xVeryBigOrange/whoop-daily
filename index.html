@@ -1380,6 +1380,7 @@ function buildClientDashboard(parsedRows,displayName){
   return out;
  };
  const firstDate=days[0].date,lastDate=days[days.length-1].date;
+ const nowMonth=(()=>{const x=new Date();return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0");})();
  const monthly=[...monthGroups].map(([month,g])=>{
   const rec=g.map(d=>d.recovery).filter(valid),n=rec.length;
   const row={month,n,recorded_days:g.length,sleep_n:g.filter(d=>valid(d.sleep)).length,strain_n:g.filter(d=>valid(d.strain)).length};
@@ -1395,7 +1396,7 @@ function buildClientDashboard(parsedRows,displayName){
   row.short_sleep_pct=sl.length?round(sl.filter(v=>v<6).length/sl.length*100,2):null;
   row.high_strain_days=g.filter(d=>valid(d.strain)&&d.strain>=14).length;
   const [y,m]=month.split("-").map(Number),lastDay=new Date(Date.UTC(y,m,0)).getUTCDate();
-  row.partial=n<5||(month===lastDate.slice(0,7)&&+lastDate.slice(-2)<lastDay)||(month===firstDate.slice(0,7)&&+firstDate.slice(-2)>1);
+  row.partial=n<5||(month===lastDate.slice(0,7)&&+lastDate.slice(-2)<lastDay&&nowMonth<=month)||(month===firstDate.slice(0,7)&&+firstDate.slice(-2)>1);
   row.low_coverage=n<15;
   return row;
  });
